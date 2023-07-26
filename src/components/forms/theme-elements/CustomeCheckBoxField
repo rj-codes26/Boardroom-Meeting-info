@@ -1,0 +1,18 @@
+import React from 'react';
+import { styled } from '@mui/material/styles';
+import Checkbox from '@mui/material/Checkbox';
+import FormControlLabel from '@mui/material/FormControlLabel';
+
+const CustomCheckboxField = styled(Checkbox)(({ theme }) => ({
+  color: theme.palette.primary.main,
+  '&.Mui-checked': {
+    color: theme.palette.primary.main,
+  },
+}));
+
+const CustomCheckboxLabel = styled(FormControlLabel)(({ theme }) => ({
+  '& .MuiTypography-root': {
+    color: theme.palette.text.primary,
+  },
+}));
+export default CustomCheckboxField;

@@ -1,0 +1,66 @@
+import React, { lazy } from 'react';
+import { Navigate } from 'react-router-dom';
+import Loadable from '../layouts/full/shared/loadable/Loadable';
+
+/* ***Layouts**** */
+const FullLayout = Loadable(lazy(() => import('../layouts/full/FullLayout')));
+const BlankLayout = Loadable(lazy(() => import('../layouts/blank/BlankLayout')));
+const HeaderLayout = Loadable(lazy(() => import('../layouts/headers/HeaderLayout')));
+
+/* ****Pages***** */
+const Dashboard = Loadable(lazy(() => import('../views/dashboard/Dashboard')))
+const SamplePage = Loadable(lazy(() => import('../views/sample-page/SamplePage')))
+const Icons = Loadable(lazy(() => import('../views/icons/Icons')))
+const TypographyPage = Loadable(lazy(() => import('../views/utilities/TypographyPage')))
+const Shadow = Loadable(lazy(() => import('../views/utilities/Shadow')))
+const Error = Loadable(lazy(() => import('../views/authentication/Error')));
+const Register = Loadable(lazy(() => import('../views/authentication/Register')));
+const Login = Loadable(lazy(() => import('../views/authentication/Login')));
+const MettingPage = Loadable(lazy(() => import('../views/metting_page/MettingPage')));
+const MettingList = Loadable(lazy(() => import('../views/metting-list/MettingList')));
+const MettingCreate = Loadable(lazy(() => import('../views/metting-list/MettingCreate')));
+const MettingFile = Loadable(lazy(() => import('../views/metting-file/MettingFile')));
+const Router = [
+
+  {
+    path: '/',
+    element: <HeaderLayout />,
+    children: [
+      { path: '/', element: <Navigate to="/metting_page" /> },
+      // { path: '/', element: <Navigate to="/dashboard" /> },
+      { path: '/metting_page', exact: true, element: <MettingPage /> },
+      { path: '404', element: <Error /> },
+      { path: '/auth/register', element: <Register /> },
+      { path: '/auth/login', element: <Login /> },
+      { path: '*', element: <Navigate to="/auth/404" /> },
+    ],
+  },
+  {
+    path: '/',
+    element: <FullLayout />,
+    children: [
+     
+      { path: '/dashboard', exact: true, element: <Dashboard /> },
+      { path: '/sample-page', exact: true, element: <SamplePage /> },
+      { path: '/metting_list', exact: true, element: <MettingList /> },
+      { path: '/metting_create', exact: true, element: <MettingCreate /> },
+      { path: '/metting_file', exact: true, element: <MettingFile /> },
+      { path: '/icons', exact: true, element: <Icons /> },
+      { path: '/ui/typography', exact: true, element: <TypographyPage /> },
+      { path: '/ui/shadow', exact: true, element: <Shadow /> },
+      { path: '*', element: <Navigate to="/auth/404" /> },
+    ],
+  },
+  {
+    path: '/auth',
+    element: <BlankLayout />,
+    children: [
+      { path: '404', element: <Error /> },
+      { path: '/auth/register', element: <Register /> },
+      { path: '/auth/login', element: <Login /> },
+      { path: '*', element: <Navigate to="/auth/404" /> },
+    ],
+  },
+];
+
+export default Router;
