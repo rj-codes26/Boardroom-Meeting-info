@@ -4,7 +4,7 @@ import SidebarItems from './SidebarItems';
 import { Upgrade } from './Updrade';
 
 const Sidebar = (props) => {
-
+  const React = require('react');
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up("lg"));
 
   const sidebarWidth = '270px';

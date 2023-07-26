@@ -1,7 +1,6 @@
 import React from 'react';
 import { Grid, Box } from '@mui/material';
-import PageContainer from 'src/components/container/PageContainer';
-
+import PageContainer from '../../components/container/PageContainer';
 // components
 import SalesOverview from './components/SalesOverview';
 import YearlyBreakup from './components/YearlyBreakup';

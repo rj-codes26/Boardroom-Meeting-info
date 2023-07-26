@@ -1,6 +1,6 @@
 import React from 'react';
 import { Typography } from '@mui/material';
-import PageContainer from 'src/components/container/PageContainer';
+import PageContainer from '../../components/container/PageContainer';
 import DashboardCard from '../../components/shared/DashboardCard';
 import { Grid, Box } from '@mui/material';
 // components
@@ -11,7 +11,7 @@ import ProductPerformance from './components/ProductPerformance';
 import Blog from './components/Blog';
 import DailyCalender from './components/DailyCalender';
 import ProfileDetails from './components/ProfileDetails';
-import ProfileImg from 'src/assets/images/profile/Boardroom Image.jpg';
+import ProfileImg from '../../assets/images/profile/Boardroom Image.jpg';
 
 
 const SamplePage = () => {

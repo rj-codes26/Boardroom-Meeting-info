@@ -7,7 +7,7 @@ import Profile from './Profile';
 import { IconBellRinging, IconMenu } from '@tabler/icons';
 import { Link } from 'react-router-dom';
 import './NavBar.css';
-import ProfileImg from 'src/assets/images/logos/logo-2.png';
+import ProfileImg from '../../../assets/images/logos/logo-2.png';
 const Header = (props) => {
 
   // const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));

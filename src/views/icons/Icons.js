@@ -1,5 +1,5 @@
 import React from 'react';
-import PageContainer from 'src/components/container/PageContainer';
+import PageContainer from '../../components/container/PageContainer';
 import DashboardCard from '../../components/shared/DashboardCard';
 
 

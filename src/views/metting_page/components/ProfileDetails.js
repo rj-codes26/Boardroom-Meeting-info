@@ -4,8 +4,8 @@ import { useTheme } from '@mui/material/styles';
 import DashboardCard from '../../../components/shared/DashboardCard';
 import Chart from 'react-apexcharts';
 import { Grid, Stack, Typography, Avatar,Button } from '@mui/material';
-import ProfileImg from 'src/assets/images/profile/Boardroom Image.jpg';
-import PageContainer from 'src/components/container/PageContainer';
+import ProfileImg from '../../../assets/images/profile/Boardroom Image.jpg';
+import PageContainer from '../../../components/container/PageContainer';
 import { Link } from "react-router-dom";
 import './DailyCalendar.css'; 
 const ProfileDetails = () => {
