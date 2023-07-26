@@ -146,7 +146,7 @@ const MettingList = () => {
                         <MenuItem value="2">Declined</MenuItem>
                       </Select>
                    <br/>
-                    <div className="col-md-6" style={{width:"180px"}}>
+                    <div className="col-md-6" style={{width:"180px"}}> 
                       <Button color="primary" variant="contained" onClick={() => updateBookingStatus(booking.id)}>Update Status</Button>
                     </div>
                  </FormControl>
