@@ -12,7 +12,7 @@
   top: 0;
   width: 100%;
   box-shadow: 0 4px 20px hsla(207, 24%, 35%, 0.1);
-  background-color: #240a70;
+  background-color: #0c54a0;
   z-index: 1;
 }
 
@@ -24,9 +24,10 @@ nav {
 }
 
 .logo a {
-  font-size: 24px;
+  font-size: 34px;
   font-weight: bold;
   color: #fff;
+  text-align:"center";
 }
 
 .logo a span {
@@ -72,7 +73,7 @@ nav {
 @media only screen and (max-width: 950px) {
   .menu {
     flex-direction: column;
-    background-color: #240a70;
+    background-color: #0c54a0;
     align-items: start;
     position: absolute;
     top: 70px;

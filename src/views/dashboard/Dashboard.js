@@ -16,8 +16,9 @@ const Dashboard = () => {
     <PageContainer title="Dashboard" description="this is Dashboard">
       <Box>
         <Grid container spacing={3}>
-          <Grid item xs={12} lg={8}>
-            {/* <SalesOverview /> */}
+          <Grid item xs={12} lg={12}>
+            
+            <SalesOverview />
           </Grid>
           <Grid item xs={12} lg={4}>
             <Grid container spacing={3}>
@@ -36,7 +37,7 @@ const Dashboard = () => {
             {/* <ProductPerformance /> */}
           </Grid>
           <Grid item xs={12}>
-            <Blog />
+            {/* <Blog /> */}
           </Grid>
         </Grid>
       </Box>

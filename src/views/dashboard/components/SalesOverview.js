@@ -4,6 +4,7 @@ import { useTheme } from '@mui/material/styles';
 import DashboardCard from '../../../components/shared/DashboardCard';
 import Chart from 'react-apexcharts';
 
+import { Typography } from '@mui/material';
 
 const SalesOverview = () => {
 
@@ -90,25 +91,15 @@ const SalesOverview = () => {
 
     return (
 
-        <DashboardCard title="Sales Overview" action={
-            <Select
-                labelId="month-dd"
-                id="month-dd"
-                value={month}
-                size="small"
-                onChange={handleChange}
-            >
-                <MenuItem value={1}>March 2023</MenuItem>
-                <MenuItem value={2}>April 2023</MenuItem>
-                <MenuItem value={3}>May 2023</MenuItem>
-            </Select>
-        }>
-            <Chart
+        <DashboardCard title="" >
+            <Typography variant="h3" mb={1} style={{textAlign:"center",color:"#0c54a0",lineHeight:" 50px"}}>Welcome To the Jaipuria Board Room Booking System</Typography>
+          
+            {/* <Chart
                 options={optionscolumnchart}
                 series={seriescolumnchart}
                 type="bar"
                 height="370px"
-            />
+            /> */}
         </DashboardCard>
     );
 };

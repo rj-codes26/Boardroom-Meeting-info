@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button } from '@mui/material';
+import { Box,Typography, Button,Table,TableBody,TableHead,TableRow,TableContainer,Paper,StyledTableCell,FormGroup,FormControl } from '@mui/material';
 import { Select, MenuItem } from '@mui/material';
+import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 import axios from 'axios';
 import Swal from 'sweetalert2'
 import * as Constants from '../../constants/Constants';
@@ -8,8 +9,42 @@ import PageContainer from 'src/components/container/PageContainer';
 import DashboardCard from '../../components/shared/DashboardCard';
 import './style.css'
 import { Grid} from '@mui/material';
+import { styled } from '@mui/material/styles';
+import { Link } from "react-router-dom";
+import TablePagination from '@mui/material/TablePagination';
 
 const MettingList = () => {
+  const [page, setPage] = React.useState(0);
+  const [rowsPerPage, setRowsPerPage] = React.useState(10);
+  
+  const handleChangePage = (event, newPage) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setRowsPerPage(+event.target.value);
+    setPage(0);
+  };
+  const StyledTableCell = styled(TableCell)(({ theme }) => ({
+    [`&.${tableCellClasses.head}`]: {
+      backgroundColor: theme.palette.common.black,
+      color: theme.palette.common.white,
+    },
+    [`&.${tableCellClasses.body}`]: {
+      fontSize: 14,
+    },
+  }));
+  
+  const StyledTableRow = styled(TableRow)(({ theme }) => ({
+    '&:nth-of-type(odd)': {
+      backgroundColor: theme.palette.action.hover,
+    },
+    // hide last border
+    '&:last-child td, &:last-child th': {
+      border: 0,
+    },
+  }));
+  
   const [bookings, setBookings] = useState([]);
   const [status, setStatus] = useState('');
 
@@ -50,59 +85,87 @@ const MettingList = () => {
 
   return (
     <PageContainer title="Meeting List" description="This is Meeting List">
-      <DashboardCard title="Meeting List">
+      <DashboardCard >
+      <Grid item xs={12} lg={12}>
+            <Grid container spacing={3}>
+              <Grid item xs={12}  lg={4}>
+              <Typography variant="h4" mb={1}>Meeting List</Typography>
+              </Grid>
+              <Grid item xs={12}  lg={4}>
+              </Grid>
+              <Grid item xs={12}  lg={4}>
+              <Button color="primary" variant="contained" size="large" fullWidth component={Link} to="/metting_create">
+              New Meetings
+            </Button>
+             
+            
+              </Grid>
+            </Grid>
+          </Grid>
+          <br/>
       <Grid container spacing={2}>
           <Grid item xs={12}>
-      <div className="table-responsive">
-              <table className="table table-bordered mb-0 text-center table-striped table-hover">
-          <thead className="thead-color">
-            <tr>
-              <th className="thead-padding">Id</th>
-              <th className="thead-padding">User Name</th>
-              <th className="thead-padding">Date</th>
-              <th className="thead-padding">Start Time</th>
-              <th className="thead-padding">End Time</th>
-              <th className="thead-padding">Priority</th>
-              <th className="thead-padding">Purpose</th>
-              <th className="thead-padding">Status</th>
-              <th className="thead-padding">Change Status</th>
-            </tr>
-          </thead>
-          <tbody>
+            
+          <TableContainer component={Paper}>
+        <Table sx={{ minWidth: 700 }} aria-label="customized table">
+          <TableHead className="thead-color">
+            <TableRow>
+              <StyledTableCell className="thead-padding">Id</StyledTableCell>
+              <StyledTableCell className="thead-padding">User Name</StyledTableCell>
+              <StyledTableCell className="thead-padding">Date</StyledTableCell>
+              <StyledTableCell className="thead-padding">Start Time</StyledTableCell>
+              <StyledTableCell className="thead-padding">End Time</StyledTableCell>
+              <StyledTableCell className="thead-padding">Priority</StyledTableCell>
+              <StyledTableCell className="thead-padding">Purpose</StyledTableCell>
+              <StyledTableCell className="thead-padding">Status</StyledTableCell>
+              <StyledTableCell className="thead-padding">Change Status</StyledTableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
             {bookings.map((booking, index) => (
-              <tr key={booking.id}>
-                <td>{++index}</td>
-                <td>{booking.users.name}</td>
-                <td>{booking.date}</td>
-                <td>{booking.start_time}</td>
-                <td>{booking.end_time}</td>
-                <td>{booking.priority}</td>
-                <td>{booking.description}</td>
-                <td>
+              <StyledTableRow key={booking.id}>
+                <StyledTableCell>{++index}</StyledTableCell>
+                <StyledTableCell>{booking.users.name}</StyledTableCell>
+                <StyledTableCell>{booking.date}</StyledTableCell>
+                <StyledTableCell>{booking.start_time}</StyledTableCell>
+                <StyledTableCell>{booking.end_time}</StyledTableCell>
+                <StyledTableCell>{booking.priority}</StyledTableCell>
+                <StyledTableCell>{booking.description}</StyledTableCell>
+                <StyledTableCell>
                   {booking.status === '0' && <div><span style={{ color: "blue" }}>Pending</span></div>}
                   {booking.status === '1' && <div><span style={{ color: "green" }}>Approved</span></div>}
                   {booking.status === '2' && <div><span style={{ color: "red" }}>Declined</span></div>}
-                </td>
-                <td>
-                  <div className="row">
-                    <div className="col-md-6">
+                </StyledTableCell>
+                <StyledTableCell>
+                <FormGroup>
+                <FormControl sx={{ m: 1, minWidth: 120 }}>
                       <Select value={status} onChange={handleStatusChange}>
                         <MenuItem value="">Select Status</MenuItem>
                         <MenuItem value="0">Pending</MenuItem>
                         <MenuItem value="1">Approved</MenuItem>
                         <MenuItem value="2">Declined</MenuItem>
                       </Select>
+                   <br/>
+                    <div className="col-md-6" style={{width:"180px"}}>
+                      <Button color="primary" variant="contained" onClick={() => updateBookingStatus(booking.id)}>Update Status</Button>
                     </div>
-                    <div className="col-md-6">
-                      <Button onClick={() => updateBookingStatus(booking.id)}>Update Status</Button>
-                    </div>
-                  </div>
-                </td>
-              </tr>
+                 </FormControl>
+                  </FormGroup>
+                </StyledTableCell>
+              </StyledTableRow>
             ))}
-          </tbody>
-        </table>
-        </div>
+          </TableBody>
+        </Table>
+        </TableContainer>
+        <TablePagination
+        rowsPerPageOptions={[10, 25, 100]}
+        component="div"
+        count={bookings.length}
+        rowsPerPage={rowsPerPage}
+        page={page}
+        onPageChange={handleChangePage}
+        onRowsPerPageChange={handleChangeRowsPerPage}
+      />
         </Grid>
         </Grid>
       </DashboardCard>

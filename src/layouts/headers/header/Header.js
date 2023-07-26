@@ -7,49 +7,49 @@ import Profile from './Profile';
 import { IconBellRinging, IconMenu } from '@tabler/icons';
 import { Link } from 'react-router-dom';
 import './NavBar.css';
-
+import ProfileImg from 'src/assets/images/logos/logo-2.png';
 const Header = (props) => {
 
   // const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
   // const lgDown = useMediaQuery((theme) => theme.breakpoints.down('lg'));
-
+  const AppBarStyled = styled(AppBar)(({ theme }) => ({
+    boxShadow: 'none',
+    background: theme.palette.background.paper,
+    justifyContent: 'center',
+    backdropFilter: 'blur(4px)',
+    [theme.breakpoints.up('lg')]: {
+      minHeight: '70px',
+    },
+  }));
+  const ToolbarStyled = styled(Toolbar)(({ theme }) => ({
+    width: '100%',
+    color: theme.palette.text.secondary,
+  }));
 
   const isLoggedIn = false;
   return (
-  //   <nav className="navbar">
-  //   <ul className="nav-list">
-  //     <li className="nav-item">
-  //       <Link to="/" className="nav-link">Home</Link>
-  //     </li>
-  //     <li className="nav-item">
-  //       <Link to="/about" className="nav-link">About</Link>
-  //     </li>
-  //     <li className="nav-item">
-  //       {isLoggedIn ? (
-  //         // If the user is logged in, show a link to the user's profile or dashboard.
-  //         <Link to="/dashboard" className="nav-link">Dashboard</Link>
-  //       ) : (
-  //         // If the user is not logged in, show a link to the login page.
-  //         <Link to="/login" className="nav-link">Login</Link>
-  //       )}
-  //     </li>
-  //   </ul>
-  // </nav>
-  <header class="header">
-  <nav>
+    <AppBarStyled position="sticky" color="default">
+      <div class="header">
+     <nav>
     <div class="logo">
-      <a href="index.html">Humayun.<span>K</span></a>
-    </div>
-    <input type="checkbox" id="menu-toggle"/>
+    <Box display="flex" justifyContent="center" alignItems="center">
+    <img src={ProfileImg} alt="img" style={{ width: '50%', height: 'auto' }} />
+    </Box>
+      {/* <a href="index.html">Humayun.<span>K</span></a> */}
+    </div> 
+    {/* <input type="checkbox" id="menu-toggle"/> */}
     
-    <label for="menu-toggle" class="menu-icon">&#9776;</label>
-    <ul class="menu">
+    {/* <label for="menu-toggle" class="menu-icon">&#9776;</label> */}
+    {/* <ul class="menu">
      <li> <Link to="/" className="nav-link">Home</Link></li>
      <li> <Link to="/" className="nav-link">Home</Link></li>
      <li> <Link to="auth/login" className="nav-link">Login</Link></li>
-    </ul>
-  </nav>
-</header>
+    </ul>  */}
+   </nav>
+   </div>
+  </AppBarStyled>
+  
+
   );
 };
 

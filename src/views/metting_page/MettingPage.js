@@ -11,21 +11,23 @@ import ProductPerformance from './components/ProductPerformance';
 import Blog from './components/Blog';
 import DailyCalender from './components/DailyCalender';
 import ProfileDetails from './components/ProfileDetails';
+import ProfileImg from 'src/assets/images/profile/Boardroom Image.jpg';
+
+
 const SamplePage = () => {
   return (
-    <PageContainer title="Sample Page" description="this is Sample page">
+    <PageContainer title="Sample Page" description="this is Sample page" >
 
-      
       <br/>
-      <Box>
+      <Box style={{backgroundColor:"fff",height: "400px"}}>
         <Grid container spacing={6}>
         <Grid item xs={12} lg={12}>
             <Grid container spacing={3}>
-              <Grid item xs={12}  lg={6}>
+           
+              <Grid item xs={12}  lg={12}>
+                {/* <DailyCalender /> */}
                 <ProfileDetails />
-              </Grid>
-              <Grid item xs={12}  lg={6}>
-                <DailyCalender />
+              
               </Grid>
             </Grid>
           </Grid> 
