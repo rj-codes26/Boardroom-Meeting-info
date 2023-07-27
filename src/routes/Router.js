@@ -8,7 +8,6 @@ const BlankLayout = Loadable(lazy(() => import('../layouts/blank/BlankLayout')))
 const HeaderLayout = Loadable(lazy(() => import('../layouts/headers/HeaderLayout')));
 
 /* ****Pages***** */
-const Dashboard = Loadable(lazy(() => import('../views/dashboard/Dashboard')))
 const SamplePage = Loadable(lazy(() => import('../views/sample-page/SamplePage')))
 const Icons = Loadable(lazy(() => import('../views/icons/Icons')))
 const TypographyPage = Loadable(lazy(() => import('../views/utilities/TypographyPage')))
@@ -17,9 +16,13 @@ const Error = Loadable(lazy(() => import('../views/authentication/Error')));
 const Register = Loadable(lazy(() => import('../views/authentication/Register')));
 const Login = Loadable(lazy(() => import('../views/authentication/Login')));
 const MettingPage = Loadable(lazy(() => import('../views/metting_page/MettingPage')));
+const Dashboard = Loadable(lazy(() => import('../views/dashboard/Dashboard')))
 const MettingList = Loadable(lazy(() => import('../views/metting-list/MettingList')));
 const MettingCreate = Loadable(lazy(() => import('../views/metting-list/MettingCreate')));
 const MettingFile = Loadable(lazy(() => import('../views/metting-file/MettingFile')));
+const SraffDashboard = Loadable(lazy(() => import('../views/staffs/dashboard/StaffDashboard')))
+const StaffMettingList = Loadable(lazy(() => import('../views/staffs/staff_metting-list/StaffMettingList')));
+const StaffMettingCreate = Loadable(lazy(() => import('../views/staffs/staff_metting-list/StaffMettingCreate')));
 const Router = [
 
   {
@@ -48,6 +51,18 @@ const Router = [
       { path: '/icons', exact: true, element: <Icons /> },
       { path: '/ui/typography', exact: true, element: <TypographyPage /> },
       { path: '/ui/shadow', exact: true, element: <Shadow /> },
+      { path: '*', element: <Navigate to="/auth/404" /> },
+    ],
+  },
+
+  {
+    path: '/',
+    element: <FullLayout />,
+    children: [
+     
+      { path: '/staff_dashboard', exact: true, element: <StaffDashboard /> },
+      { path: '/staff_metting_list', exact: true, element: <StaffMettingList /> },
+      { path: '/staff_metting_create', exact: true, element: <StaffMettingCreate /> },
       { path: '*', element: <Navigate to="/auth/404" /> },
     ],
   },

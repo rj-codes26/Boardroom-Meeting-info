@@ -7,12 +7,13 @@ import * as Constants from '../../constants/Constants';
 import PageContainer from '../../components/container/PageContainer';
 import DashboardCard from '../../components/shared/DashboardCard';
 import './style.css'
-import { Grid,InputLabel} from '@mui/material';
-import Button from 'react-bootstrap/Button';
+import { Grid,InputLabel,FormGroup,FormControlLabel,Button} from '@mui/material';
+import CustomTextField from '../../components/forms/theme-elements/CustomTextField';
 import Form from 'react-bootstrap/Form';
 import { styled } from '@mui/material/styles';
 import { Link,useNavigate } from "react-router-dom";
 import TablePagination from '@mui/material/TablePagination';
+
 
 const MettingCreate = () => {
   const navigate = useNavigate();
@@ -61,11 +62,10 @@ const MettingCreate = () => {
 
   return (
     <PageContainer title="Meeting List" description="This is Meeting List">
-      <DashboardCard title="Meeting List">
+      <DashboardCard title="Add New">
       <Grid container spacing={2}>
           <Grid item xs={12}>
-          <hr />
-              <div className="form-wrapper">
+       
                 {
                   Object.keys(validationError).length > 0 && (
                     <div className="row">
@@ -85,69 +85,69 @@ const MettingCreate = () => {
                 }
                 
                 <Form onSubmit={ createMeetings} >
-                
-                    
-                    <div className="row">
-                      <div className="col-md-4">
-                            <Form.Group controlId="Date">
+                <Grid container spacing={3}>
+                      <Grid item xs={6} lg={12}>
+                  
+                            <FormGroup controlId="Date">
                             <InputLabel id="demo-simple-select-disabled-label">Date</InputLabel>
-                                <Form.Control name="name" type="date" value={date} onChange={(event)=>{
+                                <CustomTextField name="name" type="date" value={date} onChange={(event)=>{
                                   setDate(event.target.value)
 
                                 }}/>
-                            </Form.Group>  
-                      </div>
-                    <div className="col-md-4">
-                        <Form.Group controlId="Start Date">
-                          <Form.Label>Start Time</Form.Label>
-                          <Form.Control name="start_time" type="time" value={start_time} onChange={(event)=>{
+                            </FormGroup>  
+                     </Grid>
+                     </Grid>
+                     <Grid container spacing={3}>
+                     <Grid item xs={6} lg={6}>
+                        <FormGroup controlId="Start Time">
+                          <InputLabel>Start Time</InputLabel>
+                          <CustomTextField name="start_time" type="time" value={start_time} onChange={(event)=>{
                                 setStartTime(event.target.value)
-
-                              }}/>
-                              
-                          </Form.Group> 
-                    </div>
-                    <div className="col-md-4">
-                      <Form.Group controlId="End Time">
-                            <Form.Label>End timr</Form.Label>
-                            <Form.Control name="end_date" type="time" value={end_time} onChange={(event)=>{
+                              }}/>                              
+                          </FormGroup> 
+                  
+                      </Grid>
+                      <Grid item xs={6} lg={6}>
+                           <FormGroup controlId="End Time">
+                            <InputLabel>End time</InputLabel>
+                            <CustomTextField name="end_date" type="time" value={end_time} onChange={(event)=>{
                                   setEndTime(event.target.value)
                                 }}/>
                                 
-                            </Form.Group>  
-                    </div>
-                    <br/>
-                    <div className="row" style={{marginTop:"15px"}}>
-                    <div className="col-md-6">
-                        <Form.Group controlId="Status">
-                          <Form.Label>Priority</Form.Label><br />
-                            <select name="{priority}"    className="form-control" onChange={(event)=>{ setPriorty(event.target.value)}}> 
-                                <option value="">Select Type</option>
-                                <option value="High">High</option>
-                                <option value="Medium">Medium</option>
-                                <option value="Low">Low</option>
-                            </select>
-                        </Form.Group>  
-                    </div>
-
-                    <div className="col-md-6">
-                          <Form.Group controlId="Name">
-                              <Form.Label>Description</Form.Label>
-                              <Form.Control name="name" type="textarea" value={description} onChange={(event)=>{
+                            </FormGroup>  
+                  
+                          </Grid>
+                      </Grid>
+                      <Grid container spacing={3}>
+                          <Grid item xs={6} lg={6}>
+                            <FormGroup controlId="Status">
+                              <InputLabel>Priority</InputLabel>
+                                <Select name="{priority}" onChange={(event)=>{ setPriorty(event.target.value)}}> 
+                                <MenuItem default value="Select Status">Select Status</MenuItem>
+                                <MenuItem value="0">Pending</MenuItem>
+                                <MenuItem value="1">Approved</MenuItem>
+                                <MenuItem value="2">Declined</MenuItem>
+                                </Select>
+                            </FormGroup>  
+                        </Grid>
+                        <Grid item xs={6} lg={6}>
+                        
+                          <FormGroup controlId="Name">
+                              <InputLabel>Description</InputLabel>
+                              <CustomTextField name="name" type="textarea" value={description} onChange={(event)=>{
                                 setDescription(event.target.value)
 
                               }}/>
-                          </Form.Group>  
-                    </div>
-                    </div>
-                    </div>
-                    <Button variant="primary" className="btn btn-primary mt-3 float-end widthClass" size="md" block="block" type="submit" style={{width: "100%"}}>
-                      Save
-                    </Button>
+                          </FormGroup>  
+                        </Grid>
+                      </Grid>
+                      <br/><br/>
+                          <Button variant="contained" color="primary" 
+                          fullWidth type="submit">
+                            Save
+                          </Button>
+                      
                 </Form>
-              </div>
-    
-       
         </Grid>
         </Grid>
       </DashboardCard>

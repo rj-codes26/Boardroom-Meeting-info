@@ -45,6 +45,7 @@ const AuthLogin = ({ title, subtitle, subtext }) => {
         let userRole = userWithToken.user.roles.name;
         if("staff"==userRole){
             //navigate to  staff dashboard page
+            navigate('/staff_dashboard')
         }
         else if("admin" == userRole){
             //navigate to admin dasboard page

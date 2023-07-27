@@ -39,7 +39,7 @@ const ProfileDetails = () => {
             </Grid>
             <Grid item xs={6} lg={8}>
         <Button style={{backgroundColor:"#0c54a0",width: "400px",borderRadius:"10px"}} variant="contained" size="medium" textAlign="center" component={Link} to="/auth/login">
-              New Meetings
+              Login
             </Button>
             </Grid>
           </Grid>
