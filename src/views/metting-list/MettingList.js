@@ -83,6 +83,24 @@ const MettingList = () => {
     setStatus(e.target.value);
   };
 
+  // send email 
+
+  const sendMail = async (id) => {
+    await axios.get(Constants.API_PATH + '/send-mail/' + id).then(({ data }) => {
+      Swal.fire({
+        icon: "success",
+        text: data.message
+      })
+      fetchBookings()
+    }).catch(({ response: { data } }) => {
+      Swal.fire({
+        text: data.message,
+        icon: "error"
+      })
+    })
+  }
+
+
   return (
     <PageContainer title="Meeting List" description="This is Meeting List">
       <DashboardCard >
@@ -147,7 +165,9 @@ const MettingList = () => {
                       </Select>
                    <br/>
                     <div className="col-md-6" style={{width:"180px"}}> 
-                      <Button color="primary" variant="contained" onClick={() => updateBookingStatus(booking.id)}>Update Status</Button>
+                    <Button color="primary" variant="contained" onClick={() => {updateBookingStatus(booking.id);sendMail(booking.id) }}>Update Status</Button>
+
+                      {/* <Button color="primary" variant="contained" onclick={()=>sendMail(booking.id)} onClick={() => updateBookingStatus(booking.id)}>Update Status</Button> */}
                     </div>
                  </FormControl>
                   </FormGroup>
