@@ -4,7 +4,7 @@ import Loadable from '../layouts/full/shared/loadable/Loadable';
 
 /* ***Layouts**** */
 const FullLayout = Loadable(lazy(() => import('../layouts/full/FullLayout')));
-const StaffLayout = Loadable(lazy(() => import('../layouts/full/FullLayout')));
+const StaffLayout = Loadable(lazy(() => import('../layouts/full copy/FullLayout')));
 
 const BlankLayout = Loadable(lazy(() => import('../layouts/blank/BlankLayout')));
 const HeaderLayout = Loadable(lazy(() => import('../layouts/headers/HeaderLayout')));

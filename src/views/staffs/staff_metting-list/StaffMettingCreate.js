@@ -13,7 +13,7 @@ import Form from 'react-bootstrap/Form';
 import { styled } from '@mui/material/styles';
 import { Link,useNavigate } from "react-router-dom";
 import TablePagination from '@mui/material/TablePagination';
-
+import * as ApiService from '../../../service/ApiService';
 
 const MettingCreate = () => {
   const navigate = useNavigate();
@@ -25,7 +25,8 @@ const MettingCreate = () => {
   const [description, setDescription] = useState("")
   const [validationError,setValidationError] = useState({})
  
-
+  const userWithToken = ApiService.checkLogin;
+  console.log("User fetchedxcs-", userWithToken);
   const createMeetings = async (e) => {
     e.preventDefault();
     // console.log(name);

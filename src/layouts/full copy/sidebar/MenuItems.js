@@ -14,20 +14,15 @@ const Menuitems = [
     id: uniqueId(),
     title: 'Dashboard',
     icon: IconLayoutDashboard,
-    href: '/dashboard',
+    href: '/staff_dashboard',
   },
   {
     id: uniqueId(),
     title: 'Metting List',
     icon: IconAperture,
-    href: '/metting_list',
+    href: '/staff_metting_list',
   },
-  {
-    id: uniqueId(),
-    title: 'Metting Folder',
-    icon: IconCopy,
-    href: '/metting_file',
-  },
+ 
   // {
   //   navlabel: true,
   //   subheader: 'Utilities',
@@ -48,12 +43,12 @@ const Menuitems = [
   //   navlabel: true,
   //   subheader: 'Auth',
   // },
-  {
-    id: uniqueId(),
-    title: 'Login',
-    icon: IconLogin,
-    href: '/auth/login',
-  },
+  // {
+  //   id: uniqueId(),
+  //   title: 'Login',
+  //   icon: IconLogin,
+  //   href: '/auth/login',
+  // },
   // {
   //   id: uniqueId(),
   //   title: 'Register',

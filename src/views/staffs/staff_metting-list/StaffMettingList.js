@@ -12,11 +12,14 @@ import { Grid} from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { Link } from "react-router-dom";
 import TablePagination from '@mui/material/TablePagination';
-
+import * as ApiService from '../../../service/ApiService';
 const MettingList = () => {
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
-  
+  const userWithToken = ApiService.checkLogin;
+  const [bookings, setBookings] = useState([]);
+  const [status, setStatus] = useState('');
+  console.log("Ratna", userWithToken);
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
   };
@@ -45,60 +48,23 @@ const MettingList = () => {
     },
   }));
   
-  const [bookings, setBookings] = useState([]);
-  const [status, setStatus] = useState('');
-
+  
+const user_id = 2;
   useEffect(() => {
     fetchBookings();
   }, []);
 
   const fetchBookings = async () => {
     try {
-      const response = await axios.get(`${Constants.API_PATH}/bookings`);
+      const response = await axios.get(`${Constants.API_PATH}/booking_by_user/${user_id}`);
       setBookings(response.data);
     } catch (error) {
       console.error("Error fetching bookings:", error);
     }
   };
 
-  const updateBookingStatus = async (id) => {
-    try {
-      const userData = { status: status };
-      const response = await axios.patch(`${Constants.API_PATH}/bookings/${id}`, userData);
-      Swal.fire({
-        icon: "success",
-        text: response.data.message,
-      });
-      fetchBookings(); // Update the bookings after successful status update
-    } catch (error) {
-      if (error.response.status === 422) {
-        console.error("Validation Error:", error.response.data.errors);
-      } else {
-        console.error("Error updating status:", error.response.data.message);
-      }
-    }
-  };
+ 
 
-  const handleStatusChange = (e) => {
-    setStatus(e.target.value);
-  };
-
-  // send email 
-
-  const sendMail = async (id) => {
-    await axios.get(Constants.API_PATH + '/send-mail/' + id).then(({ data }) => {
-      Swal.fire({
-        icon: "success",
-        text: data.message
-      })
-      fetchBookings()
-    }).catch(({ response: { data } }) => {
-      Swal.fire({
-        text: data.message,
-        icon: "error"
-      })
-    })
-  }
 
 
   return (
@@ -155,22 +121,12 @@ const MettingList = () => {
                   {booking.status === '2' && <div><span style={{ color: "red" }}>Declined</span></div>}
                 </StyledTableCell>
                 <StyledTableCell>
-                <FormGroup>
-                <FormControl sx={{ m: 1, minWidth: 120 }}>
-                      <Select value={status} onChange={handleStatusChange}>
-                        <MenuItem value="">Select Status</MenuItem>
-                        <MenuItem value="0">Pending</MenuItem>
-                        <MenuItem value="1">Approved</MenuItem>
-                        <MenuItem value="2">Declined</MenuItem>
-                      </Select>
-                   <br/>
-                    <div className="col-md-6" style={{width:"180px"}}> 
-                    <Button color="primary" variant="contained" onClick={() => {updateBookingStatus(booking.id);sendMail(booking.id) }}>Update Status</Button>
-
-                      {/* <Button color="primary" variant="contained" onclick={()=>sendMail(booking.id)} onClick={() => updateBookingStatus(booking.id)}>Update Status</Button> */}
-                    </div>
-                 </FormControl>
-                  </FormGroup>
+                <Button to="/{booking.id}/" variant="outlined" color="primary" component={Link} fullWidth>
+                Edit
+                </Button>
+                
+                     
+                
                 </StyledTableCell>
               </StyledTableRow>
             ))}

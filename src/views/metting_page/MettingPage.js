@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from "react";
 import { Typography } from '@mui/material';
 import PageContainer from '../../components/container/PageContainer';
 import DashboardCard from '../../components/shared/DashboardCard';
@@ -14,7 +14,19 @@ import ProfileDetails from './components/ProfileDetails';
 import ProfileImg from '../../assets/images/profile/Boardroom Image.jpg';
 
 
-const SamplePage = (prpos) => {
+function SamplePage(prpos) {
+  
+  const autoRefresh = () => {
+    window.location.reload();
+  };
+
+  useEffect(() => {
+    const intervalId = setInterval(autoRefresh, 10000); // Refresh every 10 seconds (10000 milliseconds)
+
+    return () => {
+      clearInterval(intervalId); // Clean up the interval on component unmount
+    };
+  }, []);
   return (
     <PageContainer title="Sample Page" description="this is Sample page" >
 

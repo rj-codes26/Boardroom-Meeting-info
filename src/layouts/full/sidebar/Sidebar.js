@@ -1,5 +1,5 @@
 import { useMediaQuery, Box, Drawer } from '@mui/material';
-import Logo from '../shared/logo/Logo';
+import Logo from '../../../assets/images/logos/logo-2.png';
 import SidebarItems from './SidebarItems';
 import { Upgrade } from './Updrade';
 
