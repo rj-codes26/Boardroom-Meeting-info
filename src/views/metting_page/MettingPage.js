@@ -9,7 +9,7 @@ import YearlyBreakup from './components/YearlyBreakup';
 import RecentTransactions from './components/RecentTransactions';
 import ProductPerformance from './components/ProductPerformance';
 import Blog from './components/Blog';
-import DailyCalender from './components/DailyCalender';
+import ButtonData from './components/Button';
 import ProfileDetails from './components/ProfileDetails';
 import ProfileImg from '../../assets/images/profile/Boardroom Image.jpg';
 
@@ -29,10 +29,32 @@ const SamplePage = () => {
                 <ProfileDetails />
               
               </Grid>
+             
             </Grid>
           </Grid> 
           
         </Grid>
+      </Box>
+      <br/>
+      <br/>
+      <br/>
+      <br/>
+      <br/>
+      <br/> <br/>
+      <br/>
+      <br/>
+      <Box>
+      <Grid container spacing={6}>
+        <Grid item xs={12} lg={12}>
+            <Grid container spacing={3}>
+           
+              <Grid item xs={12}  lg={12}>
+                <ButtonData />
+              
+              </Grid>
+              </Grid>
+              </Grid>
+              </Grid>
       </Box>
     </PageContainer>
   );
