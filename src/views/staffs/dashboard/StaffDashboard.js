@@ -44,4 +44,4 @@ const StaffDashboard = () => {
   );
 };
 
-export default Dashboard;
+export default StaffDashboard;

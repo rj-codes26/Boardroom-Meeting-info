@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Select, MenuItem } from '@mui/material';
+import { MenuItem } from '@mui/material';
 import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 import axios from 'axios';
 import Swal from 'sweetalert2'
@@ -13,8 +13,8 @@ import Form from 'react-bootstrap/Form';
 import { styled } from '@mui/material/styles';
 import { Link,useNavigate } from "react-router-dom";
 import TablePagination from '@mui/material/TablePagination';
-
-
+import * as ApiService from '../../service/ApiService';
+import Select, { SelectChangeEvent } from '@mui/material/Select';
 const MettingCreate = () => {
   const navigate = useNavigate();
 
@@ -25,7 +25,8 @@ const MettingCreate = () => {
   const [description, setDescription] = useState("")
   const [validationError,setValidationError] = useState({})
  
-
+  const userWithToken = ApiService.checkLogin;
+  console.log("User fetchedxcs-", userWithToken);
   const createMeetings = async (e) => {
     e.preventDefault();
     // console.log(name);
@@ -120,13 +121,14 @@ const MettingCreate = () => {
                       </Grid>
                       <Grid container spacing={3}>
                           <Grid item xs={6} lg={6}>
+                         
                             <FormGroup controlId="Status">
                               <InputLabel>Priority</InputLabel>
                                 <Select name="{priority}" onChange={(event)=>{ setPriorty(event.target.value)}}> 
                                 <MenuItem default value="Select Status">Select Status</MenuItem>
-                                <MenuItem value="0">Pending</MenuItem>
-                                <MenuItem value="1">Approved</MenuItem>
-                                <MenuItem value="2">Declined</MenuItem>
+                                <MenuItem value="0">Low</MenuItem>
+                                <MenuItem value="1">Medium</MenuItem>
+                                <MenuItem value="2">High</MenuItem>
                                 </Select>
                             </FormGroup>  
                         </Grid>

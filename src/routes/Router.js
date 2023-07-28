@@ -4,6 +4,8 @@ import Loadable from '../layouts/full/shared/loadable/Loadable';
 
 /* ***Layouts**** */
 const FullLayout = Loadable(lazy(() => import('../layouts/full/FullLayout')));
+const StaffLayout = Loadable(lazy(() => import('../layouts/full/FullLayout')));
+
 const BlankLayout = Loadable(lazy(() => import('../layouts/blank/BlankLayout')));
 const HeaderLayout = Loadable(lazy(() => import('../layouts/headers/HeaderLayout')));
 
@@ -20,7 +22,7 @@ const Dashboard = Loadable(lazy(() => import('../views/dashboard/Dashboard')))
 const MettingList = Loadable(lazy(() => import('../views/metting-list/MettingList')));
 const MettingCreate = Loadable(lazy(() => import('../views/metting-list/MettingCreate')));
 const MettingFile = Loadable(lazy(() => import('../views/metting-file/MettingFile')));
-const SraffDashboard = Loadable(lazy(() => import('../views/staffs/dashboard/StaffDashboard')))
+const StaffDashboard = Loadable(lazy(() => import('../views/staffs/dashboard/StaffDashboard')))
 const StaffMettingList = Loadable(lazy(() => import('../views/staffs/staff_metting-list/StaffMettingList')));
 const StaffMettingCreate = Loadable(lazy(() => import('../views/staffs/staff_metting-list/StaffMettingCreate')));
 const Router = [
@@ -57,7 +59,7 @@ const Router = [
 
   {
     path: '/',
-    element: <FullLayout />,
+    element: <StaffLayout />,
     children: [
      
       { path: '/staff_dashboard', exact: true, element: <StaffDashboard /> },
