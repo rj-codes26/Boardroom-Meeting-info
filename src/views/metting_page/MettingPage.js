@@ -14,7 +14,7 @@ import ProfileDetails from './components/ProfileDetails';
 import ProfileImg from '../../assets/images/profile/Boardroom Image.jpg';
 
 
-const SamplePage = () => {
+const SamplePage = (prpos) => {
   return (
     <PageContainer title="Sample Page" description="this is Sample page" >
 

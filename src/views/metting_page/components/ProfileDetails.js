@@ -13,14 +13,23 @@ import * as Constants from '../../../constants/Constants';
 
 const ProfileDetails = () => {
   const [bookings, setBookings] = useState([]);
+
+  useEffect(() => {
+    fetchBookings();
+  }, []);
+
   const fetchBookings = async () => {
     try {
-      const response = await axios.get(`${Constants.API_PATH}/bookings`);
+      const response = await axios.get(`${Constants.API_PATH}/today_current_bookings`);
       setBookings(response.data);
+      console.log("ds",response.data);
     } catch (error) {
       console.error("Error fetching bookings:", error);
     }
   };
+console.log('z',bookings)
+
+
 
    
     return (
@@ -31,14 +40,14 @@ const ProfileDetails = () => {
      
           <Grid item xs={12} lg={5}> 
                   <br/>
-                 
-                  <Typography variant="h3" mb={1} style={{textAlign:"center",color:"#0c54a0",lineHeight:" 70px"}}>Meeting Presently Underway</Typography>
-                  
-                 
-                  <Typography variant="h3" mb={1} style={{textAlign:"center",color:"#0c54a0",lineHeight:" 70px"}}>Date........... Time...............</Typography>
-                  {bookings.map((booking) => ( <Typography variant="h3" mb={1} style={{textAlign:"center",color:"#0c54a0",lineHeight:" 70px"}}>Topic {booking.description}</Typography> ))} 
-                  <Typography variant="h3" mb={1} style={{textAlign:"center",color:"#0c54a0",lineHeight:" 70px"}}>By...................................</Typography>
-                  
+                  {bookings.map((product) => (
+                  <div>
+                  <Typography variant="h3" mb={1} style={{textAlign:"center",color:"#0c54a0",lineHeight:" 70px",fontSize:"30px"}}>Meeting Presently Underway</Typography>
+                  <Typography variant="h3" mb={1} style={{textAlign:"center",color:"#0c54a0",lineHeight:" 70px",fontSize:"20px"}}>Date  :{product.date} Time : {product.start_time}-{product.end_time}</Typography>
+                  <Typography variant="h3" mb={1} style={{textAlign:"center",color:"#0c54a0",lineHeight:" 70px"}}>Topic : {product.topic}</Typography> 
+                  <Typography variant="h3" mb={1} style={{textAlign:"center",color:"#0c54a0",lineHeight:" 70px"}}>By : {product.users.name}</Typography>
+                  </div>
+                  ))} 
           </Grid>
          
           <Grid item xs={12}  lg={7} >
