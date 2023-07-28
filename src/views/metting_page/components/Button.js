@@ -11,7 +11,7 @@ const ButtonData = () => {
        
   
      <Grid item xs={12} lg={8}> 
-<Button style={{backgroundColor:"#0c54a0",width: "200px",height:" 47px",fontSize: "20px", borderRadius:"10px",marginLeft:"450px"}} variant="contained" size="medium" textAlign="center" component={Link} to="/auth/login">
+<Button style={{backgroundColor:"#0c54a0",width: "280px",height:" 47px",fontSize: "20px", borderRadius:"10px",marginLeft:"460px"}} variant="contained" size="medium" textAlign="center" component={Link} to="/auth/login">
       Login to Book
     </Button>
     </Grid> 

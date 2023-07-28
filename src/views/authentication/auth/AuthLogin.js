@@ -60,7 +60,7 @@ const AuthLogin = ({ title, subtitle, subtext }) => {
     <>
         {title ? (
             <Typography fontWeight="700" variant="h2" mb={1}>
-                {title}
+               Login
             </Typography>
         ) : null}
 

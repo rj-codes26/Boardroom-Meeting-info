@@ -35,23 +35,29 @@ console.log('z',bookings)
     return (
        <>
     {/* <Grid style={{paddingLeft:"141px",paddingRight:"150px",marginTop:"0px",height:"88px"}}> */}
-    <Grid style={{marginTop:"10px",height:"88px"}}>
+    <Grid style={{marginTop:"40px",height:"88px"}}>
        <Grid container spacing={2} style={{backgroundColor:"#fff",borderRadius:"0px",background:"linear-gradient(135deg, rgb(254 254 254) 0%, rgb(254 254 254) 100%)",boxShadow: "rgb(254 254 254) 0px 0px 15px 0px"}}>
      
-          <Grid item xs={12} lg={5}> 
+          <Grid item xs={16} lg={6}> 
                   <br/>
-                  {bookings.map((product) => (
-                  <div>
-                  <Typography variant="h3" mb={1} style={{textAlign:"center",color:"#0c54a0",lineHeight:" 70px",fontSize:"30px"}}>Meeting Presently Underway</Typography>
-                  <Typography variant="h3" mb={1} style={{textAlign:"center",color:"#0c54a0",lineHeight:" 70px",fontSize:"20px"}}>Date  :{product.date} Time : {product.start_time}-{product.end_time}</Typography>
-                  <Typography variant="h3" mb={1} style={{textAlign:"center",color:"#0c54a0",lineHeight:" 70px"}}>Topic : {product.topic}</Typography> 
-                  <Typography variant="h3" mb={1} style={{textAlign:"center",color:"#0c54a0",lineHeight:" 70px"}}>By : {product.users.name}</Typography>
-                  </div>
-                  ))} 
+                  {bookings.length > 0 ? (
+                  bookings.map((product) => (
+                    <div key={product.id}>
+                      <Typography variant="h3" mb={1} style={{ textAlign: "center", color: "#0c54a0", lineHeight: "65px", fontSize: "35px" }}>Meeting Presently Underway</Typography>
+                      <Typography variant="h3" mb={1} style={{ textAlign: "center", color: "#0c54a0", lineHeight: "65px", fontSize: "24px", marginLeft: "8px" }}>Date: <span>{product.date}</span> - Time: <span>{product.start_time} | {product.end_time}</span></Typography>
+                      <Typography variant="h3" mb={1} style={{ textAlign: "left", color: "#0c54a0", lineHeight: "65px", marginLeft: "46px" }}>Topic: {product.topic}</Typography>
+                      <Typography variant="h3" mb={1} style={{ textAlign: "left", color: "#0c54a0", lineHeight: "65px", marginLeft: "46px" }}>By: {product.users.name}</Typography>
+                    </div>
+                  ))
+                ) : (
+                  <Typography variant="h3" mb={1} style={{ textAlign: "center", color: "#0c54a0", lineHeight: "65px", fontSize: "35px" }}>No Meeting Presently Underway</Typography>
+                )}
+
           </Grid>
          
-          <Grid item xs={12}  lg={7} >
-                    <img src={ProfileImg} alt="img" style={{marginLeft:"-38px",marginTop:"-17px"}} />
+          <Grid item xs={8}  lg={4} >
+                    <img src={ProfileImg} alt="img" style={{marginTop:"-6px",height: "400px"}} />
+           
           </Grid>
           </Grid>
         </Grid>
