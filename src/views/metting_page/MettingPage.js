@@ -20,7 +20,7 @@ const SamplePage = () => {
 
       <br/>
       <Box style={{backgroundColor:"fff",height: "400px"}}>
-        <Grid container spacing={6}>
+        <Grid container spacing={4}>
         <Grid item xs={12} lg={12}>
             <Grid container spacing={3}>
            
