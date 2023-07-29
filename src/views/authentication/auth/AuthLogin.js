@@ -12,13 +12,15 @@ import { Link, useNavigate } from 'react-router-dom';
 
 import CustomTextField from '../../../components/forms/theme-elements/CustomTextField';
 import * as ApiService from '../../../service/ApiService';
-
+import {useAuthDispatch, useAuthState} from '../../../Context/context';
 
 const AuthLogin = ({ title, subtitle, subtext }) => {
 
     //const [loginState, setLoginState] = useState({username:'',password:''});
     const [username,setUserName] = useState();
     const [password,setPassword] = useState();
+    const dispatch = useAuthDispatch();
+
    const navigate = useNavigate();
     const doLogin = async()=>{
         console.log("username-",username,"-password-",password);
@@ -27,30 +29,22 @@ const AuthLogin = ({ title, subtitle, subtext }) => {
             email:username,
             password:password
         }
-        const userWithToken = await ApiService.checkLogin(req);
-        console.log("User fetched-", userWithToken);
-        if(userWithToken !== undefined){
-            saveUserInLocalStorage(userWithToken);
-            navigateToDashboard(userWithToken);
-            
+        const user = await ApiService.checkLogin(dispatch,req);
+        console.log("User fetched-", user);
+        if(user !== undefined){
+            navigateToDashboard(user);  
         }
     }
 
-    const saveUserInLocalStorage =(userWithToken)=>{
-        //save in local storage
-        
-    }
-
-    const navigateToDashboard = (userWithToken)=>{
-        let userRole = userWithToken.user.roles.name;
-        console.log(userRole);
+    const navigateToDashboard = (user)=>{
+        let userRole = user.roles.name;
         if("staff"==userRole){
             //navigate to  staff dashboard page
             navigate('/staff_dashboard')
         }
         else if("admin" == userRole){
             //navigate to admin dasboard page
-            navigate('/staff_dashboard')
+            navigate('/dashboard')
             // navigate('/dashboard')
         }
 

@@ -3,9 +3,12 @@ import { Grid, Box } from '@mui/material';
 import PageContainer from '../../../components/container/PageContainer';
 // components
 import SalesOverview from './components/SalesOverview';
-
+import { useAuthState } from '../../../Context/context';
 
 const StaffDashboard = () => {
+  const userState = useAuthState();
+  console.log("User state -",userState);
+  console.log("user - ",userState.user);
   return (
     <PageContainer title="Dashboard" description="this is Dashboard">
       <Box>

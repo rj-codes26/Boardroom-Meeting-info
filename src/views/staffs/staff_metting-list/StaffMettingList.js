@@ -10,13 +10,18 @@ import { Grid} from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { Link } from "react-router-dom";
 import TablePagination from '@mui/material/TablePagination';
-import * as ApiService from '../../../service/ApiService';
+import { useAuthState } from '../../../Context/context';
+
 const MettingList = () => {
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
-  const userWithToken = ApiService.checkLogin;
   const [bookings, setBookings] = useState([]);
-  console.log("Ratna", userWithToken);
+  //user data
+  const userState = useAuthState();
+  const user = userState.user;
+  console.log("User state -",userState);
+  console.log("user - ",user);
+  
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
   };
