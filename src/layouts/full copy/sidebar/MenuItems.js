@@ -1,5 +1,5 @@
 import {
-  IconAperture, IconCopy, IconLayoutDashboard, IconLogin, IconMoodHappy, IconTypography, IconUserPlus
+  IconAperture,  IconLayoutDashboard,
 } from '@tabler/icons';
 
 import { uniqueId } from 'lodash';

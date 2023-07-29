@@ -1,18 +1,16 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Select, MenuItem } from '@mui/material';
-import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 import axios from 'axios';
 import Swal from 'sweetalert2'
 import * as Constants from '../../../constants/Constants';
 import PageContainer from '../../../components/container/PageContainer';
 import DashboardCard from '../../../components/shared/DashboardCard';
 import './style.css'
-import { Grid,InputLabel,FormGroup,FormControlLabel,Button} from '@mui/material';
+import { Grid,InputLabel,FormGroup,Button} from '@mui/material';
 import CustomTextField from '../../../components/forms/theme-elements/CustomTextField';
 import Form from 'react-bootstrap/Form';
-import { styled } from '@mui/material/styles';
-import { Link,useNavigate } from "react-router-dom";
-import TablePagination from '@mui/material/TablePagination';
+
+import { useNavigate } from "react-router-dom";
 import * as ApiService from '../../../service/ApiService';
 
 const MettingCreate = () => {
@@ -143,9 +141,9 @@ const MettingCreate = () => {
                               <InputLabel style={{fontSize: "16px",lineHeight: "50px",textTransform: "uppercase",fontWeight:" 600",color: "#1c48c3"}}>Priority</InputLabel>
                                 <Select name="{priority}" onChange={(event)=>{ setPriorty(event.target.value)}}> 
                                 <MenuItem default value="Select Status">Select Status</MenuItem>
-                                <MenuItem value="0">Low</MenuItem>
-                                <MenuItem value="1">Medium</MenuItem>
-                                <MenuItem value="2">High</MenuItem>
+                                <MenuItem value="Low">Low</MenuItem>
+                                <MenuItem value="Medium">Medium</MenuItem>
+                                <MenuItem value="High">High</MenuItem>
                                 </Select>
                             </FormGroup>  
                         </Grid>

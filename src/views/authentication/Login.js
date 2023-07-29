@@ -37,7 +37,7 @@ const Login2 = () => {
             justifyContent="center"
             alignItems="center"
           > */}
-            <Card elevation={35} sx={{ p: 4, zIndex: 1, width: '100%', maxWidth: '500px' }}>
+            <Card elevation={6} sx={{ p: 4, zIndex: 1, width: '100%', maxWidth: '500px' }}>
               <Box display="flex" alignItems="center" justifyContent="center">
                 {/* <Logo /> */}
                 <Typography variant="h3" mb={1} style={{textAlign:"center",color:"#0c54a0",fontSize:"35px"}}>Login</Typography>

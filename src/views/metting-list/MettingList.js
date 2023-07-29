@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box,Typography, Button,Table,TableBody,TableHead,TableRow,TableContainer,Paper,StyledTableCell,FormGroup,FormControl } from '@mui/material';
+import { Typography, Button,Table,TableBody,TableHead,TableRow,TableContainer,Paper,FormGroup,FormControl } from '@mui/material';
 import { Select, MenuItem } from '@mui/material';
 import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 import axios from 'axios';
@@ -143,7 +143,8 @@ const MettingList = () => {
             {bookings.map((booking, index) => (
               <StyledTableRow key={booking.id}>
                 <StyledTableCell>{++index}</StyledTableCell>
-                <StyledTableCell>{booking.users.name}</StyledTableCell>
+                <StyledTableCell>  
+                </StyledTableCell>
                 <StyledTableCell>{booking.date}</StyledTableCell>
                 <StyledTableCell>{booking.start_time}</StyledTableCell>
                 <StyledTableCell>{booking.end_time}</StyledTableCell>
