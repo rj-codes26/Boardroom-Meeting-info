@@ -46,7 +46,7 @@ const MettingCreate = () => {
         icon:"success",
         text:data.message
       })
-      navigate('/booking_slot');
+      navigate('/staff_metting_list');
      
       //  navigate("/")
     }).catch(({response})=>{

@@ -22,8 +22,8 @@ const Register2 = () => (
         },
       }}
     >
-      <Grid container spacing={0} justifyContent="center" sx={{ height: '100vh' }}>
-        <Grid
+      <Grid container spacing={0} justifyContent="center" sx={{ height: '60vh' }}>
+        {/* <Grid
           item
           xs={12}
           sm={12}
@@ -32,7 +32,7 @@ const Register2 = () => (
           display="flex"
           justifyContent="center"
           alignItems="center"
-        >
+        > */}
           <Card elevation={9} sx={{ p: 4, zIndex: 1, width: '100%', maxWidth: '500px' }}>
             <Box display="flex" alignItems="center" justifyContent="center">
               {/* <Logo /> */}
@@ -64,7 +64,7 @@ const Register2 = () => (
               }
             />
           </Card>
-        </Grid>
+        {/* </Grid> */}
       </Grid>
     </Box>
   </PageContainer>

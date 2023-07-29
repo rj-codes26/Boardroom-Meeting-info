@@ -48,7 +48,7 @@ const AuthRegister = ({ title, subtitle, subtext }) => {
         {subtext}
 
         <Box>
-            <Stack mb={3}>
+            <Stack mb={7}>
                 <Typography variant="subtitle1"
                     fontWeight={600} component="label" htmlFor='name' mb="5px">Name</Typography>
                       <CustomTextField id="name" onChange={({target})=> setUserName(target.value)} variant="outlined" fullWidth />
@@ -57,8 +57,7 @@ const AuthRegister = ({ title, subtitle, subtext }) => {
                 <Typography variant="subtitle1"
                     fontWeight={600} component="label" htmlFor='phone_no' mb="5px">Mobile No</Typography>
                        <CustomTextField id="phone_no" onChange={({target})=> setPhoneNo(target.value)} variant="outlined" fullWidth />
-                <CustomTextField id="phone_no" variant="outlined" fullWidth />
-
+                
                 <Typography variant="subtitle1"
                     fontWeight={600} component="label" htmlFor='email' mb="5px" mt="25px">Email Address</Typography>
                   <CustomTextField id="email" onChange={({target})=> setEmail(target.value)} variant="outlined" fullWidth />
