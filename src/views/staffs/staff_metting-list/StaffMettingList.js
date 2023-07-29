@@ -78,7 +78,7 @@ const user_id = 2;
               <Grid item xs={12}  lg={4}>
               </Grid>
               <Grid item xs={12}  lg={4}>
-              <Button color="primary" variant="contained" size="large" fullWidth component={Link} to="/metting_create">
+              <Button color="primary" variant="contained" size="large" fullWidth component={Link} to="/staff_metting_create">
               New Meetings
             </Button>
              
