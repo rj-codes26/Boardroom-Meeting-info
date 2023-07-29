@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Typography, Button,Table,TableBody,TableHead,TableRow,TableContainer,Paper,FormGroup,FormControl } from '@mui/material';
+import { Typography, Button,Table,TableBody,TableHead,TableRow,Chip,TableContainer,Paper,FormGroup,FormControl,Avatar } from '@mui/material';
 import { Select, MenuItem } from '@mui/material';
 import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 import axios from 'axios';
@@ -86,7 +86,7 @@ const MettingList = () => {
   // send email 
 
   const sendMail = async (id) => {
-    await axios.get(Constants.API_PATH + '/send-mail/' + id).then(({ data }) => {
+    await axios.get(Constants.API_PATH + '/send-mail/'+id).then(({ data }) => {
       Swal.fire({
         icon: "success",
         text: data.message
@@ -143,7 +143,11 @@ const MettingList = () => {
             {bookings.map((booking, index) => (
               <StyledTableRow key={booking.id}>
                 <StyledTableCell>{++index}</StyledTableCell>
-                <StyledTableCell>  
+                <StyledTableCell>  <Chip
+                avatar={<Avatar alt="Natacha" src="/assets/images/profile/user-1.jpg" />}
+                label={booking.users.name}
+                variant="outlined"
+              />
                 </StyledTableCell>
                 <StyledTableCell>{booking.date}</StyledTableCell>
                 <StyledTableCell>{booking.start_time}</StyledTableCell>
@@ -157,9 +161,9 @@ const MettingList = () => {
                 </StyledTableCell>
                 <StyledTableCell>
                 <FormGroup>
-                <FormControl sx={{ m: 1, minWidth: 120 }}>
+                <FormControl sx={{ m: 1, minWidth: 80 }}>
                       <Select value={status} onChange={handleStatusChange}>
-                        <MenuItem value="">Select Status</MenuItem>
+                        <MenuItem value="" >Select Status</MenuItem>
                         <MenuItem value="0">Pending</MenuItem>
                         <MenuItem value="1">Approved</MenuItem>
                         <MenuItem value="2">Declined</MenuItem>
