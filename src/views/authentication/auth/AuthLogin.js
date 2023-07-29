@@ -50,7 +50,8 @@ const AuthLogin = ({ title, subtitle, subtext }) => {
         }
         else if("admin" == userRole){
             //navigate to admin dasboard page
-            navigate('/dashboard')
+            navigate('/staff_dashboard')
+            // navigate('/dashboard')
         }
 
     }
