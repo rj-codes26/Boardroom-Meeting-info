@@ -1,20 +1,12 @@
-import React, { useEffect, useState } from "react";
-import { Typography } from '@mui/material';
+import React, { useEffect} from "react";
 import PageContainer from '../../components/container/PageContainer';
-import DashboardCard from '../../components/shared/DashboardCard';
 import { Grid, Box } from '@mui/material';
 // components
-import SalesOverview from './components/SalesOverview';
-import YearlyBreakup from './components/YearlyBreakup';
-import RecentTransactions from './components/RecentTransactions';
-import ProductPerformance from './components/ProductPerformance';
-import Blog from './components/Blog';
 import ButtonData from './components/Button';
 import ProfileDetails from './components/ProfileDetails';
-import ProfileImg from '../../assets/images/profile/Boardroom Image.jpg';
 
 
-function SamplePage(prpos) {
+function SamplePage() {
   
   const autoRefresh = () => {
     window.location.reload();
@@ -70,6 +62,6 @@ function SamplePage(prpos) {
       </Box>
     </PageContainer>
   );
-};
+}
 
 export default SamplePage;
