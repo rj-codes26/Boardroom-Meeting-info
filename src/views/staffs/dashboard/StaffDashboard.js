@@ -8,9 +8,12 @@ import RecentTransactions from './components/RecentTransactions';
 import ProductPerformance from './components/ProductPerformance';
 import Blog from './components/Blog';
 import MonthlyEarnings from './components/MonthlyEarnings';
-
+import { useAuthState } from '../../../Context/context';
 
 const StaffDashboard = () => {
+  const userState = useAuthState();
+  console.log("User state -",userState);
+  console.log("user - ",userState.user);
   return (
     <PageContainer title="Dashboard" description="this is Dashboard">
       <Box>

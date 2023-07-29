@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Avatar,
   Box,
@@ -14,15 +14,27 @@ import {
 import { IconListCheck, IconMail, IconUser } from '@tabler/icons';
 
 import ProfileImg from '../../../assets/images/profile/user-1.jpg';
+import * as ApiService from '../../../service/ApiService';
+import {useAuthDispatch, useAuthState} from '../../../Context/context';
 
 const Profile = () => {
   const [anchorEl2, setAnchorEl2] = useState(null);
+  const dispatch = useAuthDispatch();
+  const navigate = useNavigate();
+
   const handleClick2 = (event) => {
     setAnchorEl2(event.currentTarget);
   };
   const handleClose2 = () => {
     setAnchorEl2(null);
   };
+
+  const doLogout = ()=>{
+      let result = ApiService.doLogout(dispatch);
+      if(result == 'LOGOUT_OK'){
+        navigate('/auth/login');
+      }
+  }
 
   return (
     <Box>
@@ -84,7 +96,9 @@ const Profile = () => {
           <ListItemText>My Tasks</ListItemText>
         </MenuItem>
         <Box mt={1} py={1} px={2}>
-          <Button to="/auth/login" variant="outlined" color="primary" component={Link} fullWidth>
+          <Button to="/auth/login" variant="outlined" color="primary" component={Link} fullWidth onClick={() => {
+                   doLogout()
+                  }}>
             Logout
           </Button>
         </Box>
