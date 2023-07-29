@@ -1,18 +1,16 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Select, MenuItem } from '@mui/material';
-import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 import axios from 'axios';
 import Swal from 'sweetalert2'
 import * as Constants from '../../../constants/Constants';
 import PageContainer from '../../../components/container/PageContainer';
 import DashboardCard from '../../../components/shared/DashboardCard';
 import './style.css'
-import { Grid,InputLabel,FormGroup,FormControlLabel,Button} from '@mui/material';
+import { Grid,InputLabel,FormGroup,Button} from '@mui/material';
 import CustomTextField from '../../../components/forms/theme-elements/CustomTextField';
 import Form from 'react-bootstrap/Form';
-import { styled } from '@mui/material/styles';
-import { Link,useNavigate } from "react-router-dom";
-import TablePagination from '@mui/material/TablePagination';
+
+import { useNavigate } from "react-router-dom";
 import * as ApiService from '../../../service/ApiService';
 
 const MettingCreate = () => {
@@ -24,29 +22,30 @@ const MettingCreate = () => {
   const [priority, setPriorty] = useState("")
   const [description, setDescription] = useState("")
   const [validationError,setValidationError] = useState({})
- 
+  const [topic,  setTopic] = useState("")
   const userWithToken = ApiService.checkLogin;
   console.log("User fetchedxcs-", userWithToken);
-  const createMeetings = async (e) => {
+
+  const createStaffMeetings = async (e) => {
     e.preventDefault();
     // console.log(name);
     const userData = {
-      // user_id:user_id,
+      topic:topic,
+     user_id:2,
       date:date,
       end_time:end_time,
       start_time:start_time,
       priority:priority,
       description:description
     };
-  
-  
+ 
     await axios.post(Constants.API_PATH+'/bookings', userData).then(({data})=>{
       // console.log('shdghsd');
       Swal.fire({
         icon:"success",
         text:data.message
       })
-      navigate('/booking_slot');
+      navigate('/staff_metting_list');
      
       //  navigate("/")
     }).catch(({response})=>{
@@ -63,7 +62,8 @@ const MettingCreate = () => {
 
   return (
     <PageContainer title="Meeting List" description="This is Meeting List">
-      <DashboardCard title="Add New">
+      <DashboardCard title="Add New Metting" >
+      <hr></hr>
       <Grid container spacing={2}>
           <Grid item xs={12}>
        
@@ -85,12 +85,26 @@ const MettingCreate = () => {
                   )
                 }
                 
-                <Form onSubmit={ createMeetings} >
+                <Form onSubmit={ createStaffMeetings } >
                 <Grid container spacing={3}>
-                      <Grid item xs={6} lg={12}>
+                <Grid item xs={6} lg={6}>
+                            <FormGroup controlId="Topic">
+                            
+    
+    
+    
+   
+                            <InputLabel id="demo-simple-select-disabled-label" style={{fontSize: "16px",lineHeight: "50px",textTransform: "uppercase",fontWeight:" 600",color: "#1c48c3"}}>Topic</InputLabel>
+                                <CustomTextField name="topic" type="text" value={topic} onChange={(event)=>{
+                                  setTopic(event.target.value)
+
+                                }}/>
+                            </FormGroup>  
+                     </Grid>
+                      <Grid item xs={6} lg={6}>
                   
                             <FormGroup controlId="Date">
-                            <InputLabel id="demo-simple-select-disabled-label">Date</InputLabel>
+                            <InputLabel id="demo-simple-select-disabled-label" style={{fontSize: "16px",lineHeight: "50px",textTransform: "uppercase",fontWeight:" 600",color: "#1c48c3"}}>Date</InputLabel>
                                 <CustomTextField name="name" type="date" value={date} onChange={(event)=>{
                                   setDate(event.target.value)
 
@@ -98,10 +112,11 @@ const MettingCreate = () => {
                             </FormGroup>  
                      </Grid>
                      </Grid>
+                     <br/>
                      <Grid container spacing={3}>
                      <Grid item xs={6} lg={6}>
                         <FormGroup controlId="Start Time">
-                          <InputLabel>Start Time</InputLabel>
+                          <InputLabel style={{fontSize: "16px",lineHeight: "50px",textTransform: "uppercase",fontWeight:" 600",color: "#1c48c3"}}>Start Time</InputLabel>
                           <CustomTextField name="start_time" type="time" value={start_time} onChange={(event)=>{
                                 setStartTime(event.target.value)
                               }}/>                              
@@ -110,7 +125,7 @@ const MettingCreate = () => {
                       </Grid>
                       <Grid item xs={6} lg={6}>
                            <FormGroup controlId="End Time">
-                            <InputLabel>End time</InputLabel>
+                            <InputLabel style={{fontSize: "16px",lineHeight: "50px",textTransform: "uppercase",fontWeight:" 600",color: "#1c48c3"}}>End time</InputLabel>
                             <CustomTextField name="end_date" type="time" value={end_time} onChange={(event)=>{
                                   setEndTime(event.target.value)
                                 }}/>
@@ -119,22 +134,23 @@ const MettingCreate = () => {
                   
                           </Grid>
                       </Grid>
+                      <br/>
                       <Grid container spacing={3}>
                           <Grid item xs={6} lg={6}>
                             <FormGroup controlId="Status">
-                              <InputLabel>Priority</InputLabel>
+                              <InputLabel style={{fontSize: "16px",lineHeight: "50px",textTransform: "uppercase",fontWeight:" 600",color: "#1c48c3"}}>Priority</InputLabel>
                                 <Select name="{priority}" onChange={(event)=>{ setPriorty(event.target.value)}}> 
                                 <MenuItem default value="Select Status">Select Status</MenuItem>
-                                <MenuItem value="0">Pending</MenuItem>
-                                <MenuItem value="1">Approved</MenuItem>
-                                <MenuItem value="2">Declined</MenuItem>
+                                <MenuItem value="Low">Low</MenuItem>
+                                <MenuItem value="Medium">Medium</MenuItem>
+                                <MenuItem value="High">High</MenuItem>
                                 </Select>
                             </FormGroup>  
                         </Grid>
                         <Grid item xs={6} lg={6}>
                         
                           <FormGroup controlId="Name">
-                              <InputLabel>Description</InputLabel>
+                              <InputLabel style={{fontSize: "16px",lineHeight: "50px",textTransform: "uppercase",fontWeight:" 600",color: "#1c48c3"}}>Description</InputLabel>
                               <CustomTextField name="name" type="textarea" value={description} onChange={(event)=>{
                                 setDescription(event.target.value)
 

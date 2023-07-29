@@ -1,12 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Select, MenuItem } from '@mui/material';
-import { useTheme } from '@mui/material/styles';
-import DashboardCard from '../../../components/shared/DashboardCard';
-import Chart from 'react-apexcharts';
-import { Grid, Stack, Typography, Avatar,Button } from '@mui/material';
+import { Grid,  Typography,} from '@mui/material';
 import ProfileImg from '../../../assets/images/profile/Boardroom Image.jpg';
-import PageContainer from '../../../components/container/PageContainer';
-import { Link } from "react-router-dom";
 import './DailyCalendar.css'; 
 import axios from 'axios';
 import * as Constants from '../../../constants/Constants';

@@ -1,8 +1,5 @@
 // Context/actions.js
-
-
-  //  const ROOT_URL = 'http://35.154.167.178';
-const ROOT_URL = 'http://localhost:8000';
+import * as ApiPath from '../constants/ApiUriPath';
 
 export async function loginUser(dispatch, loginPayload) {
   const requestOptions = {
@@ -13,17 +10,17 @@ export async function loginUser(dispatch, loginPayload) {
 
   try {
     dispatch({ type: 'REQUEST_LOGIN' });
-    let response = await fetch(`${ROOT_URL}/api/login`, requestOptions);
+    let response = await fetch(ApiPath.getUri(ApiPath.USER_LOGIN), requestOptions);
      console.log('response stauts -',response.status);
     let data = await response.json();
-  
+    console.log("Data - ",data);
 
     if (data.user) {
       dispatch({ type: 'LOGIN_SUCCESS', payload: data });
       localStorage.setItem('currentUser', JSON.stringify(data));
       localStorage.setItem('token', JSON.stringify(data.token));
       // console.log(data);
-      return data
+      return {status:response.status, user:data.user};
     }
 
     dispatch({ type: 'LOGIN_ERROR', error: data.errors[0] });
@@ -38,4 +35,5 @@ export async function logout(dispatch) {
   dispatch({ type: 'LOGOUT' });
   localStorage.removeItem('currentUser');
   localStorage.removeItem('token');
+  return {status:'LOGOUT_OK'};
 }    

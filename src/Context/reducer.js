@@ -13,6 +13,7 @@ export const initialState = {
   userDetails: "" || user,
   token: "" || token,
   loading: false,
+  user:""||user,
   errorMessage: null
 };
 

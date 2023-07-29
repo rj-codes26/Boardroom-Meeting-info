@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Box,Typography, Button,Table,TableBody,TableHead,TableRow,TableContainer,Paper,StyledTableCell,FormGroup,FormControl } from '@mui/material';
-import { Select, MenuItem } from '@mui/material';
+import { Avatar,Chip,Typography, Button,Table,TableBody,TableHead,TableRow,TableContainer,Paper} from '@mui/material';
 import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 import axios from 'axios';
-import Swal from 'sweetalert2'
 import * as Constants from '../../../constants/Constants';
 import PageContainer from '../../../components/container/PageContainer';
 import DashboardCard from '../../../components/shared/DashboardCard';
@@ -12,14 +10,18 @@ import { Grid} from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { Link } from "react-router-dom";
 import TablePagination from '@mui/material/TablePagination';
-import * as ApiService from '../../../service/ApiService';
+import { useAuthState } from '../../../Context/context';
+
 const MettingList = () => {
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
-  const userWithToken = ApiService.checkLogin;
   const [bookings, setBookings] = useState([]);
-  const [status, setStatus] = useState('');
-  console.log("Ratna", userWithToken);
+  //user data
+  const userState = useAuthState();
+  const user = userState.user;
+  console.log("User state -",userState);
+  console.log("user - ",user);
+  
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
   };
@@ -78,7 +80,7 @@ const user_id = 2;
               <Grid item xs={12}  lg={4}>
               </Grid>
               <Grid item xs={12}  lg={4}>
-              <Button color="primary" variant="contained" size="large" fullWidth component={Link} to="/metting_create">
+              <Button color="primary" variant="contained" size="large" fullWidth component={Link} to="/staff_metting_create">
               New Meetings
             </Button>
              
@@ -95,7 +97,6 @@ const user_id = 2;
           <TableHead className="thead-color">
             <TableRow>
               <StyledTableCell className="thead-padding">Id</StyledTableCell>
-              <StyledTableCell className="thead-padding">User Name</StyledTableCell>
               <StyledTableCell className="thead-padding">Date</StyledTableCell>
               <StyledTableCell className="thead-padding">Start Time</StyledTableCell>
               <StyledTableCell className="thead-padding">End Time</StyledTableCell>
@@ -109,11 +110,16 @@ const user_id = 2;
             {bookings.map((booking, index) => (
               <StyledTableRow key={booking.id}>
                 <StyledTableCell>{++index}</StyledTableCell>
-                <StyledTableCell>{booking.users.name}</StyledTableCell>
                 <StyledTableCell>{booking.date}</StyledTableCell>
                 <StyledTableCell>{booking.start_time}</StyledTableCell>
                 <StyledTableCell>{booking.end_time}</StyledTableCell>
-                <StyledTableCell>{booking.priority}</StyledTableCell>
+                <StyledTableCell>
+                <Chip
+                avatar={<Avatar alt="Natacha" src="/assests/images/profile/user-1.jpg" />}
+                label={booking.priority}
+                variant="outlined"
+              />
+               </StyledTableCell>
                 <StyledTableCell>{booking.description}</StyledTableCell>
                 <StyledTableCell>
                   {booking.status === '0' && <div><span style={{ color: "blue" }}>Pending</span></div>}

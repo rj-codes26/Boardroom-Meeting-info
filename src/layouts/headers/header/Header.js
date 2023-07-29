@@ -1,11 +1,7 @@
 import React from 'react';
-import { Box, AppBar, Toolbar, styled, Stack, IconButton, Badge, Button } from '@mui/material';
+import { Box, AppBar, styled,  } from '@mui/material';
 import PropTypes from 'prop-types';
-
 // components
-import Profile from './Profile';
-import { IconBellRinging, IconMenu } from '@tabler/icons';
-import { Link } from 'react-router-dom';
 import './NavBar.css';
 import ProfileImg from '../../../assets/images/logos/logo-2.png';
 const Header = (props) => {
@@ -21,12 +17,8 @@ const Header = (props) => {
       minHeight: '70px',
     },
   }));
-  const ToolbarStyled = styled(Toolbar)(({ theme }) => ({
-    width: '100%',
-    color: theme.palette.text.secondary,
-  }));
+ 
 
-  const isLoggedIn = false;
   return (
     <AppBarStyled position="sticky" color="default">
       <div class="header">

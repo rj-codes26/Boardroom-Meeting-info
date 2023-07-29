@@ -11,6 +11,7 @@
       }
     }
   },
+  
   "extends": ["react-app", "react-app/jest", "prettier", "plugin:react-hooks/recommended"],
   "plugins": ["prettier", "react", "react-hooks"],
   "rules": {
@@ -28,5 +29,6 @@
     "react/jsx-no-bind": "off",
     "no-nested-ternary": "off",
     "react/destructuring-assignment": "off"
+    
   }
 }

@@ -26,8 +26,8 @@ const Login2 = () => {
           },
         }}
       >
-        <Grid container spacing={0} justifyContent="center" sx={{ height: '100vh' }}>
-          <Grid
+        <Grid container spacing={0} justifyContent="center" sx={{ height: '60vh' }}>
+          {/* <Grid
             item
             xs={12}
             sm={12}
@@ -36,8 +36,8 @@ const Login2 = () => {
             display="flex"
             justifyContent="center"
             alignItems="center"
-          >
-            <Card elevation={35} sx={{ p: 4, zIndex: 1, width: '100%', maxWidth: '500px' }}>
+          > */}
+            <Card elevation={6} sx={{ p: 4, zIndex: 1, width: '100%', maxWidth: '500px' }}>
               <Box display="flex" alignItems="center" justifyContent="center">
                 {/* <Logo /> */}
                 <Typography variant="h3" mb={1} style={{textAlign:"center",color:"#0c54a0",fontSize:"35px"}}>Login</Typography>
@@ -68,7 +68,7 @@ const Login2 = () => {
                 }
               />
             </Card>
-          </Grid>
+          {/* </Grid> */}
         </Grid>
       </Box>
     </PageContainer>
