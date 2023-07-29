@@ -35,5 +35,20 @@ export const doLogout = (dispatch)=>{
 }catch(error){
   console.log(error);
 }
-
 }
+
+export const doRegister = async(dispatch,req)=>{
+  let res = null;
+  //let dispatch = useAuthDispatch();
+  try{
+  const response = await axios.post(ApiUriPath.getUri(ApiUriPath.REGISTER_USER),req).then(({data})=>{
+    res = data;
+  }).catch(({response})=>{
+    console.log("Error - ",response);
+  });
+}catch(error){
+  console.log(error);
+}
+return res;
+}
+
