@@ -25,15 +25,19 @@ const MettingFile = Loadable(lazy(() => import('../views/metting-file/MettingFil
 const StaffDashboard = Loadable(lazy(() => import('../views/staffs/dashboard/StaffDashboard')))
 const StaffMettingList = Loadable(lazy(() => import('../views/staffs/staff_metting-list/StaffMettingList')));
 const StaffMettingCreate = Loadable(lazy(() => import('../views/staffs/staff_metting-list/StaffMettingCreate')));
+const ViewMettingFile = Loadable(lazy(() => import('../views/view_metting_page/ViewMettingPage')));
+const ViewHomeMettingFile = Loadable(lazy(() => import('../views/view_metting_page/ViewMettingPage')));
 const Router = [
 
   {
     path: '/',
     element: <HeaderLayout />,
     children: [
-      { path: '/', element: <Navigate to="/metting_page" /> },
+      { path: '/', element: <Navigate to="/metting_pages" /> },
       // { path: '/', element: <Navigate to="/dashboard" /> },
-      { path: '/metting_page', exact: true, element: <MettingPage /> },
+      { path: '/metting_pages', exact: true, element: <MettingPage /> },
+      { path: '/view_file', exact: true, element: <ViewMettingFile /> },
+      { path: '/boardroom_view', exact: true, element: <ViewHomeMettingFile /> },
       { path: '404', element: <Error /> },
       { path: '/auth/register', element: <Register /> },
       { path: '/auth/login', element: <Login /> },
