@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, {  useState } from "react";
 import {
     Box,
     Typography,
@@ -12,7 +12,7 @@ import { Link, useNavigate } from 'react-router-dom';
 
 import CustomTextField from '../../../components/forms/theme-elements/CustomTextField';
 import * as ApiService from '../../../service/ApiService';
-import {useAuthDispatch, useAuthState} from '../../../Context/context';
+import {useAuthDispatch} from '../../../Context/context';
 
 const AuthLogin = ({ title, subtitle, subtext }) => {
 

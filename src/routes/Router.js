@@ -25,7 +25,7 @@ const MettingFile = Loadable(lazy(() => import('../views/metting-file/MettingFil
 const StaffDashboard = Loadable(lazy(() => import('../views/staffs/dashboard/StaffDashboard')))
 const StaffMettingList = Loadable(lazy(() => import('../views/staffs/staff_metting-list/StaffMettingList')));
 const StaffMettingCreate = Loadable(lazy(() => import('../views/staffs/staff_metting-list/StaffMettingCreate')));
-const ViewMettingFile = Loadable(lazy(() => import('../views/view_metting_page/ViewMettingPage')));
+const ViewMettingFile = Loadable(lazy(() => import('../views/view_metting_page/ViewMettingFile')));
 const ViewHomeMettingFile = Loadable(lazy(() => import('../views/view_metting_page/ViewMettingPage')));
 const Router = [
 
