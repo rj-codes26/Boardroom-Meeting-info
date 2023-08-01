@@ -27,6 +27,9 @@ const StaffMettingList = Loadable(lazy(() => import('../views/staffs/staff_metti
 const StaffMettingCreate = Loadable(lazy(() => import('../views/staffs/staff_metting-list/StaffMettingCreate')));
 const ViewMettingFile = Loadable(lazy(() => import('../views/view_metting_page/ViewMettingFile')));
 const ViewHomeMettingFile = Loadable(lazy(() => import('../views/view_metting_page/ViewMettingPage')));
+const StaffList = Loadable(lazy(() => import('../views/StaffCrud/StaffList')));
+const StaffCreate =  Loadable(lazy(() => import('../views/StaffCrud/StaffCreate')));
+
 const Router = [
 
   {
@@ -52,6 +55,8 @@ const Router = [
       { path: '/dashboard', exact: true, element: <Dashboard /> },
       { path: '/sample-page', exact: true, element: <SamplePage /> },
       { path: '/metting_list', exact: true, element: <MettingList /> },
+      { path: '/staff_list', exact: true, element: <StaffList /> },
+      { path: '/staff_create', exact: true, element: <StaffCreate /> },
       { path: '/metting_create', exact: true, element: <MettingCreate /> },
       { path: '/metting_file', exact: true, element: <MettingFile /> },
       { path: '/icons', exact: true, element: <Icons /> },

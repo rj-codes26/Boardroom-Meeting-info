@@ -1,5 +1,3 @@
-// Context/context.js
-
 import React from "react";
 import { AuthReducer, initialState } from "./reducer";
 const AuthStateContext = React.createContext();
