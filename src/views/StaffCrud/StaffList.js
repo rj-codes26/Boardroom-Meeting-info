@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Typography, Button,Table,TableBody,TableHead,TableRow,TableContainer,Paper,FormGroup,FormControl,} from '@mui/material';
-import { Select, MenuItem } from '@mui/material';
 import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 import axios from 'axios';
 import Swal from 'sweetalert2'
@@ -12,11 +11,12 @@ import { Grid} from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { Link } from "react-router-dom";
 import TablePagination from '@mui/material/TablePagination';
+import Form from 'react-bootstrap/Form';
 
 const StaffList = () => {
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
-  
+  const [, setFile] = useState("")
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
   };
@@ -46,7 +46,6 @@ const StaffList = () => {
   }));
   
   const [staffs, setStaffs] = useState([]);
-  const [status, setStatus] = useState('');
 
   useEffect(() => {
     fetchStaffs();
@@ -61,27 +60,9 @@ const StaffList = () => {
     }
   };
 
-  const updateBookingStatus = async (id) => {
-    try {
-      const userData = { status: status };
-      const response = await axios.patch(`${Constants.API_PATH}/staffs/${id}`, userData);
-      Swal.fire({
-        icon: "success",
-        text: response.data.message,
-      });
-      fetchBookings(); // Update the bookings after successful status update
-    } catch (error) {
-      if (error.response.status === 422) {
-        console.error("Validation Error:", error.response.data.errors);
-      } else {
-        console.error("Error updating status:", error.response.data.message);
-      }
-    }
-  };
+  
 
-  const handleStatusChange = (e) => {
-    setStatus(e.target.value);
-  };
+  
 
   // send email 
 
@@ -91,7 +72,7 @@ const StaffList = () => {
         icon: "success",
         text: data.message
       })
-      fetchBookings()
+      // fetchBookings()
     }).catch(({ response: { data } }) => {
       Swal.fire({
         text: data.message,
@@ -106,15 +87,35 @@ const StaffList = () => {
       <DashboardCard >
       <Grid item xs={12} lg={12}>
             <Grid container spacing={3}>
-              <Grid item xs={12}  lg={4}>
-              <Typography variant="h4" mb={1}>Staff List</Typography>
+              <Grid item xs={4}  lg={2}>
+              <Typography variant="h4" mb={1}>Staff List</Typography> </Grid>
+              <Grid item xs={4}  lg={2}>
+              <Button color="success" size="small" variant="contained" component={Link} to="http://3.108.66.9/api/users/export">
+                EXPORT TEACHER
+                </Button>
               </Grid>
-              <Grid item xs={12}  lg={2}>
-              <Button color="success" variant="contained" size="small" fullWidth component={Link} to="/metting_create">
-              Import
-            </Button>
+             
+             
+              <Grid item xs={4}  lg={5}>
+              <Form action="http://3.108.66.9/api/users/import" method="post" enctype="multipart/form-data" >
+                    <Form.Label>Upload File</Form.Label>
+                    <Grid item xs={6}  lg={2}>
+                    <input  className="" type="file" name="file" accept=".xlsx" onChange={(event)=>{
+                                setFile(event.target.value)
+
+                              }} />
+                </Grid>
+                <Grid item xs={4}  lg={2}> 
+                   
+                    <Button color="primary" variant ="contained" size="small" type="submit" style={{ width: "100%" }}>
+                    Import
+                  </Button>
+                 </Grid>
+                   
+                  </Form>
+              
               </Grid>
-              <Grid item xs={12}  lg={4}>
+              <Grid item xs={6}  lg={2}>
               <Button color="primary" variant="contained" size="small" fullWidth component={Link} to="/staff_create">
               Add Staff
             </Button>

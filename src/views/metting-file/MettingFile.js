@@ -52,7 +52,7 @@ const MeetingFileUpload = () => {
   const handleOpen = () => setOpen(true);
   const [selectedFile, setSelectedFile] = useState(null);
   const [booking_id, setBookingId] = useState(null);
-  const [validationError, setValidationError] = useState({});
+  const [, setValidationError] = useState({});
   const userWithToken = ApiService.checkLogin();
   console.log("User fetched -", userWithToken);
   const [bookings, setBookings] = useState([]);
