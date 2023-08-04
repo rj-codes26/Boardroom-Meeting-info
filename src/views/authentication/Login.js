@@ -4,7 +4,7 @@ import { Grid, Box, Card, Stack, Typography } from '@mui/material';
 
 // components
 import PageContainer from '../../components/container/PageContainer';
-import Logo from '../../layouts/full/shared/logo/Logo';
+// import Logo from '../../layouts/full/shared/logo/Logo';
 import AuthLogin from './auth/AuthLogin';
 
 const Login2 = () => {
