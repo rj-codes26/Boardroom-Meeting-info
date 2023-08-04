@@ -12,7 +12,7 @@ import { Link } from "react-router-dom";
 import TablePagination from '@mui/material/TablePagination';
 import { useAuthState } from '../../../Context/context';
 
-const MettingList = () => {
+const MeetingList = () => {
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
   const [bookings, setBookings] = useState([]);
@@ -80,7 +80,7 @@ const user_id = user.id;
               <Grid item xs={12}  lg={4}>
               </Grid>
               <Grid item xs={12}  lg={4}>
-              <Button color="primary" variant="contained" size="large" fullWidth component={Link} to="/staff_metting_create">
+              <Button color="primary" variant="contained" size="large" fullWidth component={Link} to="/staff_meeting_create">
               New Meetings
             </Button>
              
@@ -155,4 +155,4 @@ const user_id = user.id;
   );
 };
 
-export default MettingList;
+export default MeetingList;

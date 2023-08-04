@@ -15,9 +15,9 @@ const Menuitems = [
   },
   {
     id: uniqueId(),
-    title: 'Metting List',
+    title: 'Meeting List',
     icon: IconAperture,
-    href: '/staff_metting_list',
+    href: '/staff_meeting_list',
   },
  
   // {

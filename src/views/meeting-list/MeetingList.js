@@ -13,7 +13,7 @@ import { styled } from '@mui/material/styles';
 import { Link } from "react-router-dom";
 import TablePagination from '@mui/material/TablePagination';
 
-const MettingList = () => {
+const MeetingList = () => {
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
   
@@ -112,7 +112,7 @@ const MettingList = () => {
               <Grid item xs={12}  lg={4}>
               </Grid>
               <Grid item xs={12}  lg={4}>
-              <Button color="primary" variant="contained" size="large" fullWidth component={Link} to="/metting_create">
+              <Button color="primary" variant="contained" size="large" fullWidth component={Link} to="/meeting_create">
               New Meetings
             </Button>
              
@@ -164,7 +164,7 @@ const MettingList = () => {
                   {booking.status === '2' && <div><span style={{ color: "red", background: "#ffd5d1",borderRadius:"100px",padding: "5px 5px 5px 5px"}}>Declined</span></div>}
                 </StyledTableCell>
                 <StyledTableCell> 
-                 <Button to={`/meetign_edit/${booking.id}`} variant="outlined" color="primary" component={Link} fullWidth>
+                 <Button to={`/meeting_edit/${booking.id}`} variant="outlined" color="primary" component={Link} fullWidth>
                   Edit
                 </Button>
                 
@@ -221,4 +221,4 @@ const MettingList = () => {
   );
 };
 
-export default MettingList;
+export default MeetingList;

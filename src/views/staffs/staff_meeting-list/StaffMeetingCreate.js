@@ -13,7 +13,7 @@ import Form from 'react-bootstrap/Form';
 import { useNavigate } from "react-router-dom";
 import * as ApiService from '../../../service/ApiService';
 import { useAuthState } from '../../../Context/context';
-const MettingCreate = () => {
+const MeetingCreate = () => {
   const navigate = useNavigate();
 
   const [date, setDate] = useState("")
@@ -48,7 +48,7 @@ const MettingCreate = () => {
         icon:"success",
         text:data.message
       })
-      navigate('/staff_metting_list');
+      navigate('/staff_meeting_list');
      
       //  navigate("/")
     }).catch(({response})=>{
@@ -65,7 +65,7 @@ const MettingCreate = () => {
 
   return (
     <PageContainer title="Meeting List" description="This is Meeting List">
-      <DashboardCard title="Add New Metting" >
+      <DashboardCard title="Add New Meeting" >
       <hr></hr>
       <Grid container spacing={2}>
           <Grid item xs={12}>
@@ -175,4 +175,4 @@ const MettingCreate = () => {
   );
 };
 
-export default MettingCreate;
+export default MeetingCreate;
