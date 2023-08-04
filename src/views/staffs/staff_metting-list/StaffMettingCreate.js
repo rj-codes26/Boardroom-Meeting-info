@@ -12,7 +12,7 @@ import Form from 'react-bootstrap/Form';
 
 import { useNavigate } from "react-router-dom";
 import * as ApiService from '../../../service/ApiService';
-
+import { useAuthState } from '../../../Context/context';
 const MettingCreate = () => {
   const navigate = useNavigate();
 
@@ -23,15 +23,18 @@ const MettingCreate = () => {
   const [description, setDescription] = useState("")
   const [validationError,setValidationError] = useState({})
   const [topic,  setTopic] = useState("")
+
   const userWithToken = ApiService.checkLogin;
   console.log("User fetchedxcs-", userWithToken);
-
+ const userState = useAuthState();
+  const user = userState.user;
+  const user_id = user.id;
   const createStaffMeetings = async (e) => {
     e.preventDefault();
     // console.log(name);
     const userData = {
       topic:topic,
-     user_id:2,
+      user_id:user_id,
       date:date,
       end_time:end_time,
       start_time:start_time,

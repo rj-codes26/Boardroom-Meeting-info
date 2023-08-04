@@ -29,7 +29,7 @@ const ViewMettingFile = Loadable(lazy(() => import('../views/view_metting_page/V
 const ViewHomeMettingFile = Loadable(lazy(() => import('../views/view_metting_page/ViewMettingPage')));
 const StaffList = Loadable(lazy(() => import('../views/StaffCrud/StaffList')));
 const StaffCreate =  Loadable(lazy(() => import('../views/StaffCrud/StaffCreate')));
-
+const MettingEdit =  Loadable(lazy(() => import('../views/metting-list/MettingEdit')));
 const Router = [
 
   {
@@ -58,6 +58,7 @@ const Router = [
       { path: '/staff_list', exact: true, element: <StaffList /> },
       { path: '/staff_create', exact: true, element: <StaffCreate /> },
       { path: '/metting_create', exact: true, element: <MettingCreate /> },
+      { path: '/meetign_edit/:id', exact: true, element: <MettingEdit /> },
       { path: '/metting_file', exact: true, element: <MettingFile /> },
       { path: '/icons', exact: true, element: <Icons /> },
       { path: '/ui/typography', exact: true, element: <TypographyPage /> },
