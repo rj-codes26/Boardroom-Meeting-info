@@ -137,6 +137,7 @@ const MettingList = () => {
               <StyledTableCell className="thead-padding">Purpose</StyledTableCell>
               <StyledTableCell className="thead-padding">Status</StyledTableCell>
               <StyledTableCell className="thead-padding">Change Status</StyledTableCell>
+              <StyledTableCell className="thead-padding">Action</StyledTableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -162,27 +163,41 @@ const MettingList = () => {
                   {booking.status === '2' && <div><span style={{ color: "red" }}>Declined</span></div>}
                 </StyledTableCell>
                 <StyledTableCell>
+              
                 <FormGroup key={booking.id}>
 
-                <FormControl sx={{ m: 1, minWidth: 80 }}>
-               
-                      <Select value={status} onChange={handleStatusChange}>
+                <FormControl >
+                <StyledTableRow>
+                      <StyledTableCell> 
+                      <Select value={status} onChange={handleStatusChange} style={{width:"105px"}}>
                         <MenuItem  value="" >Select Status</MenuItem>
                         <MenuItem  value="0">Pending</MenuItem>
                         <MenuItem  value="1">Approved</MenuItem>
                         <MenuItem  value="2">Declined</MenuItem>
                       </Select>
                      
-                   <br/>
-                    <div className="col-md-6" style={{width:"180px"}}> 
-                    <Button color="primary" variant="contained" onClick={() => {updateBookingStatus(booking.id);sendMail(booking.id) }}>Update Status</Button>
+                      </StyledTableCell> 
+                        <StyledTableCell> 
+                        <div className="col-md-6" style={{width:"135px"}}> 
+                        <Button color="primary" variant="contained" onClick={() => {updateBookingStatus(booking.id);sendMail(booking.id) }}>Update Status</Button>
 
-                      {/* <Button color="primary" variant="contained" onclick={()=>sendMail(booking.id)} onClick={() => updateBookingStatus(booking.id)}>Update Status</Button> */}
-                    </div>
+                          {/* <Button color="primary" variant="contained" onclick={()=>sendMail(booking.id)} onClick={() => updateBookingStatus(booking.id)}>Update Status</Button> */}
+                        </div>
+                        </StyledTableCell> 
+                    </StyledTableRow>
                  </FormControl>
 
                   </FormGroup>
+                 
                 </StyledTableCell>
+                 <StyledTableCell> 
+                 <Button to={`/meetign_edit/${booking.id}`} variant="outlined" color="primary" component={Link} fullWidth>
+                  Edit
+                </Button>
+                
+                     
+                
+               </StyledTableCell> 
               </StyledTableRow>
             ))}
           </TableBody>

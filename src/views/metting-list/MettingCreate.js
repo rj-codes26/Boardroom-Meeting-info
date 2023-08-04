@@ -12,6 +12,7 @@ import Form from 'react-bootstrap/Form';
 import { useNavigate } from "react-router-dom";
 import * as ApiService from '../../service/ApiService';
 import Select from '@mui/material/Select';
+import { useAuthState } from '../../Context/context';
 const MettingCreate = () => {
   const navigate = useNavigate();
 
@@ -22,20 +23,25 @@ const MettingCreate = () => {
   const [description, setDescription] = useState("")
   const [topic,  setTopic] = useState("")
   const [validationError,setValidationError] = useState({})
- 
+  const status = 1
   const userWithToken = ApiService.checkLogin;
   console.log("User fetchedxcs-", userWithToken);
+
+  const userState = useAuthState();
+  const user = userState.user;
+  const user_id = user.id;
   const createMeetings = async (e) => {
     e.preventDefault();
     // console.log(name);
     const userData = {
-      // user_id:user_id,
+      user_id:user_id,
       topic:topic,
       date:date,
       end_time:end_time,
       start_time:start_time,
       priority:priority,
-      description:description
+      description:description,
+      status:status
     };
   
   
@@ -45,7 +51,7 @@ const MettingCreate = () => {
         icon:"success",
         text:data.message
       })
-      navigate('/booking_slot');
+      navigate('/metting_list');
      
       //  navigate("/")
     }).catch(({response})=>{
