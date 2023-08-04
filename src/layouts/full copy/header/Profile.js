@@ -15,7 +15,7 @@ import { IconListCheck, IconMail, IconUser } from '@tabler/icons';
 
 import ProfileImg from '../../../assets/images/profile/user-1.jpg';
 import * as ApiService from '../../../service/ApiService';
-import {useAuthDispatch, useAuthState} from '../../../Context/context';
+import {useAuthDispatch} from '../../../Context/context';
 
 const Profile = () => {
   const [anchorEl2, setAnchorEl2] = useState(null);

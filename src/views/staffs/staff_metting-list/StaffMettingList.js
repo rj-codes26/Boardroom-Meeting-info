@@ -51,7 +51,7 @@ const MettingList = () => {
   }));
   
   
-const user_id = 2;
+const user_id = user.id;
   useEffect(() => {
     fetchBookings();
   }, []);
@@ -103,7 +103,7 @@ const user_id = 2;
               <StyledTableCell className="thead-padding">Priority</StyledTableCell>
               <StyledTableCell className="thead-padding">Purpose</StyledTableCell>
               <StyledTableCell className="thead-padding">Status</StyledTableCell>
-              <StyledTableCell className="thead-padding">Change Status</StyledTableCell>
+              {/* <StyledTableCell className="thead-padding">Change Status</StyledTableCell> */}
             </TableRow>
           </TableHead>
           <TableBody>
@@ -126,14 +126,14 @@ const user_id = 2;
                   {booking.status === '1' && <div><span style={{ color: "green" }}>Approved</span></div>}
                   {booking.status === '2' && <div><span style={{ color: "red" }}>Declined</span></div>}
                 </StyledTableCell>
-                <StyledTableCell>
-                <Button to="/{booking.id}/" variant="outlined" color="primary" component={Link} fullWidth>
+                {/* <StyledTableCell> */}
+                {/* <Button to="/{booking.id}/" variant="outlined" color="primary" component={Link} fullWidth>
                 Edit
-                </Button>
+                </Button> */}
                 
                      
                 
-                </StyledTableCell>
+                {/* </StyledTableCell> */}
               </StyledTableRow>
             ))}
           </TableBody>

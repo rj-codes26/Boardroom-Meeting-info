@@ -160,13 +160,13 @@ const MettingList = () => {
                   {booking.status === '2' && <div><span style={{ color: "red" }}>Declined</span></div>}
                 </StyledTableCell>
                 <StyledTableCell>
-                <FormGroup>
+                <FormGroup key={booking.id}>
                 <FormControl sx={{ m: 1, minWidth: 80 }}>
                       <Select value={status} onChange={handleStatusChange}>
-                        <MenuItem value="" >Select Status</MenuItem>
-                        <MenuItem value="0">Pending</MenuItem>
-                        <MenuItem value="1">Approved</MenuItem>
-                        <MenuItem value="2">Declined</MenuItem>
+                        <MenuItem  value="" >Select Status</MenuItem>
+                        <MenuItem  value="0">Pending</MenuItem>
+                        <MenuItem  value="1">Approved</MenuItem>
+                        <MenuItem  value="2">Declined</MenuItem>
                       </Select>
                    <br/>
                     <div className="col-md-6" style={{width:"180px"}}> 

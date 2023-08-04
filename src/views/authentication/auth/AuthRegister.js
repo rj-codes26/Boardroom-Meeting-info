@@ -1,22 +1,35 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Box, Typography, Button } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
 
 import CustomTextField from '../../../components/forms/theme-elements/CustomTextField';
 import { Stack } from '@mui/system';
-import * as Constants from '../../../constants/Constants';
 import * as ApiService from '../../../service/ApiService';
-import { useAuthDispatch, useAuthState } from '../../../Context/context';
+import { useAuthDispatch} from '../../../Context/context';
 
 const AuthRegister = ({ title, subtitle, subtext }) => {
-  const [name, setUserName] = useState();
-  const [password, setPassword] = useState();
-  const [phone_no, setPhoneNo] = useState();
+  const [name, setUserName] = useState("");
+  const [password, setPassword] = useState("");
+  const [phone_no, setPhoneNo] = useState("");
   const [email, setEmail] = useState();
-  const [validationError, setValidationError] = useState({});
+  const [error, setError] = useState(null);
+  const [passwordError, setPasswordError] = useState(false)
+  const [nameError, setNameError] = useState(false)
   const dispatch = useAuthDispatch();
   const navigate = useNavigate();
+  
   const doRegister = async () => {
+        setNameError(false)
+        setPasswordError(false)
+
+        if (email == '') {
+          setNameError(true)
+      }
+      
+        if (password == '') {
+            setPasswordError(true)
+        }
+ 
     console.log('username-', name, '-password-', password);
 
     let req = {
@@ -30,6 +43,21 @@ const AuthRegister = ({ title, subtitle, subtext }) => {
     let response = await ApiService.doRegister(dispatch, req);
     if (response != null && response.success == true) {
       navigate('/auth/login');
+    }
+  };
+
+  function isValidEmail(email) {
+    return /\S+@\S+\.\S+/.test(email);
+  }
+
+  const handleChange = (event) => {
+    const { value } = event.target;
+    setEmail(value);
+  
+    if (!isValidEmail(value)) {
+      setError('Email is invalid');
+    } else {
+      setError(null);
     }
   };
 
@@ -55,10 +83,13 @@ const AuthRegister = ({ title, subtitle, subtext }) => {
             Name
           </Typography>
           <CustomTextField
+         
             id="name"
             onChange={({ target }) => setUserName(target.value)}
             variant="outlined"
-            fullWidth
+            fullWidth  
+            value={name}
+            error={nameError}
           />
 
           <Typography
@@ -74,7 +105,7 @@ const AuthRegister = ({ title, subtitle, subtext }) => {
             id="phone_no"
             onChange={({ target }) => setPhoneNo(target.value)}
             variant="outlined"
-            fullWidth
+            fullWidth  
           />
 
           <Typography
@@ -89,10 +120,11 @@ const AuthRegister = ({ title, subtitle, subtext }) => {
           </Typography>
           <CustomTextField
             id="email"
-            onChange={({ target }) => setEmail(target.value)}
+            onChange={handleChange}
             variant="outlined"
-            fullWidth
-          />
+            fullWidth  
+           
+          > {error && <h2 style={{color: 'red'}}>{error}</h2>}</CustomTextField>
 
           <Typography
             variant="subtitle1"
@@ -108,7 +140,9 @@ const AuthRegister = ({ title, subtitle, subtext }) => {
             id="password"
             onChange={({ target }) => setPassword(target.value)}
             variant="outlined"
-            fullWidth
+            fullWidth 
+            value={password}
+            error={passwordError}
           />
         </Stack>
         <Button

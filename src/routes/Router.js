@@ -25,15 +25,22 @@ const MettingFile = Loadable(lazy(() => import('../views/metting-file/MettingFil
 const StaffDashboard = Loadable(lazy(() => import('../views/staffs/dashboard/StaffDashboard')))
 const StaffMettingList = Loadable(lazy(() => import('../views/staffs/staff_metting-list/StaffMettingList')));
 const StaffMettingCreate = Loadable(lazy(() => import('../views/staffs/staff_metting-list/StaffMettingCreate')));
+const ViewMettingFile = Loadable(lazy(() => import('../views/view_metting_page/ViewMettingFile')));
+const ViewHomeMettingFile = Loadable(lazy(() => import('../views/view_metting_page/ViewMettingPage')));
+const StaffList = Loadable(lazy(() => import('../views/StaffCrud/StaffList')));
+const StaffCreate =  Loadable(lazy(() => import('../views/StaffCrud/StaffCreate')));
+
 const Router = [
 
   {
     path: '/',
     element: <HeaderLayout />,
     children: [
-      { path: '/', element: <Navigate to="/metting_page" /> },
+      { path: '/', element: <Navigate to="/metting_pages" /> },
       // { path: '/', element: <Navigate to="/dashboard" /> },
-      { path: '/metting_page', exact: true, element: <MettingPage /> },
+      { path: '/metting_pages', exact: true, element: <MettingPage /> },
+      { path: '/view_file', exact: true, element: <ViewMettingFile /> },
+      { path: '/boardroom_view', exact: true, element: <ViewHomeMettingFile /> },
       { path: '404', element: <Error /> },
       { path: '/auth/register', element: <Register /> },
       { path: '/auth/login', element: <Login /> },
@@ -48,6 +55,8 @@ const Router = [
       { path: '/dashboard', exact: true, element: <Dashboard /> },
       { path: '/sample-page', exact: true, element: <SamplePage /> },
       { path: '/metting_list', exact: true, element: <MettingList /> },
+      { path: '/staff_list', exact: true, element: <StaffList /> },
+      { path: '/staff_create', exact: true, element: <StaffCreate /> },
       { path: '/metting_create', exact: true, element: <MettingCreate /> },
       { path: '/metting_file', exact: true, element: <MettingFile /> },
       { path: '/icons', exact: true, element: <Icons /> },

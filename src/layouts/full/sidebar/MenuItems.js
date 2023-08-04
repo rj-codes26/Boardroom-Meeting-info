@@ -28,6 +28,12 @@ const Menuitems = [
     icon: IconCopy,
     href: '/metting_file',
   },
+  {
+    id: uniqueId(),
+    title: 'Staff List',
+    icon: IconCopy,
+    href: '/staff_list',
+  },
   // {
   //   navlabel: true,
   //   subheader: 'Utilities',
