@@ -148,6 +148,8 @@ const MettingList = () => {
                 label={booking.users.name}
                 variant="outlined"
               />
+
+
                 </StyledTableCell>
                 <StyledTableCell>{booking.date}</StyledTableCell>
                 <StyledTableCell>{booking.start_time}</StyledTableCell>
@@ -161,13 +163,16 @@ const MettingList = () => {
                 </StyledTableCell>
                 <StyledTableCell>
                 <FormGroup key={booking.id}>
+
                 <FormControl sx={{ m: 1, minWidth: 80 }}>
+               
                       <Select value={status} onChange={handleStatusChange}>
                         <MenuItem  value="" >Select Status</MenuItem>
                         <MenuItem  value="0">Pending</MenuItem>
                         <MenuItem  value="1">Approved</MenuItem>
                         <MenuItem  value="2">Declined</MenuItem>
                       </Select>
+                     
                    <br/>
                     <div className="col-md-6" style={{width:"180px"}}> 
                     <Button color="primary" variant="contained" onClick={() => {updateBookingStatus(booking.id);sendMail(booking.id) }}>Update Status</Button>
@@ -175,6 +180,7 @@ const MettingList = () => {
                       {/* <Button color="primary" variant="contained" onclick={()=>sendMail(booking.id)} onClick={() => updateBookingStatus(booking.id)}>Update Status</Button> */}
                     </div>
                  </FormControl>
+
                   </FormGroup>
                 </StyledTableCell>
               </StyledTableRow>
