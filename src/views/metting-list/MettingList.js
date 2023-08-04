@@ -136,8 +136,9 @@ const MettingList = () => {
               <StyledTableCell className="thead-padding">Priority</StyledTableCell>
               <StyledTableCell className="thead-padding">Purpose</StyledTableCell>
               <StyledTableCell className="thead-padding">Status</StyledTableCell>
-              <StyledTableCell className="thead-padding">Change Status</StyledTableCell>
               <StyledTableCell className="thead-padding">Action</StyledTableCell>
+              <StyledTableCell className="thead-padding">Change Status</StyledTableCell>
+             
             </TableRow>
           </TableHead>
           <TableBody>
@@ -158,10 +159,18 @@ const MettingList = () => {
                 <StyledTableCell>{booking.priority}</StyledTableCell>
                 <StyledTableCell>{booking.description}</StyledTableCell>
                 <StyledTableCell>
-                  {booking.status === '0' && <div><span style={{ color: "blue" }}>Pending</span></div>}
-                  {booking.status === '1' && <div><span style={{ color: "green" }}>Approved</span></div>}
-                  {booking.status === '2' && <div><span style={{ color: "red" }}>Declined</span></div>}
+                  {booking.status === '0' && <div><span style={{ color: "blue",background: "#a6b9f1",borderRadius:"100px",padding: "5px 5px 5px 5px" }}>Pending</span></div>}
+                  {booking.status === '1' && <div><span style={{ color: "green" ,background: "#2bd919",borderRadius:"100px",padding: "5px 5px 5px 5px"}}>Approved</span></div>}
+                  {booking.status === '2' && <div><span style={{ color: "red", background: "#ffd5d1",borderRadius:"100px",padding: "5px 5px 5px 5px"}}>Declined</span></div>}
                 </StyledTableCell>
+                <StyledTableCell> 
+                 <Button to={`/meetign_edit/${booking.id}`} variant="outlined" color="primary" component={Link} fullWidth>
+                  Edit
+                </Button>
+                
+                     
+                
+               </StyledTableCell> 
                 <StyledTableCell>
               
                 <FormGroup key={booking.id}>
@@ -169,7 +178,7 @@ const MettingList = () => {
                 <FormControl >
                 <StyledTableRow>
                       <StyledTableCell> 
-                      <Select value={status} onChange={handleStatusChange} style={{width:"105px"}}>
+                      <Select value={status} onChange={handleStatusChange} style={{width:"85px",height:"37px"}}>
                         <MenuItem  value="" >Select Status</MenuItem>
                         <MenuItem  value="0">Pending</MenuItem>
                         <MenuItem  value="1">Approved</MenuItem>
@@ -190,14 +199,7 @@ const MettingList = () => {
                   </FormGroup>
                  
                 </StyledTableCell>
-                 <StyledTableCell> 
-                 <Button to={`/meetign_edit/${booking.id}`} variant="outlined" color="primary" component={Link} fullWidth>
-                  Edit
-                </Button>
                 
-                     
-                
-               </StyledTableCell> 
               </StyledTableRow>
             ))}
           </TableBody>
