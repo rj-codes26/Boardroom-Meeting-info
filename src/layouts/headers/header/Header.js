@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 // components
 import './NavBar.css';
 import ProfileImg from '../../../assets/images/logos/logo-2.png';
-const Header = (props) => {
+ const Header = () => {
 
   // const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
   // const lgDown = useMediaQuery((theme) => theme.breakpoints.down('lg'));
@@ -16,14 +16,15 @@ const Header = (props) => {
     [theme.breakpoints.up('lg')]: {
       minHeight: '70px',
     },
-  }));
- 
+  })); 
+
+    {/* A JSX comment */}
 
   return (
     <AppBarStyled position="sticky" color="default">
-      <div class="header">
+      <div className="header">
      <nav>
-    <div class="logo">
+    <div className="logo">
     <Box display="flex" justifyContent="center" alignItems="center">
     <img src={ProfileImg} alt="img" style={{ width: '50%', height: 'auto' }} />
     </Box>

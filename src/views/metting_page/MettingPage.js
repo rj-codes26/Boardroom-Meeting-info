@@ -1,24 +1,24 @@
-import React, { useEffect} from "react";
+import React, { } from "react";
 import PageContainer from '../../components/container/PageContainer';
 import { Grid, Box } from '@mui/material';
 // components
 import ButtonData from './components/Button';
 import ProfileDetails from './components/ProfileDetails';
-
+import './home.css'
 
 function SamplePage() {
   
-  const autoRefresh = () => {
-    window.location.reload();
-  };
+  // const autoRefresh = () => {
+  //   window.location.reload();
+  // };
 
-  useEffect(() => {
-    const intervalId = setInterval(autoRefresh, 10000); // Refresh every 10 seconds (10000 milliseconds)
+  // useEffect(() => {
+  //   const intervalId = setInterval(autoRefresh, 10000); // Refresh every 10 seconds (10000 milliseconds)
 
-    return () => {
-      clearInterval(intervalId); // Clean up the interval on component unmount
-    };
-  }, []);
+  //   return () => {
+  //     clearInterval(intervalId); // Clean up the interval on component unmount
+  //   };
+  // }, []);
   return (
     <PageContainer title="Sample Page" description="this is Sample page" >
 

@@ -1,0 +1,35 @@
+
+@media only screen and (max-width: 767px) {
+    .css-mhc70k-MuiGrid-root>.MuiGrid-item {
+        padding-left: 0 !important;
+    }
+    .css-2ypfsc-MuiButtonBase-root-MuiButton-root{ margin-left:0px !important;}
+    .css-196f96y-MuiTypography-root {
+       
+        line-height: 36px !important;
+        font-size: 24px !important;
+    }
+    .css-1747p54-MuiGrid-root {
+       
+        -webkit-flex-basis: 100% !important;
+        -ms-flex-preferred-size: 100% !important;
+        flex-basis: 100% !important;
+        -webkit-box-flex: 0;
+        -webkit-flex-grow: 0;
+        -ms-flex-positive: 0;
+        flex-grow: 0;
+        max-width: 100% !important;
+    }
+.MuiGrid-root.MuiGrid-item.MuiGrid-grid-xs-8.MuiGrid-grid-lg-4.css-1747p54-MuiGrid-root{ width:100%  ; }
+img{width:100%;}
+
+
+.css-gf6oed-MuiContainer-root {
+    width: 94% !important;
+    
+}
+.css-480o17-MuiGrid-root>.MuiGrid-item {
+    padding-top: 0 !important;
+}
+
+}
