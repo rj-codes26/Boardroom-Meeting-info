@@ -14,7 +14,7 @@ import Select from '@mui/material/Select';
 import { useAuthState } from '../../Context/context';
 import { useParams } from 'react-router-dom';
 
-const MettingEdit = () => {
+const MeetingEdit = () => {
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -66,7 +66,7 @@ const MettingEdit = () => {
         icon: "success",
         text: response.data.message
       });
-      navigate('/metting_list');
+      navigate('/meeting_list');
     } catch (error) {
       if (error.response && error.response.status === 422) {
         setValidationError(error.response.data.errors);
@@ -176,4 +176,4 @@ const MettingEdit = () => {
   );
 };
 
-export default MettingEdit;
+export default MeetingEdit;

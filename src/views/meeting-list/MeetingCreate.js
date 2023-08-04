@@ -13,7 +13,7 @@ import { useNavigate } from "react-router-dom";
 import * as ApiService from '../../service/ApiService';
 import Select from '@mui/material/Select';
 import { useAuthState } from '../../Context/context';
-const MettingCreate = () => {
+const MeetingCreate = () => {
   const navigate = useNavigate();
 
   const [date, setDate] = useState("")
@@ -51,7 +51,7 @@ const MettingCreate = () => {
         icon:"success",
         text:data.message
       })
-      navigate('/metting_list');
+      navigate('/meeting_list');
      
       //  navigate("/")
     }).catch(({response})=>{
@@ -177,4 +177,4 @@ const MettingCreate = () => {
   );
 };
 
-export default MettingCreate;
+export default MeetingCreate;

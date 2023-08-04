@@ -190,7 +190,7 @@ const MeetingFileUpload = () => {
                       <CustomTextField type="file" onChange={handleFileSelect} />
 
                       <FormGroup controlId="Status">
-                        <InputLabel style={{ fontSize: "16px", lineHeight: "50px", textTransform: "uppercase", fontWeight: "600", color: "#1c48c3" }}>Metting Record</InputLabel>
+                        <InputLabel style={{ fontSize: "16px", lineHeight: "50px", textTransform: "uppercase", fontWeight: "600", color: "#1c48c3" }}>Meeting Record</InputLabel>
                         <Select name="{booking_id}" onChange={(event) => { setBookingId(event.target.value) }}>
                           {bookings.map((booking) => (
                             <MenuItem key={booking.id} value={booking.id}>{booking.topic} | {booking.date} | {booking.users.name}</MenuItem>

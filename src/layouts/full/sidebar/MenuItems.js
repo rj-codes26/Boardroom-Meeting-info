@@ -14,15 +14,15 @@ const Menuitems = [
   },
   {
     id: uniqueId(),
-    title: 'Metting List',
+    title: 'Meeting List',
     icon: IconAperture,
-    href: '/metting_list',
+    href: '/meeting_list',
   },
   {
     id: uniqueId(),
-    title: 'Metting Folder',
+    title: 'Meeting Folder',
     icon: IconCopy,
-    href: '/metting_file',
+    href: '/meeting_file',
   },
   {
     id: uniqueId(),

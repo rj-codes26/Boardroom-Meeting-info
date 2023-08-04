@@ -17,30 +17,30 @@ const Shadow = Loadable(lazy(() => import('../views/utilities/Shadow')))
 const Error = Loadable(lazy(() => import('../views/authentication/Error')));
 const Register = Loadable(lazy(() => import('../views/authentication/Register')));
 const Login = Loadable(lazy(() => import('../views/authentication/Login')));
-const MettingPage = Loadable(lazy(() => import('../views/metting_page/MettingPage')));
+const MeetingPage = Loadable(lazy(() => import('../views/meeting_page/MeetingPage')));
 const Dashboard = Loadable(lazy(() => import('../views/dashboard/Dashboard')))
-const MettingList = Loadable(lazy(() => import('../views/metting-list/MettingList')));
-const MettingCreate = Loadable(lazy(() => import('../views/metting-list/MettingCreate')));
-const MettingFile = Loadable(lazy(() => import('../views/metting-file/MettingFile')));
+const MeetingList = Loadable(lazy(() => import('../views/meeting-list/MeetingList')));
+const MeetingCreate = Loadable(lazy(() => import('../views/meeting-list/MeetingCreate')));
+const MeetingFile = Loadable(lazy(() => import('../views/meeting-file/MeetingFile')));
 const StaffDashboard = Loadable(lazy(() => import('../views/staffs/dashboard/StaffDashboard')))
-const StaffMettingList = Loadable(lazy(() => import('../views/staffs/staff_metting-list/StaffMettingList')));
-const StaffMettingCreate = Loadable(lazy(() => import('../views/staffs/staff_metting-list/StaffMettingCreate')));
-const ViewMettingFile = Loadable(lazy(() => import('../views/view_metting_page/ViewMettingFile')));
-const ViewHomeMettingFile = Loadable(lazy(() => import('../views/view_metting_page/ViewMettingPage')));
+const StaffMeetingList = Loadable(lazy(() => import('../views/staffs/staff_meeting-list/StaffMeetingList')));
+const StaffMeetingCreate = Loadable(lazy(() => import('../views/staffs/staff_meeting-list/StaffMeetingCreate')));
+const ViewMeetingFile = Loadable(lazy(() => import('../views/view_metting_page/ViewMeetingFile')));
+const ViewHomeMeetingFile = Loadable(lazy(() => import('../views/view_metting_page/ViewMeetingPage')));
 const StaffList = Loadable(lazy(() => import('../views/StaffCrud/StaffList')));
 const StaffCreate =  Loadable(lazy(() => import('../views/StaffCrud/StaffCreate')));
-const MettingEdit =  Loadable(lazy(() => import('../views/metting-list/MettingEdit')));
+const MeetingEdit =  Loadable(lazy(() => import('../views/meeting-list/MeetingEdit')));
 const Router = [
 
   {
     path: '/',
     element: <HeaderLayout />,
     children: [
-      { path: '/', element: <Navigate to="/metting_pages" /> },
+      { path: '/', element: <Navigate to="/meeting_pages" /> },
       // { path: '/', element: <Navigate to="/dashboard" /> },
-      { path: '/metting_pages', exact: true, element: <MettingPage /> },
-      { path: '/view_file', exact: true, element: <ViewMettingFile /> },
-      { path: '/boardroom_view', exact: true, element: <ViewHomeMettingFile /> },
+      { path: '/meeting_pages', exact: true, element: <MeetingPage /> },
+      { path: '/view_file', exact: true, element: <ViewMeetingFile /> },
+      { path: '/boardroom_view', exact: true, element: <ViewHomeMeetingFile /> },
       { path: '404', element: <Error /> },
       { path: '/auth/register', element: <Register /> },
       { path: '/auth/login', element: <Login /> },
@@ -54,12 +54,12 @@ const Router = [
      
       { path: '/dashboard', exact: true, element: <Dashboard /> },
       { path: '/sample-page', exact: true, element: <SamplePage /> },
-      { path: '/metting_list', exact: true, element: <MettingList /> },
+      { path: '/meeting_list', exact: true, element: <MeetingList /> },
       { path: '/staff_list', exact: true, element: <StaffList /> },
       { path: '/staff_create', exact: true, element: <StaffCreate /> },
-      { path: '/metting_create', exact: true, element: <MettingCreate /> },
-      { path: '/meetign_edit/:id', exact: true, element: <MettingEdit /> },
-      { path: '/metting_file', exact: true, element: <MettingFile /> },
+      { path: '/meeting_create', exact: true, element: <MeetingCreate /> },
+      { path: '/meeting_edit/:id', exact: true, element: <MeetingEdit /> },
+      { path: '/meeting_file', exact: true, element: <MeetingFile /> },
       { path: '/icons', exact: true, element: <Icons /> },
       { path: '/ui/typography', exact: true, element: <TypographyPage /> },
       { path: '/ui/shadow', exact: true, element: <Shadow /> },
@@ -73,8 +73,8 @@ const Router = [
     children: [
      
       { path: '/staff_dashboard', exact: true, element: <StaffDashboard /> },
-      { path: '/staff_metting_list', exact: true, element: <StaffMettingList /> },
-      { path: '/staff_metting_create', exact: true, element: <StaffMettingCreate /> },
+      { path: '/staff_meeting_list', exact: true, element: <StaffMeetingList /> },
+      { path: '/staff_meeting_create', exact: true, element: <StaffMeetingCreate /> },
       { path: '*', element: <Navigate to="/auth/404" /> },
     ],
   },
