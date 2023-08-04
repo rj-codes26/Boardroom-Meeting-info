@@ -2,7 +2,7 @@ import { useMediaQuery, Box, Drawer } from '@mui/material';
 import Logo from '../shared/logo/Logo';
 import SidebarItems from './SidebarItems';
 import { Upgrade } from './Updrade';
-
+import Logo2 from '../../../assets/images/logos/logo-2.png';
 const Sidebar = (props) => {
   const React = require('react');
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up("lg"));
@@ -43,8 +43,9 @@ const Sidebar = (props) => {
             {/* Logo */}
             {/* ------------------------------------------- */}
             <Box px={3}>
-              <Logo />
+              <img src={Logo2} alt="Logo" style={{marginLeft:"-24px",width:"269px",backgroundColor:"#0c54a0",marginTop:"1px"}} />
             </Box>
+            <br/>
             <Box>
               {/* ------------------------------------------- */}
               {/* Sidebar Items */}

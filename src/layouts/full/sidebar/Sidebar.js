@@ -1,5 +1,5 @@
 import { useMediaQuery, Box, Drawer } from '@mui/material';
-import Logo from '../../../assets/images/logos/logo-2.png';
+import Logo from '../../../assets/images/logos/logo-2.png'; // Import the Logo image
 import SidebarItems from './SidebarItems';
 import { Upgrade } from './Updrade';
 
@@ -17,9 +17,6 @@ const Sidebar = (props) => {
           flexShrink: 0,
         }}
       >
-        {/* ------------------------------------------- */}
-        {/* Sidebar for desktop */}
-        {/* ------------------------------------------- */}
         <Drawer
           anchor="left"
           open={props.isSidebarOpen}
@@ -31,28 +28,19 @@ const Sidebar = (props) => {
             },
           }}
         >
-          {/* ------------------------------------------- */}
-          {/* Sidebar Box */}
-          {/* ------------------------------------------- */}
           <Box
             sx={{
               height: '100%',
             }}
           >
-            {/* ------------------------------------------- */}
+          {/* <br/> */}
             {/* Logo */}
-            {/* ------------------------------------------- */}
             <Box px={3}>
-            <br/>
-            <br/>
-            <br/>
-            <br/>
-              {/* <Logo /> */}
+              <img src={Logo} alt="Logo" style={{marginLeft:"-24px",width:"269px",backgroundColor:"#0c54a0",marginTop:"1px"}} />
             </Box>
+            <br/>
             <Box>
-              {/* ------------------------------------------- */}
               {/* Sidebar Items */}
-              {/* ------------------------------------------- */}
               <SidebarItems />
               <Upgrade />
             </Box>
@@ -76,15 +64,12 @@ const Sidebar = (props) => {
         },
       }}
     >
-      {/* ------------------------------------------- */}
       {/* Logo */}
-      {/* ------------------------------------------- */}
       <Box px={2}>
-        <Logo />
+        <img src={Logo} alt="Logo" />
       </Box>
-      {/* ------------------------------------------- */}
+      
       {/* Sidebar For Mobile */}
-      {/* ------------------------------------------- */}
       <SidebarItems />
       <Upgrade />
     </Drawer>
