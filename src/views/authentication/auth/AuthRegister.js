@@ -5,31 +5,40 @@ import { Link, useNavigate } from 'react-router-dom';
 import CustomTextField from '../../../components/forms/theme-elements/CustomTextField';
 import { Stack } from '@mui/system';
 import * as ApiService from '../../../service/ApiService';
-import { useAuthDispatch} from '../../../Context/context';
+import { useAuthDispatch } from '../../../Context/context';
 
 const AuthRegister = ({ title, subtitle, subtext }) => {
   const [name, setUserName] = useState("");
   const [password, setPassword] = useState("");
   const [phone_no, setPhoneNo] = useState("");
-  const [email, setEmail] = useState();
+  const [email, setEmail] = useState("");
   const [error, setError] = useState(null);
-  const [passwordError, setPasswordError] = useState(false)
-  const [nameError, setNameError] = useState(false)
+  const [passwordError, setPasswordError] = useState(false);
+  const [nameError, setNameError] = useState(false);
   const dispatch = useAuthDispatch();
   const navigate = useNavigate();
   
   const doRegister = async () => {
-        setNameError(false)
-        setPasswordError(false)
+    setNameError(false);
+    setPasswordError(false);
 
-        if (email == '') {
-          setNameError(true)
-      }
-      
-        if (password == '') {
-            setPasswordError(true)
-        }
- 
+    if (name.trim() === '') {
+      setNameError(true);
+      setError("Name is required");
+      return;
+    }
+
+    if (password.trim() === '') {
+      setPasswordError(true);
+      setError("Password is required");
+      return;
+    }
+
+    if (!isValidEmail(email)) {
+      setError('Email is invalid');
+      return;
+    }
+
     console.log('username-', name, '-password-', password);
 
     let req = {
@@ -83,7 +92,6 @@ const AuthRegister = ({ title, subtitle, subtext }) => {
             Name
           </Typography>
           <CustomTextField
-         
             id="name"
             onChange={({ target }) => setUserName(target.value)}
             variant="outlined"
@@ -91,6 +99,7 @@ const AuthRegister = ({ title, subtitle, subtext }) => {
             value={name}
             error={nameError}
           />
+          {nameError && <Typography variant="caption" color="error">Name is required</Typography>}
 
           <Typography
             variant="subtitle1"
@@ -106,8 +115,10 @@ const AuthRegister = ({ title, subtitle, subtext }) => {
             onChange={({ target }) => setPhoneNo(target.value)}
             variant="outlined"
             fullWidth  
+            value={phone_no}
+            error={error}
           />
-
+        {nameError && <Typography variant="caption" color="error">Mobile is required</Typography>}
           <Typography
             variant="subtitle1"
             fontWeight={600}
@@ -123,8 +134,10 @@ const AuthRegister = ({ title, subtitle, subtext }) => {
             onChange={handleChange}
             variant="outlined"
             fullWidth  
-           
-          > {error && <h2 style={{color: 'red'}}>{error}</h2>}</CustomTextField>
+            value={email}
+            error={error}
+          />
+         {nameError && <Typography variant="caption" color="error">Email is required</Typography>}
 
           <Typography
             variant="subtitle1"
@@ -137,13 +150,14 @@ const AuthRegister = ({ title, subtitle, subtext }) => {
             Password
           </Typography>
           <CustomTextField
-            id="password"
+            id="password" type="password"
             onChange={({ target }) => setPassword(target.value)}
             variant="outlined"
             fullWidth 
             value={password}
             error={passwordError}
           />
+          {passwordError && <Typography variant="caption" color="error">Password is required</Typography>}
         </Stack>
         <Button
           color="primary"
@@ -152,9 +166,7 @@ const AuthRegister = ({ title, subtitle, subtext }) => {
           fullWidth
           component={Link}
           type="submit"
-          onClick={() => {
-            doRegister();
-          }}
+          onClick={doRegister}
         >
           Sign In
         </Button>
