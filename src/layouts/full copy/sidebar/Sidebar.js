@@ -43,7 +43,7 @@ const Sidebar = (props) => {
             {/* Logo */}
             {/* ------------------------------------------- */}
             <Box px={3}>
-              <img src={Logo2} alt="Logo" style={{marginLeft:"-24px",width:"269px",backgroundColor:"#0c54a0",marginTop:"1px"}} />
+              <img src={Logo2} alt="Logo" style={{marginLeft:"-24px",width:"268px",padding: "10px",backgroundColor:"#0c54a0",marginTop:"1px"}} />
             </Box>
             <br/>
             <Box>
