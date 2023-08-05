@@ -1,69 +1,45 @@
-import React, { useState } from "react";
-import { Button } from "@material-ui/core";
-import { pdfjs, Document, Page } from "react-pdf";
-import { workerSrc } from "../../../constants/constant";
+import React, {  } from 'react';
+// import { Document, Page } from 'react-pdf';
+import PDFViewer from 'pdf-viewer-reactjs'
 
-pdfjs.GlobalWorkerOptions.workerSrc = workerSrc;
+const PPTViewer = () => {
+  // const [numPages, setNumPages] = useState(null);
+  // const [pageNumber, setPageNumber] = useState(1);
 
-type Props = {
-  file: string;
-};
+  // const onDocumentLoad = ({ numPages }) => {
+  //   setNumPages(numPages);
+  // };
 
-const PdfViewer: React.FC<Props> = (props) => {
-  const [numPages, setNumPages] = useState<number>(0);
-  const [pageNumber, setPageNumber] = useState<number>(0);
+  // const changePage = (offset) => {
+  //   setPageNumber((prevPageNumber) => prevPageNumber + offset);
+  // };
 
-  const onDocumentLoadSuccess = async (numPages: number) => {
-    const pdf = await pdfjs.getDocument(props.file).promise;
-    setNumPages(pdf.numPages);
-    setPageNumber(1);
-  };
+  // const previousPage = () => {
+  //   changePage(-1);
+  // };
 
-  const changePage = (offset: number) => {
-    setPageNumber((prevPageNumber) => prevPageNumber + offset);
-  };
-
-  const previousPage = () => {
-    changePage(-1);
-  };
-
-  const nextPage = () => {
-    changePage(1);
-  };
+  // const nextPage = () => {
+  //   changePage(1);
+  // };
 
   return (
-    <React.Fragment>
-      <div>
-        <p>PDFをスライド表示</p>
-        <p>ボタンを押すとページが切り替わる</p>
-        <p>
-          Page: {pageNumber || (numPages ? 0 : "--")} / {numPages || "--"}
-        </p>
-        <Button
-          className="button"
-          variant="contained"
-          disabled={pageNumber <= 1}
-          onClick={previousPage}
-        >
-          Previous
-        </Button>
-        <Button
-          className="button"
-          variant="contained"
-          disabled={pageNumber >= numPages}
-          onClick={nextPage}
-        >
-          Next
-        </Button>
-        <Document
-          file={props.file}
-          onLoadSuccess={(p: number) => onDocumentLoadSuccess(p)}
-        >
-          <Page pageNumber={pageNumber} scale={0.8} />
-        </Document>
-      </div>
-    </React.Fragment>
+    <div>
+     <PDFViewer
+            document={{
+                url: 'http://3.108.66.9/storage/uploadedFiles/5b60a177-8d17-4c87-b9e7-c5ecc599b4c6.pdf',
+            }}
+        />
+      {/* <Document
+        file="http://3.108.66.9/storage/uploadedFiles/5b60a177-8d17-4c87-b9e7-c5ecc599b4c6.pdf" // Replace with the path to your PPT file
+        onLoadSuccess={onDocumentLoad}
+      >
+        <Page pageNumber={pageNumber} />
+      </Document> */}
+      {/* <p>Page {pageNumber} of {numPages}</p> */}
+      {/* <button onClick={previousPage} disabled={pageNumber <= 1}>Previous</button>
+      <button onClick={nextPage} disabled={pageNumber >= numPages}>Next</button> */}
+    </div>
   );
 };
 
-export default PdfViewer;
+export default PPTViewer;
