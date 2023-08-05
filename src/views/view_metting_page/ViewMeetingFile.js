@@ -3,6 +3,8 @@ import PageContainer from '../../components/container/PageContainer';
 import { Grid, Box } from '@mui/material';
 import axios from 'axios';
 import * as Constants from '../../constants/Constants';
+import samplePDF from "./mozilla.pdf";
+import PdfViewer from "./components/PdfViewer";
 
 function SamplePage() {
     const [bookings, setBookings] = useState([]);
@@ -43,7 +45,9 @@ function SamplePage() {
         <Grid item xs={12} lg={12}>
             <Grid container >
             {bookings.map((booking) => (
-                <div key={booking.id}><iframe src={getFileNameFromPath(booking.file)} width="1200px" height="600px" allowfullscreen webkitallowfullscreen></iframe></div>
+                <div key={booking.id}>
+                <PdfViewer file={samplePDF}></PdfViewer>
+                <iframe src={getFileNameFromPath(booking.file)} width="1200px" height="600px" allowfullscreen webkitallowfullscreen></iframe></div>
             ))}
             </Grid>
           </Grid> 

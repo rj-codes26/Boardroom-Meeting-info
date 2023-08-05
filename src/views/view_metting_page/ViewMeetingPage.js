@@ -14,7 +14,7 @@ function SamplePage() {
   };
 
   useEffect(() => {
-    const intervalId = setInterval(autoRefresh, 10000); // Refresh every 10 seconds (10000 milliseconds)
+    const intervalId = setInterval(autoRefresh, 90000); // Refresh every 10 seconds (10000 milliseconds)
 
     return () => {
       clearInterval(intervalId); // Clean up the interval on component unmount

@@ -121,7 +121,7 @@ const MeetingFileUpload = () => {
     };
     console.log("Form", userData);
     try {
-      const response = await axios.post(Constants.API_PATH + "/save-file", userData, {
+      const response = await axios.post(Constants.API_PATH+"/save-file", userData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
       Swal.fire({
