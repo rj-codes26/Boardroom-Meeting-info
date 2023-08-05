@@ -1,6 +1,7 @@
 import React, { lazy } from 'react';
 import { Navigate } from 'react-router-dom';
 import Loadable from '../layouts/full/shared/loadable/Loadable';
+// import PdfViewer from 'src/views/view_metting_page/components/PdfViewer';
 
 /* ***Layouts**** */
 const FullLayout = Loadable(lazy(() => import('../layouts/full/FullLayout')));
@@ -30,6 +31,8 @@ const ViewHomeMeetingFile = Loadable(lazy(() => import('../views/view_metting_pa
 const StaffList = Loadable(lazy(() => import('../views/StaffCrud/StaffList')));
 const StaffCreate =  Loadable(lazy(() => import('../views/StaffCrud/StaffCreate')));
 const MeetingEdit =  Loadable(lazy(() => import('../views/meeting-list/MeetingEdit')));
+const PdfViewer =  Loadable(lazy(() => import('../views/view_metting_page/components/PdfViewer')));
+
 const Router = [
 
   {
@@ -40,6 +43,7 @@ const Router = [
       // { path: '/', element: <Navigate to="/dashboard" /> },
       { path: '/meeting_pages', exact: true, element: <MeetingPage /> },
       { path: '/view_file/:id', exact: true, element: <ViewMeetingFile /> },
+      { path: '/slide', exact: true, element: <PdfViewer /> },
       { path: '/boardroom_view', exact: true, element: <ViewHomeMeetingFile /> },
       { path: '404', element: <Error /> },
       { path: '/auth/register', element: <Register /> },
