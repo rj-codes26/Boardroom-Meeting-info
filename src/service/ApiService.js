@@ -5,7 +5,7 @@ import { loginUser, logout } from '../Context/action';
 
 
 export const checkLogin = async (dispatch,req)=>{
-        let res = null;
+        
         //let dispatch = useAuthDispatch();
         try{
         const response = await loginUser(dispatch,req);
@@ -24,7 +24,7 @@ export const checkLogin = async (dispatch,req)=>{
 }
 
 export const doLogout = (dispatch)=>{
-  let res = null;
+  
   //let dispatch = useAuthDispatch();
   try{
   const response = logout(dispatch);
@@ -41,7 +41,7 @@ export const doRegister = async(dispatch,req)=>{
   let res = null;
   //let dispatch = useAuthDispatch();
   try{
-  const response = await axios.post(ApiUriPath.getUri(ApiUriPath.REGISTER_USER),req).then(({data})=>{
+   await axios.post(ApiUriPath.getUri(ApiUriPath.REGISTER_USER),req).then(({data})=>{
     res = data;
   }).catch(({response})=>{
     console.log("Error - ",response);

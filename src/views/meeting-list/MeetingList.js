@@ -12,10 +12,15 @@ import { Grid} from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { Link } from "react-router-dom";
 import TablePagination from '@mui/material/TablePagination';
+import * as ObjectUtility from '../utilities/ObjectUtility';
+import * as ArrayUtility from '../utilities/ArrayUtility';
 
 const MeetingList = () => {
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
+  const [bookings, setBookings] = useState([]);
+  const [bookingStatus, setBookingStatus] = useState({});
+
   
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
@@ -45,8 +50,7 @@ const MeetingList = () => {
     },
   }));
   
-  const [bookings, setBookings] = useState([]);
-  const [status, setStatus] = useState('');
+
 
   useEffect(() => {
     fetchBookings();
@@ -63,7 +67,7 @@ const MeetingList = () => {
 
   const updateBookingStatus = async (id) => {
     try {
-      const userData = { status: status };
+      const userData = { status: ObjectUtility.getValueForKey(bookingStatus,id) };
       const response = await axios.patch(`${Constants.API_PATH}/bookings/${id}`, userData);
       Swal.fire({
         icon: "success",
@@ -79,8 +83,10 @@ const MeetingList = () => {
     }
   };
 
-  const handleStatusChange = (e) => {
-    setStatus(e.target.value);
+  const handleStatusChange = (bookingId,value) => {
+    console.log("Change status for booking id ",bookingId," with value ",value);
+    console.log("Data recevied for booking id ",bookingId, " booking status -", ObjectUtility.setKeyValue(bookingStatus,bookingId,value) )
+    setBookingStatus(ObjectUtility.setKeyValue(bookingStatus,bookingId,value));
   };
 
   // send email 
@@ -98,6 +104,31 @@ const MeetingList = () => {
         icon: "error"
       })
     })
+  }
+
+  const getStatusValueForSelect = (bookingId)=>{
+   if(bookings.length>0){
+    console.log("Start Status value for booking id",bookingId);
+   let statusValue = ObjectUtility.getValueForKey(bookingStatus,bookingId);
+
+   console.log("Status value 1",statusValue);
+   if(statusValue === undefined){
+    console.log("Status value 2",ObjectUtility.getValueForKey(bookings,bookingId));
+    let requiredBookings = ArrayUtility.findObjectsByValue(bookings,"id",bookingId);
+    let result = ArrayUtility.getFirstElement(requiredBookings);
+    if(result!=null){
+      statusValue = result.status;
+    }
+    else{
+      statusValue = "";
+    }
+   }
+   console.log("Status value 3",statusValue);
+   return statusValue;
+  }
+  console.log("Status value 4","");
+  console.log("Ending status vlaue for booking id",bookingId);
+  return "";
   }
 
 
@@ -178,7 +209,7 @@ const MeetingList = () => {
                 <FormControl >
                 <StyledTableRow>
                       <StyledTableCell> 
-                      <Select value={status} onChange={handleStatusChange} style={{width:"85px",height:"37px"}}>
+                      <Select value={getStatusValueForSelect(booking.id)} onChange={(e)=>handleStatusChange(booking.id,e.target.value)} style={{width:"85px",height:"37px"}}>
                         <MenuItem  value="" >Select Status</MenuItem>
                         <MenuItem  value="0">Pending</MenuItem>
                         <MenuItem  value="1">Approved</MenuItem>
