@@ -42,7 +42,7 @@ const Router = [
       { path: '/', element: <Navigate to="/meeting_pages" /> },
       // { path: '/', element: <Navigate to="/dashboard" /> },
       { path: '/meeting_pages', exact: true, element: <MeetingPage /> },
-      { path: '/view_file/:id', exact: true, element: <ViewMeetingFile /> },
+      { path: '/view_file', exact: true, element: <ViewMeetingFile /> },
       { path: '/slide', exact: true, element: <PdfViewer /> },
       { path: '/boardroom_view', exact: true, element: <ViewHomeMeetingFile /> },
       { path: '404', element: <Error /> },

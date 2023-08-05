@@ -1,41 +1,17 @@
 import React, { useEffect, useState } from "react";
-import { Grid, Typography, Button, InputLabel, FormGroup ,TableRow} from '@mui/material';
+import { Grid, Typography, Button} from '@mui/material';
 import ProfileImg from '../../../assets/images/profile/open-folder-folder-with-documents-document-protection-concept_183665-104.avif';
 import './DailyCalendar.css';
 import axios from 'axios';
 import * as Constants from '../../../constants/Constants';
-import Form from 'react-bootstrap/Form';
-import { useNavigate } from "react-router-dom";
-import CustomTextField from '../../../components/forms/theme-elements/CustomTextField';
-import { styled } from '@mui/material/styles';
-import TableCell, { tableCellClasses } from '@mui/material/TableCell';
+import { Link } from "react-router-dom";
+
 
 
 const ProfileDetails = () => {
   const [bookings, setBookings] = useState([]);
-  const [passcode, setPasscode] = useState([]);
-  const navigate = useNavigate();
 
-  const StyledTableCell = styled(TableCell)(({ theme }) => ({
-    [`&.${tableCellClasses.head}`]: {
-      backgroundColor: theme.palette.common.black,
-      color: theme.palette.common.white,
-    },
-    [`&.${tableCellClasses.body}`]: {
-      fontSize: 14,
-    },
-  }));
   
-  const StyledTableRow = styled(TableRow)(({ theme }) => ({
-    '&:nth-of-type(odd)': {
-      backgroundColor: theme.palette.action.hover,
-    },
-    // hide last border
-    '&:last-child td, &:last-child th': {
-      border: 0,
-    },
-  }));
-
   useEffect(() => {
     fetchBookings();
   }, []);
@@ -50,22 +26,7 @@ const ProfileDetails = () => {
     }
   };
 
-  const correctPasscode = "1213";
-  const id = 1;
-  const viewMeetings = async (event) => {
-    event.preventDefault(); // Prevent form submission from refreshing the page
-    console.log("View File button clicked");
-    console.log("Entered passcode:", passcode);
-    console.log("Correct passcode:", correctPasscode);
 
-    if (passcode === correctPasscode) {
-      console.log("Passcode is correct. Navigating to view_file", correctPasscode);
-      navigate('/view_file/' + id);
-    } else if (passcode !== correctPasscode) {
-      console.log("Passcode is incorrect. Navigating to boardroom_view", correctPasscode);
-      navigate('/boardroom_view');
-    }
-  };
 
 
   return (
@@ -93,36 +54,17 @@ const ProfileDetails = () => {
           <Grid item xs={8} lg={6}>
             <img src={ProfileImg} alt="img" style={{ marginTop: "-17px", height: "400px" }} />
 
-            <Form onSubmit={viewMeetings} >
-            <StyledTableRow >
-                <StyledTableCell>
-                <FormGroup controlId="Topic" >
-                <InputLabel id="demo-simple-select-disabled-label" style={{ fontSize: "16px", lineHeight: "50px", textTransform: "uppercase", fontWeight: "600", color: "#1c48c3" }}>Enter the Passcode</InputLabel>
-                <CustomTextField
-                  name="passcode"
-                  type="text"
-                  value={passcode}
-                  onChange={(event) => {
-                    console.log("Entered passcode:", event.target.value);
-                    setPasscode(event.target.value);
-                  }}
-                />
-                 </FormGroup>
-                </StyledTableCell>
-                <StyledTableCell>  <Button
-                  color="primary"
-                  variant="contained"
-                  type="submit" // Make sure this is set to "submit"
-                  style={{ backgroundColor: "#0c54a0", width: "280px",marginTop:"47px", height: "47px", fontSize: "20px", borderRadius: "10px", marginLeft: "20px" }}
-                >
-                  View File
-                </Button></StyledTableCell>
-                </StyledTableRow>
+            
+           
+               
+            <Button style={{backgroundColor:"#0c54a0",width: "280px",height:" 47px",fontSize: "20px", borderRadius:"10px",marginLeft:"80px" ,marginBottom:"30px"}} variant="contained" size="medium" textAlign="center" component={Link} to="/view_file">
+         View File
+        </Button>
+
               
               
              
-            </Form>
-
+           
           </Grid>
         </Grid>
       </Grid>
@@ -133,3 +75,4 @@ const ProfileDetails = () => {
 };
 
 export default ProfileDetails;
+
