@@ -145,10 +145,7 @@ const MeetingFileUpload = () => {
     setSelectedFile(event.target.files[0]);
   };
 
-  const getFileNameFromPath = (filePath) => {
-    // Replace 'your_server_url' with the actual URL of the server where the files are stored.
-    return `http://localhost:8000/storage/uploadedFiles/${filePath}`;
-  };
+ 
 
   const handleClose = () => {
     setOpen(false);
@@ -231,7 +228,18 @@ const MeetingFileUpload = () => {
                         />
                       </StyledTableCell>
                       <StyledTableCell>{booking.bookings.topic}</StyledTableCell>
-                      <StyledTableCell> <iframe title={`File ${index}`} src={getFileNameFromPath(booking.file)} width="100%" height="200px"></iframe>
+                      <StyledTableCell> 
+                      {booking.file ? ( // Check if the file is available before rendering the preview
+                      <iframe
+                        title="PowerPoint Presentation"
+                        src={`https://docs.google.com/gview?url=${encodeURIComponent("http://3.108.66.9/storage/uploadedFiles/"+booking.file)}&embedded=true`}
+                        width="100%"
+                        height="100px"
+                      />
+                    ) : (
+                      <p>File not available</p>
+                    )}
+
 
                       </StyledTableCell>
 

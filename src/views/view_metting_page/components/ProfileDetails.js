@@ -52,7 +52,7 @@ const ProfileDetails = () => {
           </Grid>
 
           <Grid item xs={8} lg={6}>
-            <img src={ProfileImg} alt="img" style={{ marginTop: "-17px", height: "400px" }} />
+            <img src={ProfileImg} alt="img" style={{ marginTop: "-15px", height: "400px" }} />
 
             
            

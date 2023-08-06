@@ -80,9 +80,9 @@ const AuthLogin = ({ title, subtitle, subtext }) => {
                         label="Remeber this Device"
                     />
                 </FormGroup>
-                {/* <Typography
+                <Typography
                     component={Link}
-                    to="/"
+                    to="/reset_password"
                     fontWeight="500"
                     sx={{
                         textDecoration: 'none',
@@ -90,7 +90,7 @@ const AuthLogin = ({ title, subtitle, subtext }) => {
                     }}
                 >
                     Forgot Password ?
-                </Typography> */}
+                </Typography>
             </Stack>
         </Stack>
         <Box>
