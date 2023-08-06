@@ -52,4 +52,12 @@ export const setValueForKey = (obj, key, value) => {
 export const getValueForKey = (obj, key) => {
     return Object.prototype.hasOwnProperty.call(obj, key) ? obj[key] : undefined;
   };
+
+
+// Method to check if the passed parameter is a non-array object or not
+export const isObject = (param) => {
+  return typeof param === 'object' && param !== null && !Array.isArray(param);
+};
+
+
   
