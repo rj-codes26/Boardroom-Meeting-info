@@ -177,7 +177,7 @@ const MeetingList = () => {
             {bookings.map((booking, index) => (
               <StyledTableRow key={booking.id}>
                 <StyledTableCell>{++index}</StyledTableCell>
-                <StyledTableCell>{booking.topic}</StyledTableCell>
+                <StyledTableCell>{booking.passcode}</StyledTableCell>
                 <StyledTableCell>  <Chip
                 avatar={<Avatar alt="Natacha" src="/assets/images/profile/user-1.jpg" />}
                 label={booking.users.name}

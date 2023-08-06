@@ -34,6 +34,7 @@ const StaffCreate =  Loadable(lazy(() => import('../views/StaffCrud/StaffCreate'
 const MeetingEdit =  Loadable(lazy(() => import('../views/meeting-list/MeetingEdit')));
 const PdfViewer =  Loadable(lazy(() => import('../views/view_metting_page/components/PdfViewer')));
 const StaffMeetingFile = Loadable(lazy(()=>import('../views/staffs/staff_meeting-file/StaffMeetingFile')))
+const StaffMeetingFileEdit = Loadable(lazy(()=>import('../views/staffs/staff_meeting-file/StaffMeetingFileEdit')))
 const Router = [
 
   {
@@ -81,6 +82,7 @@ const Router = [
      
       { path: '/staff_dashboard', exact: true, element: <StaffDashboard /> },
       { path: '/staff_meeting_file', exact: true, element: <StaffMeetingFile /> },
+      { path: '/staff_meeting_file_edit:id', exact: true, element: <StaffMeetingFileEdit /> },
       { path: '/staff_meeting_list', exact: true, element: <StaffMeetingList /> },
       { path: '/staff_meeting_create', exact: true, element: <StaffMeetingCreate /> },
       { path: '*', element: <Navigate to="/auth/404" /> },
