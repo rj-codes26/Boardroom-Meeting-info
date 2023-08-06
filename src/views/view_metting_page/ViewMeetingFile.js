@@ -60,7 +60,24 @@ const App = () => {
   const [showPopup, setShowPopup] = useState(true);
   const [enteredPin, setEnteredPin] = useState('');
   const [bookings, setBookings] = useState([]);
-  const correctPin = '1234'; // Replace with your desired pincode
+
+  useEffect(() => {
+    fetchCurrentFile();
+  }, []);
+
+  const fetchCurrentFile = async () => {
+    try {
+      const response = await axios.get(`${Constants.API_PATH}/get-file_by_current_time`); // Corrected URL concatenation
+      setBookings(response.data);
+    } catch (error) {
+      console.error("Error fetching bookings:", error);
+    }
+  };
+  
+
+const pin = bookings;
+console.log("pin",pin.passcode)
+  const correctPin = pin.passcode; // Replace with your desired pincode
 
 
   const handlePinChange = (event) => {
@@ -80,28 +97,7 @@ const App = () => {
 
   
 
-  const getFileNameFromPath = (filePath) => {
-    // Replace 'your_server_url' with the actual URL of the server where the files are stored.
-    return `http://3.108.66.9/storage/uploadedFiles/${filePath}`;
-  };
-
-  useEffect(() => {
-    fetchBookings();
-  }, []);
-
-  const fetchBookings = async () => {
-    try {
-      const response = await axios.get(`${Constants.API_PATH}/get-file_by_current_time`); // Corrected URL concatenation
-      setBookings(response.data);
-    } catch (error) {
-      console.error("Error fetching bookings:", error);
-    }
-  };
-  
-
-
-
-
+ 
   return (
     <div className={`App ${showPopup ? 'blur-background' : ''}`}>
       {showPopup && (
@@ -127,34 +123,17 @@ const App = () => {
         </div>
       )}
       {!showPopup &&  <PageContainer title="Sample Page" description="this is Sample page">
-      <br/>
       <Box style={{backgroundColor: "fff", height: "400px"}}>
                  <Grid container spacing={4}>
-           <Grid item xs={12} lg={12}>
-          <p>Hii</p>
+           <Grid item xs={24} lg={24}>
           <PptViewer />
           {/* Make sure the PowerPointView component is correctly implemented */}
         
-           <Grid container>
-             {bookings.map((booking) => (
-                <div key={booking.id}>
-                  {/* Check that the URL is valid and CORS is not causing issues */}
-                  <iframe src={getFileNameFromPath(booking.file)} width="1200px" height="600px" allowfullscreen webkitallowfullscreen></iframe>
-                </div>
-              ))}
-            </Grid>
+          
           </Grid> 
         </Grid>
       </Box>
-      <br/>
-      <br/>
-      <br/>
-      <br/>
-      <br/>
-      <br/>
-      <br/>
-      <br/>
-      <br/>
+    
     </PageContainer>}
     </div>
   );

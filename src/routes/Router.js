@@ -18,6 +18,7 @@ const Shadow = Loadable(lazy(() => import('../views/utilities/Shadow')))
 const Error = Loadable(lazy(() => import('../views/authentication/Error')));
 const Register = Loadable(lazy(() => import('../views/authentication/Register')));
 const Login = Loadable(lazy(() => import('../views/authentication/Login')));
+const ResetPassword = Loadable(lazy(() => import('../views/authentication/ResetPassword')));
 const MeetingPage = Loadable(lazy(() => import('../views/meeting_page/MeetingPage')));
 const Dashboard = Loadable(lazy(() => import('../views/dashboard/Dashboard')))
 const MeetingList = Loadable(lazy(() => import('../views/meeting-list/MeetingList')));
@@ -32,7 +33,7 @@ const StaffList = Loadable(lazy(() => import('../views/StaffCrud/StaffList')));
 const StaffCreate =  Loadable(lazy(() => import('../views/StaffCrud/StaffCreate')));
 const MeetingEdit =  Loadable(lazy(() => import('../views/meeting-list/MeetingEdit')));
 const PdfViewer =  Loadable(lazy(() => import('../views/view_metting_page/components/PdfViewer')));
-
+const StaffMeetingFile = Loadable(lazy(()=>import('../views/staffs/staff_meeting-file/StaffMeetingFile')))
 const Router = [
 
   {
@@ -41,6 +42,8 @@ const Router = [
     children: [
       { path: '/', element: <Navigate to="/meeting_pages" /> },
       // { path: '/', element: <Navigate to="/dashboard" /> },
+     
+      { path: '/reset_password', element: <ResetPassword /> },
       { path: '/meeting_pages', exact: true, element: <MeetingPage /> },
       { path: '/view_file', exact: true, element: <ViewMeetingFile /> },
       { path: '/slide', exact: true, element: <PdfViewer /> },
@@ -77,6 +80,7 @@ const Router = [
     children: [
      
       { path: '/staff_dashboard', exact: true, element: <StaffDashboard /> },
+      { path: '/staff_meeting_file', exact: true, element: <StaffMeetingFile /> },
       { path: '/staff_meeting_list', exact: true, element: <StaffMeetingList /> },
       { path: '/staff_meeting_create', exact: true, element: <StaffMeetingCreate /> },
       { path: '*', element: <Navigate to="/auth/404" /> },

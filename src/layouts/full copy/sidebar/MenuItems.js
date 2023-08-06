@@ -1,5 +1,5 @@
 import {
-  IconAperture,  IconLayoutDashboard,
+  IconAperture,  IconLayoutDashboard,IconMoodHappy
 } from '@tabler/icons';
 
 import { uniqueId } from 'lodash';
@@ -18,6 +18,13 @@ const Menuitems = [
     title: 'Meeting List',
     icon: IconAperture,
     href: '/staff_meeting_list',
+  },
+
+  {
+    id: uniqueId(),
+    title: 'Meeting File',
+    icon: IconMoodHappy,
+    href: '/staff_meeting_file',
   },
  
   // {
