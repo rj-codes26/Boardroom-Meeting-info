@@ -1,0 +1,174 @@
+@media (min-width:1900px){
+
+}
+
+
+@media (max-width:1366px){
+	
+}
+
+
+
+
+@media (max-width:1366px){
+	
+	
+	
+}
+
+
+@media (max-width:1280px){
+ 
+}
+
+
+
+@media only screen and (min-width: 1280px) and (max-width:1366px){
+	
+	
+}
+
+@media only screen and (min-width: 980px) and (max-width: 1279px){
+
+}
+
+
+
+
+@media only screen and (min-width: 768px) and (max-width: 979px) {
+
+
+}
+
+
+
+
+
+
+
+/*style media*/
+
+@media screen and (max-width: 600px) {
+
+}
+@media screen and (min-width: 601px) {
+  
+}
+
+@media only screen and (min-device-width : 768px) and (max-device-width : 1024px) and (orientation : portrait) {
+  .css-480o17-MuiGrid-root {
+   
+    width: 100% !important;
+    margin-left: -8px !important;
+    
+}
+
+.css-15190d5-MuiGrid-root {
+ 
+  flex-basis: 100% !important;
+  
+  max-width: 100% !important;
+}
+.css-gf6oed-MuiContainer-root {
+  width: 100% !important;
+ 
+}
+
+img.frofileimg {
+  width: 100%;
+  height: auto !important;
+}
+.pa1button{ width:100% !important; padding:0 !important; margin:0% !important;}
+
+
+
+
+
+}
+@media only screen and (min-device-width : 768px) and (max-device-width : 1024px) and (orientation : landscape) {
+}
+
+
+@media only screen and (min-width: 768px) and (max-width: 1024px){
+  
+}
+
+@media only screen and (max-width: 767px) {
+  .css-196f96y-MuiTypography-root{    line-height: 44px !important;
+    font-size: 26px !important; } 
+
+  .css-480o17-MuiGrid-root {
+   
+    width: 100% !important;
+    margin-left: -8px !important;
+    
+}
+
+.css-15190d5-MuiGrid-root {
+ 
+  flex-basis: 100% !important;
+  
+  max-width: 100% !important;
+}
+.css-gf6oed-MuiContainer-root {
+  width: 100% !important;
+ 
+}
+
+img.frofileimg {
+  width: 100%;
+  height: auto !important;
+}
+.pa1button{ width:100% !important; padding:0 !important; margin:0% !important;}
+
+
+
+
+
+
+
+
+   
+}
+@media only screen and (width: 1024px) { 
+
+}
+@media only screen and (min-width: 600px) and (max-width: 640px) {
+
+}
+@media screen and (max-device-width: 767px) and (orientation:portrait) {
+
+	}
+@media only screen and (max-width: 767px) and (orientation:landscape){
+	
+
+	
+}
+@media only screen  and (max-width :480px){
+    
+ 
+    
+}
+@media only screen  and (max-width :414px){
+	
+
+}
+@media only screen  and (max-width :393px){
+ 
+}
+@media only screen  and (max-width :375px){
+  
+    
+}
+@media only screen  and (max-width :390px){
+
+}
+
+@media only screen  and (max-width :360px){
+    
+
+}
+@media only screen  and (max-width :320px){
+    
+	
+}
