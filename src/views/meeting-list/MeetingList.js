@@ -162,6 +162,7 @@ const MeetingList = () => {
               <StyledTableCell className="thead-padding">Id</StyledTableCell>
               <StyledTableCell className="thead-padding">Topic</StyledTableCell>
               <StyledTableCell className="thead-padding">User Name</StyledTableCell>
+              <StyledTableCell className="thead-padding">Host Name</StyledTableCell>
               <StyledTableCell className="thead-padding">Date</StyledTableCell>
               <StyledTableCell className="thead-padding">Start Time</StyledTableCell>
               <StyledTableCell className="thead-padding">End Time</StyledTableCell>
@@ -177,7 +178,7 @@ const MeetingList = () => {
             {bookings.map((booking, index) => (
               <StyledTableRow key={booking.id}>
                 <StyledTableCell>{++index}</StyledTableCell>
-                <StyledTableCell>{booking.passcode}</StyledTableCell>
+                <StyledTableCell>{booking.topic}</StyledTableCell>
                 <StyledTableCell>  <Chip
                 avatar={<Avatar alt="Natacha" src="/assets/images/profile/user-1.jpg" />}
                 label={booking.users.name}
@@ -186,6 +187,7 @@ const MeetingList = () => {
 
 
                 </StyledTableCell>
+                <StyledTableCell>{booking.host_name}</StyledTableCell>
                 <StyledTableCell>{booking.date}</StyledTableCell>
                 <StyledTableCell>{booking.start_time}</StyledTableCell>
                 <StyledTableCell>{booking.end_time}</StyledTableCell>

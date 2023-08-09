@@ -10,9 +10,10 @@ import { Grid,InputLabel,FormGroup,Button} from '@mui/material';
 import CustomTextField from '../../components/forms/theme-elements/CustomTextField';
 import Form from 'react-bootstrap/Form';
 import { useNavigate } from "react-router-dom";
-import * as ApiService from '../../service/ApiService';
 import Select from '@mui/material/Select';
 import { useAuthState } from '../../Context/context';
+
+
 const MeetingCreate = () => {
   const navigate = useNavigate();
 
@@ -21,21 +22,21 @@ const MeetingCreate = () => {
   const [start_time, setStartTime] = useState("")
   const [priority, setPriorty] = useState("")
   const [description, setDescription] = useState("")
+  const [host_name, setHostName] = useState("")
   const [topic,  setTopic] = useState("")
   const [validationError,setValidationError] = useState({})
   const status = 1
-  const userWithToken = ApiService.checkLogin;
-  console.log("User fetchedxcs-", userWithToken);
-
   const userState = useAuthState();
   const user = userState.user;
   const user_id = user.id;
+
   const createMeetings = async (e) => {
     e.preventDefault();
     // console.log(name);
     const userData = {
       user_id:user_id,
       topic:topic,
+      host_name:host_name,
       date:date,
       end_time:end_time,
       start_time:start_time,
@@ -43,28 +44,45 @@ const MeetingCreate = () => {
       description:description,
       status:status
     };
-  
-  
-    await axios.post(Constants.API_PATH+'/bookings', userData).then(({data})=>{
-      // console.log('shdghsd');
+    try {
+    const response = await axios.post(`${Constants.API_PATH}/bookings`, userData);
+    Swal.fire({
+      icon: "success",
+      text: response.data.message
+    });
+    navigate('/meeting_list');
+    
+  } catch (error) {
+    if (error.response && error.response.status === 422) {
+      setValidationError(error.response.data.errors);
+    } else {
       Swal.fire({
-        icon:"success",
-        text:data.message
-      })
-      navigate('/meeting_list');
-     
-      //  navigate("/")
-    }).catch(({response})=>{
-      if(response.status===422){
-        setValidationError(response.data.errors)
-      }else{
-        Swal.fire({
-          text:response.data.message,
-          icon:"error"
-        })
-      }
-    })
+        text: error.response ? error.response.data.message : "Error Create meeting",
+        icon: "error"
+      });
+    }
   }
+}
+  //   await axios.post(Constants.API_PATH+'/bookings', userData).then(({data})=>{
+  //     // console.log('shdghsd');
+  //     Swal.fire({
+  //       icon:"success",
+  //       text:data.message
+  //     })
+  //     navigate('/meeting_list');
+     
+  //     //  navigate("/")
+  //   }).catch(({response})=>{
+  //     if(response.status===422){
+  //       setValidationError(response.data.errors)
+  //     }else{
+  //       Swal.fire({
+  //         text:response.data.message,
+  //         icon:"error"
+  //       })
+  //     }
+  //   })
+  // }
 
    // send email 
 
@@ -162,6 +180,16 @@ const MeetingCreate = () => {
                               }}/>
                           </FormGroup>  
                         </Grid>
+                      </Grid>
+                      <Grid item xs={12} lg={12}>
+                        
+                        <FormGroup controlId="Host Name">
+                            <InputLabel style={{fontSize: "16px",lineHeight: "50px",textTransform: "uppercase",fontWeight:" 600",color: "#1c48c3"}}>Host Name</InputLabel>
+                            <CustomTextField name="host_name" type="textarea" value={host_name} onChange={(event)=>{
+                              setHostName(event.target.value)
+
+                            }}/>
+                        </FormGroup>  
                       </Grid>
                       <br/><br/>
                           <Button variant="contained" color="primary" 

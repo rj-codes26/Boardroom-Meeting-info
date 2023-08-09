@@ -26,6 +26,7 @@ const MeetingEdit = () => {
   const [topic, setTopic] = useState("");
   const [validationError, setValidationError] = useState({});
   const [bookings, setBookings] = useState([]);
+  const [host_name, setHostName] = useState("")
   const status = 1;
 
   const userState = useAuthState();
@@ -52,12 +53,13 @@ const MeetingEdit = () => {
     const userData = {
       user_id: user_id,
       topic: topic || bookings.topic,
-      date: date,
-      end_time: end_time,
-      start_time: start_time,
-      priority: priority,
-      description: description,
-      status: status
+      date: date || bookings.date,
+      end_time: end_time || bookings.end_time,
+      start_time: start_time|| bookings.start_time,
+      priority: priority || bookings.priority,
+      description: description || bookings.description,
+      host_name: host_name || bookings.host_name,
+      status: status || bookings.status
     };
 
     try {
@@ -163,6 +165,14 @@ const MeetingEdit = () => {
                   </FormGroup>
                 </Grid>
               </Grid>
+              <Grid item xs={12} lg={12}>
+                  <FormGroup controlId="Name">
+                    <InputLabel style={{ fontSize: "16px", lineHeight: "50px", textTransform: "uppercase", fontWeight: "600", color: "#1c48c3" }}>Description</InputLabel>
+                    <CustomTextField name="name" type="textarea" value={host_name || bookings.host_name}  onChange={(event) => {
+                      setHostName(event.target.value)
+                    }} />
+                  </FormGroup>
+                </Grid>
               <br /><br />
               <Button variant="contained" color="primary" fullWidth type="submit">
                 Save

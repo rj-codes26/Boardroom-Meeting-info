@@ -212,6 +212,7 @@ const MeetingFileUpload = () => {
                   <TableRow>
                     <StyledTableCell className="thead-padding">Id</StyledTableCell>
                     <StyledTableCell className="thead-padding">User Name</StyledTableCell>
+                    <StyledTableCell className="thead-padding">Passcode</StyledTableCell>
                     <StyledTableCell className="thead-padding">Booking Name</StyledTableCell>
                     <StyledTableCell className="thead-padding">File</StyledTableCell>
                   </TableRow>
@@ -220,6 +221,7 @@ const MeetingFileUpload = () => {
                   {files.map((booking, index) => (
                     <StyledTableRow key={booking.id}>
                       <StyledTableCell>{++index}</StyledTableCell>
+                      <StyledTableCell>{booking.passcode}</StyledTableCell>
                       <StyledTableCell>
                         <Chip
                           avatar={<Avatar alt="Natacha" src="/assets/images/profile/user-1.jpg" />}
