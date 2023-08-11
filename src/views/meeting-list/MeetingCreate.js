@@ -13,7 +13,9 @@ import { useNavigate } from "react-router-dom";
 import Select from '@mui/material/Select';
 import { useAuthState } from '../../Context/context';
 // import CircularProgress from '@mui/material/CircularProgress';
-import { BeatLoader } from 'react-spinners';
+// import { BeatLoader } from 'react-spinners';
+import { Puff as Loader } from 'react-loader-spinner';
+// import 'react-loader-spinner/dist/loader/css/react-spinner-loader.css'; // Import the CSS
 
 const MeetingCreate = () => {
   const navigate = useNavigate();
@@ -207,10 +209,21 @@ const MeetingCreate = () => {
                       
                 </Form>
                 {loading && (
+        <div className="full-screen-spinner">
+         <Loader
+            type="Puff"
+            color="#00BFFF"
+            height={100}
+            width={100}
+            timeout={3000} // Set timeout value in milliseconds
+          />
+        </div>
+      )}
+                {/* {loading && (
         <div className="spinner">
           <BeatLoader size={15} color={'#123abc'} loading={loading} />
         </div>
-      )}
+      )} */}
         </Grid>
         </Grid>
       </DashboardCard>
