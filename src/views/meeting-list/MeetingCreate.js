@@ -12,11 +12,12 @@ import Form from 'react-bootstrap/Form';
 import { useNavigate } from "react-router-dom";
 import Select from '@mui/material/Select';
 import { useAuthState } from '../../Context/context';
-
+// import CircularProgress from '@mui/material/CircularProgress';
+import { BeatLoader } from 'react-spinners';
 
 const MeetingCreate = () => {
   const navigate = useNavigate();
-
+  const [loading, setLoading] = useState(false);
   const [date, setDate] = useState("")
   const [end_time, setEndTime] = useState("")
   const [start_time, setStartTime] = useState("")
@@ -33,6 +34,7 @@ const MeetingCreate = () => {
 
   const createMeetings = async (e) => {
     e.preventDefault();
+    setLoading(true);
     // console.log(name);
     const userData = {
       user_id:user_id,
@@ -48,7 +50,9 @@ const MeetingCreate = () => {
       user_name:user.name
     };
     try {
-    const response = await axios.post(`${Constants.API_PATH}/bookings`, userData);
+    const response = await axios.post(`${Constants.API_PATH}/bookings`, userData); 
+    setLoading(false);
+
     Swal.fire({
       icon: "success",
       text: response.data.message
@@ -56,6 +60,7 @@ const MeetingCreate = () => {
     navigate('/meeting_list');
     
   } catch (error) {
+    setLoading(false);
     if (error.response && error.response.status === 422) {
       setValidationError(error.response.data.errors);
     } else {
@@ -201,6 +206,11 @@ const MeetingCreate = () => {
                           </Button>
                       
                 </Form>
+                {loading && (
+        <div className="spinner">
+          <BeatLoader size={15} color={'#123abc'} loading={loading} />
+        </div>
+      )}
         </Grid>
         </Grid>
       </DashboardCard>
