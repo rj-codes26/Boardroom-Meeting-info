@@ -29,6 +29,7 @@ const MeetingCreate = () => {
   const userState = useAuthState();
   const user = userState.user;
   const user_id = user.id;
+  
 
   const createMeetings = async (e) => {
     e.preventDefault();
@@ -42,7 +43,9 @@ const MeetingCreate = () => {
       start_time:start_time,
       priority:priority,
       description:description,
-      status:status
+      status:status,
+      user_email:user.email,
+      user_name:user.name
     };
     try {
     const response = await axios.post(`${Constants.API_PATH}/bookings`, userData);

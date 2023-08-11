@@ -1,6 +1,7 @@
 import React, {  } from 'react';
 // import { Document, Page } from 'react-pdf';
 import PDFViewer from 'pdf-viewer-reactjs'
+import * as Constants from '../../../constants/Constants';
 
 const PPTViewer = () => {
   // const [numPages, setNumPages] = useState(null);
@@ -26,7 +27,7 @@ const PPTViewer = () => {
     <div>
      <PDFViewer
             document={{
-                url: 'http://3.108.66.9/storage/uploadedFiles/5b60a177-8d17-4c87-b9e7-c5ecc599b4c6.pdf',
+                url: Constants.ROOT_URL+'/storage/uploadedFiles/5b60a177-8d17-4c87-b9e7-c5ecc599b4c6.pdf',
             }}
         />
       {/* <Document

@@ -467,7 +467,7 @@ const MeetingFileUpload = () => {
                           <iframe
                             title="PowerPoint Presentation"
                             src={`https://docs.google.com/gview?url=${encodeURIComponent(
-                              "http://3.108.66.9/storage/uploadedFiles/" +
+                              Constants.ROOT_URL+"/storage/uploadedFiles/" +
                               bookingFileData.file
                             )}&embedded=true`}
                             width="100%"

@@ -90,14 +90,14 @@ const StaffList = () => {
               <Grid item xs={4}  lg={2}>
               <Typography variant="h4" mb={1}>Staff List</Typography> </Grid>
               <Grid item xs={4}  lg={2}>
-              <Button color="success" size="small" variant="contained" component={Link} to="http://3.108.66.9/api/users/export">
+              <Button color="success" size="small" variant="contained" component={Link} to={Constants.API_PATH+"/users/export"}>
                 EXPORT TEACHER
                 </Button>
               </Grid>
              
              
               <Grid item xs={4}  lg={5}>
-              <Form action="http://3.108.66.9/api/users/import" method="post" enctype="multipart/form-data" >
+              <Form action={Constants.API_PATH+"/users/import"} method="post" enctype="multipart/form-data" >
                     <Form.Label>Upload File</Form.Label>
                     <Grid item xs={6}  lg={2}>
                     <input  className="" type="file" name="file" accept=".xlsx" onChange={(event)=>{

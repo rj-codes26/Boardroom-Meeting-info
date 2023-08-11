@@ -21,7 +21,7 @@ function PptViewer() {
       const response = await axios.get(`${Constants.API_PATH}/get-file_by_current_time`);
       if (response.status === 200) {
         const pptFilePath = response.data.file;
-        const pptFileUrl = `http://3.108.66.9/storage/uploadedFiles/${pptFilePath}`;
+        const pptFileUrl = `${Constants.ROOT_URL}/storage/uploadedFiles/${pptFilePath}`;
         setPptUrl(pptFileUrl);
       } else {
         console.error("Error fetching the PowerPoint file.");

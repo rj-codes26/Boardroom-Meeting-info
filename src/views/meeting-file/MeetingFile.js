@@ -234,7 +234,7 @@ const MeetingFileUpload = () => {
                       {booking.file ? ( // Check if the file is available before rendering the preview
                       <iframe
                         title="PowerPoint Presentation"
-                        src={`https://docs.google.com/gview?url=${encodeURIComponent("http://3.108.66.9/storage/uploadedFiles/"+booking.file)}&embedded=true`}
+                        src={`https://docs.google.com/gview?url=${encodeURIComponent(Constants.ROOT_URL+"/storage/uploadedFiles/"+booking.file)}&embedded=true`}
                         width="100%"
                         height="100px"
                       />
