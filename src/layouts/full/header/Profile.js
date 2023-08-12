@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate  } from 'react-router-dom';
 import {
   Avatar,
   Box,
@@ -14,15 +14,36 @@ import {
 import { IconListCheck, IconMail, IconUser } from '@tabler/icons';
 
 import ProfileImg from '../../../assets/images/profile/user-1.jpg';
+import * as ApiService from '../../../service/ApiService';
+import {useAuthDispatch} from '../../../Context/context';
 
 const Profile = () => {
   const [anchorEl2, setAnchorEl2] = useState(null);
+  const navigate = useNavigate();
+  //const history = useHistory();
+  const dispatch = useAuthDispatch();
+
   const handleClick2 = (event) => {
     setAnchorEl2(event.currentTarget);
   };
   const handleClose2 = () => {
     setAnchorEl2(null);
   };
+
+  const doLogout = async()=>{
+    //console.log("username-",username,"-password-",password);
+
+    const response = await ApiService.doLogout(dispatch);
+    console.log("Response fetched-", response);
+    if(response=='LOGOUT_OK'){
+        navigateToMainPage();  
+    }
+}
+
+const navigateToMainPage=()=>{
+  //history.replace('/auth/login');  
+    navigate('/auth/login');
+}
 
   return (
     <Box>
@@ -84,7 +105,9 @@ const Profile = () => {
           <ListItemText>My Tasks</ListItemText>
         </MenuItem>
         <Box mt={1} py={1} px={2}>
-          <Button to="/auth/login" variant="outlined" color="primary" component={Link} fullWidth>
+          <Button  variant="outlined" color="primary" onClick={() => {
+                   doLogout()
+                  }} component={Link} fullWidth>
             Logout
           </Button>
         </Box>
