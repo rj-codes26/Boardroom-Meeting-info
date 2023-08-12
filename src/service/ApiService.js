@@ -23,13 +23,13 @@ export const checkLogin = async (dispatch,req)=>{
       
 }
 
-export const doLogout = (dispatch)=>{
+export const doLogout =async(dispatch)=>{
   
   //let dispatch = useAuthDispatch();
   try{
-  const response = logout(dispatch);
+  const response = await logout(dispatch);
   if(response.status=='LOGOUT_OK'){
-    //console.log("Response-",response);
+    console.log("Response-",response);
     return response.status;
   }
 }catch(error){

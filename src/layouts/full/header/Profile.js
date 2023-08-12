@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate  } from 'react-router-dom';
 import {
   Avatar,
   Box,
@@ -14,19 +14,21 @@ import {
 import { IconListCheck, IconMail, IconUser } from '@tabler/icons';
 
 import ProfileImg from '../../../assets/images/profile/user-1.jpg';
+import * as ApiService from '../../../service/ApiService';
+import {useAuthDispatch} from '../../../Context/context';
 
 const Profile = () => {
   const [anchorEl2, setAnchorEl2] = useState(null);
+  const navigate = useNavigate();
+  //const history = useHistory();
+  const dispatch = useAuthDispatch();
+
   const handleClick2 = (event) => {
     setAnchorEl2(event.currentTarget);
   };
   const handleClose2 = () => {
     setAnchorEl2(null);
   };
-  const logout = () => {
-    // localStorage.removeItem('token-info');
-    // setIsLoggedin(false);
-};
 
   return (
     <Box>
@@ -88,7 +90,6 @@ const Profile = () => {
           <ListItemText>My Tasks</ListItemText>
         </MenuItem>
         <Box mt={1} py={1} px={2}>
-        <button onClickCapture={logout}>logout user</button>
           <Button to="/auth/login" variant="outlined" color="primary" component={Link} fullWidth>
             Logout
           </Button>
