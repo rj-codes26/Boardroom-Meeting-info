@@ -23,6 +23,10 @@ const Profile = () => {
   const handleClose2 = () => {
     setAnchorEl2(null);
   };
+  const logout = () => {
+    // localStorage.removeItem('token-info');
+    // setIsLoggedin(false);
+};
 
   return (
     <Box>
@@ -84,6 +88,7 @@ const Profile = () => {
           <ListItemText>My Tasks</ListItemText>
         </MenuItem>
         <Box mt={1} py={1} px={2}>
+        <button onClickCapture={logout}>logout user</button>
           <Button to="/auth/login" variant="outlined" color="primary" component={Link} fullWidth>
             Logout
           </Button>
