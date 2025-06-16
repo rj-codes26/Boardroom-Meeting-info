@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate  } from 'react-router-dom';
+import { Link  } from 'react-router-dom';
 import {
   Avatar,
   Box,
@@ -14,14 +14,14 @@ import {
 import { IconListCheck, IconMail, IconUser } from '@tabler/icons';
 
 import ProfileImg from '../../../assets/images/profile/user-1.jpg';
-import * as ApiService from '../../../service/ApiService';
-import {useAuthDispatch} from '../../../Context/context';
+// import * as ApiService from '../../../service/ApiService';
+// import {useAuthDispatch} from '../../../Context/context';
 
 const Profile = () => {
   const [anchorEl2, setAnchorEl2] = useState(null);
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   //const history = useHistory();
-  const dispatch = useAuthDispatch();
+  // const dispatch = useAuthDispatch();
 
   const handleClick2 = (event) => {
     setAnchorEl2(event.currentTarget);

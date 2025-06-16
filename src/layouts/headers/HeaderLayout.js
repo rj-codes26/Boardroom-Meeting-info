@@ -4,9 +4,9 @@ import { styled, Container, Box } from '@mui/material';
 const HeaderLayout = () => {
   const React = require('react');
   const MainWrapper = styled('div')(() => ({
-    display: 'flex',
-    minHeight: '117vh',
-    width: '100%',
+    // display: 'flex',
+    // minHeight: '117vh',
+    // width: '100%',
   }));
 
   return(
