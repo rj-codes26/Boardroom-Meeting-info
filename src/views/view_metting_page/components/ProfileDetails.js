@@ -48,7 +48,7 @@ const ProfileDetails = () => {
                 </div>
               ))
             ) : (
-              <Typography variant="h3" mb={1} style={{ textAlign: "center", color: "#0c54a0", lineHeight: "65px", fontSize: "35px" }}>No Meeting Presently Underway1</Typography>
+              <Typography variant="h3" mb={1} style={{ textAlign: "center", color: "#0c54a0", lineHeight: "65px", fontSize: "35px" }}>No Meeting Presently Underway</Typography>
             )}
 
           </Grid>
