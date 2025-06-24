@@ -32,7 +32,7 @@ const ViewHomeMeetingFile = Loadable(lazy(() => import('../views/view_metting_pa
 const StaffList = Loadable(lazy(() => import('../views/StaffCrud/StaffList')));
 const StaffCreate =  Loadable(lazy(() => import('../views/StaffCrud/StaffCreate')));
 const MeetingEdit =  Loadable(lazy(() => import('../views/meeting-list/MeetingEdit')));
-const PdfViewer =  Loadable(lazy(() => import('../views/view_metting_page/components/PdfViewer')));
+const PdfViewer =  Loadable(lazy(() => import('../views/view_metting_page/components/PdfViewers')));
 const StaffMeetingFile = Loadable(lazy(()=>import('../views/staffs/staff_meeting-file/StaffMeetingFile')))
 const StaffMeetingFileEdit = Loadable(lazy(()=>import('../views/staffs/staff_meeting-file/StaffMeetingFileEdit')))
 const Router = [

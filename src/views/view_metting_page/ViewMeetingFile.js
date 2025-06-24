@@ -52,7 +52,7 @@ import { Grid, Box } from '@mui/material';
 import axios from 'axios';
 import * as Constants from '../../constants/Constants';
 // Import the correct PowerPointView component from the appropriate location
-import PptViewer from './components/PptViewer';
+import PptViewer from './components/FileViewer';
 
 
 
