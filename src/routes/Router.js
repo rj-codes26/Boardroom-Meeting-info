@@ -35,6 +35,7 @@ const MeetingEdit =  Loadable(lazy(() => import('../views/meeting-list/MeetingEd
 const PdfViewer =  Loadable(lazy(() => import('../views/view_metting_page/components/PdfViewers')));
 const StaffMeetingFile = Loadable(lazy(()=>import('../views/staffs/staff_meeting-file/StaffMeetingFile')))
 const StaffMeetingFileEdit = Loadable(lazy(()=>import('../views/staffs/staff_meeting-file/StaffMeetingFileEdit')))
+const ViewMeeting = Loadable(lazy(()=>import('../views/ViewMeeting')))
 const Router = [
 
   {
@@ -43,6 +44,8 @@ const Router = [
     children: [
       { path: '/', element: <Navigate to="/meeting_pages" /> },
       // { path: '/', element: <Navigate to="/dashboard" /> },
+
+       { path: '/ViewMeeting', element: <ViewMeeting /> },
      
       { path: '/reset_password', element: <ResetPassword /> },
       { path: '/meeting_pages', exact: true, element: <MeetingPage /> },

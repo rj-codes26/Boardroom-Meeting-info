@@ -1,48 +1,53 @@
 import React from 'react';
-import { Box, AppBar, styled,  } from '@mui/material';
+import { Box, AppBar, styled } from '@mui/material';
 import PropTypes from 'prop-types';
-// components
-import './NavBar.css';
 import ProfileImg from '../../../assets/images/logos/logo-2.png';
- const Header = () => {
+import { Link } from 'react-router-dom';
 
-  // const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
-  // const lgDown = useMediaQuery((theme) => theme.breakpoints.down('lg'));
+const Header = () => {
   const AppBarStyled = styled(AppBar)(({ theme }) => ({
     boxShadow: 'none',
-    background: theme.palette.background.paper,
+    background: 'rgb(12, 84, 160)',
     justifyContent: 'center',
     backdropFilter: 'blur(4px)',
     [theme.breakpoints.up('lg')]: {
-      minHeight: '70px',
+      minHeight: '100px',
     },
-  })); 
+  }));
 
-    {/* A JSX comment */}
+  // Common inline style for buttons
+  const buttonStyle = {
+    backgroundColor: 'rgb(12, 84, 160)',
+    color: 'white',
+    textDecoration: 'none',
+    padding: '10px 24px',
+    fontSize: '16px',
+    fontWeight: 500,
+    borderRadius: '10px',
+    display: 'inline-block',
+    marginLeft: '16px',
+  };
 
   return (
     <AppBarStyled position="sticky" color="default">
       <div className="header">
-     <nav>
-    <div className="logo">
-    <Box display="flex" justifyContent="center" alignItems="center">
-    <img src={ProfileImg} alt="img" style={{ width: '50%', height: 'auto' }} />
-    </Box>
-      {/* <a href="index.html">Humayun.<span>K</span></a> */}
-    </div> 
-    {/* <input type="checkbox" id="menu-toggle"/> */}
-    
-    {/* <label for="menu-toggle" class="menu-icon">&#9776;</label> */}
-    {/* <ul class="menu">
-     <li> <Link to="/" className="nav-link">Home</Link></li>
-     <li> <Link to="/" className="nav-link">Home</Link></li>
-     <li> <Link to="auth/login" className="nav-link">Login</Link></li>
-    </ul>  */}
-   </nav>
-   </div>
-  </AppBarStyled>
-  
+        <nav>
+         <Box display="flex" alignItems="center" justifyContent="space-between" px={3}>
+            {/* Logo Section */}
+            <Box display="flex" alignItems="center">
+              <img src={ProfileImg} alt="Logo" style={{ width: '60%', height: 'auto' }} />
+            </Box>
 
+            {/* Inline styled buttons */}
+            <Box display="flex" alignItems="center">
+              <Link to="/" style={buttonStyle}>Home</Link>
+              <Link to="/ViewMeeting" style={buttonStyle}>View Meeting</Link>
+              <Link to="/auth/login" style={buttonStyle}>Login</Link>
+            </Box>
+          </Box>
+        </nav>
+      </div>
+    </AppBarStyled>
   );
 };
 
