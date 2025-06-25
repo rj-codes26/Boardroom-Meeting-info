@@ -6,7 +6,7 @@ const WebDesignBanner = () => {
     position: "relative",
     padding: "8px", 
     backgroundColor: "#0c54a0", 
-    borderRadius: "48px 28px 28px 28px", 
+    borderRadius: "48px 0px 0px 0px", 
     width: "100%",
     maxWidth: "1400px",
     margin: "0 auto",
@@ -17,7 +17,7 @@ const WebDesignBanner = () => {
   const containerStyle = {
     display: "flex",
     backgroundColor: "#ffffff",
-    borderRadius: "40px 20px 20px 20px",
+    borderRadius: "40px 0px 0px 0px",
     flexWrap: "wrap",
     height: "530px",
     clipPath: "polygon(130px 0, 100% 0px, 100% 100%, 0% 100%, 0% 110px)",
@@ -54,10 +54,10 @@ const WebDesignBanner = () => {
   };
 
   const imageStyle = {
-    width: "460px",
+    width: "480px",
     borderRadius: "20px",
     maxWidth: "500px",
-    height: "450px",
+    height: "480px",
   };
 
   const headingStyle = {
