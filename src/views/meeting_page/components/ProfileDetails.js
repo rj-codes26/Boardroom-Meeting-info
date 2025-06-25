@@ -38,7 +38,7 @@ const WebDesignBanner = () => {
 
   const leftStyle = {
     flex: "1",
-    paddingLeft: "100px",
+    paddingLeft: "70px",
     minWidth: "300px",
     display: "flex",
     justifyContent: "center",
@@ -46,25 +46,25 @@ const WebDesignBanner = () => {
 
   const rightStyle = {
     flex: "1",
-    padding: "20px",
+    // padding: "20px",
     minWidth: "300px",
     display: "flex",
     justifyContent: "center",
-    alignItems: "center",
+    // alignItems: "center",
   };
 
   const imageStyle = {
-    width: "480px",
+    width: "600px",
     borderRadius: "20px",
-    maxWidth: "500px",
-    height: "480px",
+    maxWidth: "600px",
+    height: "530px",
   };
 
   const headingStyle = {
     fontSize: "40px",
     textAlign: "center",
-    paddingTop: "50px",
-    paddingRight: "70px",
+    paddingTop: "10px",
+    // paddingRight: "0px",
     color: "#0c54a0",
   };
 

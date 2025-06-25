@@ -5,13 +5,8 @@ import { Link } from "react-router-dom";
 const ButtonData = () => {
     return (
         <Grid container spacing={3} style={{
-            backgroundColor: "#fff",
-            borderRadius: "0px",
-            // background: "linear-gradient(135deg, rgb(254 254 254) 0%, rgb(254 254 254) 100%)",
-            // boxShadow: "rgb(254 254 254) 0px 0px 15px 0px",
             marginBottom: "40px",
             height: "88px",
-            paddingLeft: "8px", 
             boxSizing: "border-box",
         }}>
             <Grid item xs={12} lg={8}>
