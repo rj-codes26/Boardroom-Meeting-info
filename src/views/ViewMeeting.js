@@ -50,17 +50,19 @@ const SalesOverview = () => {
 
   return (
     <DashboardCard title="">
-      <Container maxWidth="lg" style={{ padding: '24px 0' }}>
-        {/* <Typography
-          variant="h3"
-          mb={3}
-          style={{ textAlign: 'center', color: '#0c54a0', lineHeight: '50px' }}
-        >
-          Welcome To the Jaipuria Board Room Booking System
-        </Typography> */}
-
+      <Container
+        maxWidth="lg"
+        style={{
+          padding: '24px',
+          backgroundColor: '#f4f8ff',
+          borderRadius: '16px',
+          boxShadow: '0 0 20px rgba(0,0,0,0.05)',
+          border: '10px solid #0c54a0', // Added outer border
+          marginTop: '20px'
+        }}
+      >
         {loading ? (
-          <div style={{ textAlign: 'center' }}>
+          <div style={{ textAlign: 'center', padding: '40px' }}>
             <CircularProgress />
           </div>
         ) : (
@@ -70,21 +72,44 @@ const SalesOverview = () => {
             events={eventList}
             height="auto"
             eventClick={handleEventClick}
+            eventContent={(arg) => (
+              <div
+                style={{
+                  backgroundColor: '#0c54a0',
+                  color: '#fff',
+                  borderRadius: '4px',
+                  padding: '2px 4px',
+                  fontSize: '12px'
+                }}
+              >
+                {arg.event.title}
+              </div>
+            )}
+            headerToolbar={{
+              left: 'prev,next today',
+              center: 'title',
+              right: ''
+            }}
           />
         )}
 
         <Modal open={openModal} onClose={() => setOpenModal(false)}>
           <Box
             sx={{
-              backgroundColor: 'white',
+              backgroundColor: '#ffffff',
               p: 4,
               maxWidth: 500,
               mx: 'auto',
               mt: 10,
-              borderRadius: 2
+              borderRadius: 3,
+              boxShadow: '0px 10px 20px rgba(0,0,0,0.2)'
             }}
           >
-            <Typography variant="h6" gutterBottom>
+            <Typography
+              variant="h6"
+              gutterBottom
+              style={{ color: '#0c54a0', fontWeight: '600' }}
+            >
               Meeting Details
             </Typography>
             {selectedEvent && (
@@ -103,8 +128,14 @@ const SalesOverview = () => {
                   {selectedEvent.extendedProps.priority}
                 </Typography>
                 <Button
-                  sx={{ mt: 2 }}
                   variant="contained"
+                  sx={{
+                    mt: 2,
+                    backgroundColor: '#0c54a0',
+                    '&:hover': { backgroundColor: '#083a6b' },
+                    textTransform: 'none',
+                    borderRadius: 2
+                  }}
                   onClick={() => setOpenModal(false)}
                 >
                   Close
