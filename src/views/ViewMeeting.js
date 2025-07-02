@@ -56,8 +56,8 @@ const SalesOverview = () => {
           padding: '24px',
           backgroundColor: '#f4f8ff',
           borderRadius: '16px',
-          boxShadow: '0 0 20px rgba(0,0,0,0.05)',
-          border: '10px solid #0c54a0', // Added outer border
+          boxShadow: '0 0 20px rgba(255, 0, 0, 0.05)',
+          border: '10px solid #0c54a0',
           marginTop: '20px'
         }}
       >
@@ -102,7 +102,7 @@ const SalesOverview = () => {
               mx: 'auto',
               mt: 10,
               borderRadius: 3,
-              boxShadow: '0px 10px 20px rgba(0,0,0,0.2)'
+              boxShadow: '0px 10px 20px rgba(0,0,0,0)'
             }}
           >
             <Typography

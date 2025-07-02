@@ -11,7 +11,7 @@ const WebDesignBanner = () => {
     maxWidth: "1400px",
     margin: "0 auto",
     boxSizing: "border-box",
-     clipPath: "polygon(134px 0, 100% 0px, 100% 100%, 0% 100%, 0% 114px)",
+    clipPath: "polygon(134px 0, 100% 0px, 100% 100%, 0% 100%, 0% 114px)",
   };
 
   const containerStyle = {
@@ -42,15 +42,14 @@ const WebDesignBanner = () => {
     minWidth: "300px",
     display: "flex",
     justifyContent: "center",
+    // alignItems: "center",
   };
 
   const rightStyle = {
     flex: "1",
-    // padding: "20px",
-    minWidth: "300px",
-    display: "flex",
-    justifyContent: "center",
-    // alignItems: "center",
+  //   minWidth: "300px",
+  //   // display: "flex",
+  //   justifyContent: "center",
   };
 
   const imageStyle = {
@@ -64,23 +63,33 @@ const WebDesignBanner = () => {
     fontSize: "40px",
     textAlign: "center",
     paddingTop: "10px",
-    // paddingRight: "0px",
     color: "#0c54a0",
   };
 
   const pinkText = { color: "#d94f8c" };
+
+  // const paragraphStyle = {
+  //   fontSize: "18px",
+  //   color: "#333",
+  //   textAlign: "center",
+  //   maxWidth: "320px",
+  //   marginTop: "100px",
+  //   lineHeight: "1.4",
+  // };
 
   return (
     <div style={containerWrapperStyle}>
       <div style={cornerOverlayStyle}></div>
       <div style={containerStyle}>
         <div style={leftStyle}>
-          <h1 style={headingStyle}>
-            Meeting Presently
-            <br />
-            <br />
-            <span style={pinkText}>Underway</span>
-          </h1>
+          <div>
+            <h1 style={headingStyle}>
+              Meeting Presently
+              <br />
+              <br />
+              <span style={pinkText}>Underway</span>
+            </h1>
+          </div>
         </div>
         <div style={rightStyle}>
           <img
@@ -88,7 +97,7 @@ const WebDesignBanner = () => {
             alt="Design Illustration"
             style={imageStyle}
           />
-       </div>
+        </div>
       </div>
     </div>
   );

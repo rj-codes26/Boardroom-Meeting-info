@@ -1,29 +1,31 @@
 import React, { useEffect, useState } from 'react';
 import DashboardCard from '../../../components/shared/DashboardCard';
-import { Typography, Select, MenuItem, FormControl, InputLabel, CircularProgress, Modal, Box, Button, TextField } from '@mui/material';
+import {
+  Typography,
+  CircularProgress,
+  Modal,
+  Box,
+  Button,
+  Paper,
+  GlobalStyles // ✅ Import GlobalStyles from MUI
+} from '@mui/material';
 import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
-import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import * as Constants from '../../../constants/Constants';
 
 const SalesOverview = () => {
-  const [meetings, setMeetings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filteredMeetings, setFilteredMeetings] = useState([]);
-  const [month, setMonth] = useState('');
-  const [year, setYear] = useState('');
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [openModal, setOpenModal] = useState(false);
-  const [newMeeting, setNewMeeting] = useState({ topic: '', date: '', start_time: '', end_time: '', host_name: '' });
 
   useEffect(() => {
     const fetchMeetings = async () => {
       try {
-        const response = await fetch(`${Constants.API_PATH}/bookings`); // replace with your API URL
+        const response = await fetch(`${Constants.API_PATH}/bookings`);
         const data = await response.json();
-        setMeetings(data);
         setFilteredMeetings(data);
       } catch (error) {
         console.error('Error fetching meetings:', error);
@@ -33,21 +35,6 @@ const SalesOverview = () => {
     };
     fetchMeetings();
   }, []);
-
-  useEffect(() => {
-    if (!month && !year) {
-      setFilteredMeetings(meetings);
-      return;
-    }
-    const filtered = meetings.filter(m => {
-      const date = new Date(m.date);
-      return (
-        (!month || date.getMonth() + 1 === parseInt(month)) &&
-        (!year || date.getFullYear() === parseInt(year))
-      );
-    });
-    setFilteredMeetings(filtered);
-  }, [month, year, meetings]);
 
   const eventList = filteredMeetings.map(meeting => ({
     title: `${meeting.topic} (${meeting.start_time} - ${meeting.end_time})`,
@@ -63,79 +50,86 @@ const SalesOverview = () => {
     setOpenModal(true);
   };
 
-  const handleNewMeeting = () => {
-    setMeetings([...meetings, newMeeting]);
-    setNewMeeting({ topic: '', date: '', start_time: '', end_time: '', host_name: '' });
-  };
-
-  const exportToPDF = () => {
-    const doc = new jsPDF();
-    const rows = filteredMeetings.map(m => [m.date, m.topic, m.start_time, m.end_time, m.host_name]);
-    doc.autoTable({ head: [['Date', 'Topic', 'Start Time', 'End Time', 'Host']], body: rows });
-    doc.save('meetings.pdf');
-  };
-
   return (
     <DashboardCard title="">
-      <Typography variant="h3" mb={3} style={{ textAlign: "center", color: "#0c54a0", lineHeight: "50px" }}>
-        Welcome To the Jaipuria Board Room Booking System
-      </Typography>
+      {/* Global style to override today's cell color */}
+      <GlobalStyles styles={{
+        '.fc .fc-day-today': {
+          backgroundColor: '#0c54a0', 
+          color: '#141414', 
+        }
+      }} />
 
-      <div style={{ display: 'flex', gap: '1rem', marginBottom: '1rem', justifyContent: 'center' }}>
-        <FormControl>
-          <InputLabel>Month</InputLabel>
-          <Select value={month} onChange={(e) => setMonth(e.target.value)} label="Month">
-            <MenuItem value="">All</MenuItem>
-            {[...Array(12)].map((_, i) => (
-              <MenuItem key={i + 1} value={i + 1}>{new Date(0, i).toLocaleString('default', { month: 'long' })}</MenuItem>
-            ))}
-          </Select>
-        </FormControl>
+      <Paper
+        elevation={3}
+        sx={{
+          padding: 3,
+          margin: '20px',
+          maxWidth: '1500px',
+          borderRadius: '16px',
+          backgroundColor: '#e3f2fd',
+          border: '8px solid #0c54a0',
+          textAlign: 'center',
+          height: '650px'
+        }}
+      >
+        {/* <Typography
+          variant="h3"
+          gutterBottom
+          sx={{ color: '#0c54a0', fontWeight: 'bold' }}
+        >
+          WELCOME
+        </Typography> */}
 
-        <FormControl>
-          <InputLabel>Year</InputLabel>
-          <Select value={year} onChange={(e) => setYear(e.target.value)} label="Year">
-            <MenuItem value="">All</MenuItem>
-            {[2024, 2025, 2026].map((yr) => (
-              <MenuItem key={yr} value={yr}>{yr}</MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-
-        <Button variant="contained" color="primary" onClick={exportToPDF}>Export to PDF</Button>
-      </div>
-
-      <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginBottom: '2rem' }}>
-        <TextField label="Topic" value={newMeeting.topic} onChange={(e) => setNewMeeting({ ...newMeeting, topic: e.target.value })} />
-        <TextField label="Date" type="date" InputLabelProps={{ shrink: true }} value={newMeeting.date} onChange={(e) => setNewMeeting({ ...newMeeting, date: e.target.value })} />
-        <TextField label="Start Time" type="time" InputLabelProps={{ shrink: true }} value={newMeeting.start_time} onChange={(e) => setNewMeeting({ ...newMeeting, start_time: e.target.value })} />
-        <TextField label="End Time" type="time" InputLabelProps={{ shrink: true }} value={newMeeting.end_time} onChange={(e) => setNewMeeting({ ...newMeeting, end_time: e.target.value })} />
-        <TextField label="Host Name" value={newMeeting.host_name} onChange={(e) => setNewMeeting({ ...newMeeting, host_name: e.target.value })} />
-        <Button variant="outlined" onClick={handleNewMeeting}>Add Meeting</Button>
-      </div>
-
-      {loading ? (
-        <div style={{ textAlign: 'center' }}><CircularProgress /></div>
-      ) : (
-        <FullCalendar
-          plugins={[dayGridPlugin, interactionPlugin]}
-          initialView="dayGridMonth"
-          events={eventList}
-          height="auto"
-          eventClick={handleEventClick}
-        />
-      )}
+        {loading ? (
+          <Box display="flex" justifyContent="center" alignItems="center" minHeight="400px">
+            <CircularProgress />
+          </Box>
+        ) : (
+          <Box mt={3}>
+            <FullCalendar
+              plugins={[dayGridPlugin, interactionPlugin]}
+              initialView="dayGridMonth"
+              events={eventList}
+              height="auto"
+              eventClick={handleEventClick}
+              contentHeight="auto"
+              dayMaxEventRows={3}
+              headerToolbar={{
+                left: '',
+                center: 'title',
+                right: 'prev,next today'
+              }}
+              eventDisplay="block"
+            />
+          </Box>
+        )}
+      </Paper>
 
       <Modal open={openModal} onClose={() => setOpenModal(false)}>
-        <Box sx={{ backgroundColor: 'white', p: 4, maxWidth: 500, mx: 'auto', mt: 10, borderRadius: 2 }}>
-          <Typography variant="h6" gutterBottom>Meeting Details</Typography>
+        <Box
+          sx={{
+            backgroundColor: 'black',
+            p: 4,
+            maxWidth: 500,
+            mx: 'auto',
+            mt: 10,
+            borderRadius: 9,
+            boxShadow: 100
+          }}
+        >
+          <Typography variant="h6" gutterBottom color="primary">
+            Meeting Details
+          </Typography>
           {selectedEvent && (
             <>
-              <Typography><strong>Title:</strong> {selectedEvent.title}</Typography>
-              <Typography><strong>Date:</strong> {selectedEvent.startStr}</Typography>
-              <Typography><strong>Host:</strong> {selectedEvent.extendedProps.host}</Typography>
-              <Typography><strong>Priority:</strong> {selectedEvent.extendedProps.priority}</Typography>
-              <Button sx={{ mt: 2 }} variant="contained" onClick={() => setOpenModal(false)}>Close</Button>
+              <Typography mb={1}><strong>Title:</strong> {selectedEvent.title}</Typography>
+              <Typography mb={1}><strong>Date:</strong> {selectedEvent.startStr}</Typography>
+              <Typography mb={1}><strong>Host:</strong> {selectedEvent.extendedProps.host}</Typography>
+              <Typography mb={2}><strong>Priority:</strong> {selectedEvent.extendedProps.priority}</Typography>
+              <Button variant="contained" fullWidth onClick={() => setOpenModal(false)}>
+                Close
+              </Button>
             </>
           )}
         </Box>

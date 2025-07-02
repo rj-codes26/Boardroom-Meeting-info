@@ -15,7 +15,7 @@ const Header = () => {
     },
   }));
 
-  // Common inline style for buttons
+ 
   const buttonStyle = {
     backgroundColor: 'rgb(12, 84, 160)',
     color: 'white',
