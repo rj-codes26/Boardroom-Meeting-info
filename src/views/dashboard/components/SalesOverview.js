@@ -7,7 +7,9 @@ import {
   Box,
   Button,
   Paper,
-  GlobalStyles // ✅ Import GlobalStyles from MUI
+  GlobalStyles,
+  useMediaQuery,
+  useTheme
 } from '@mui/material';
 import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
@@ -20,6 +22,10 @@ const SalesOverview = () => {
   const [filteredMeetings, setFilteredMeetings] = useState([]);
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [openModal, setOpenModal] = useState(false);
+
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm')); // <600px
+  const isTablet = useMediaQuery(theme.breakpoints.between('sm', 'md')); // 600-900px
 
   useEffect(() => {
     const fetchMeetings = async () => {
@@ -50,55 +56,96 @@ const SalesOverview = () => {
     setOpenModal(true);
   };
 
+  const calendarHeight = isMobile ? 'auto' : isTablet ? 'auto' : 'auto';
+
   return (
     <DashboardCard title="">
-      {/* Global style to override today's cell color */}
+      {/* Global styles for calendar customization */}
       <GlobalStyles styles={{
         '.fc .fc-day-today': {
-          backgroundColor: '#0c54a0', 
-          color: '#141414', 
+          backgroundColor: '#e3f2fd',
+          color: '#0c54a0',
+          border: '3px solid #0c54a0',
+          fontWeight: 'bold',
+          transition: 'all 0.3s ease-in-out'
+        },
+        '.fc .fc-daygrid-day': {
+          backgroundColor: '#ffffff',
+        },
+        '.fc .fc-daygrid-day-frame': {
+          border: '0px solid #000000',
+          borderRadius: '6px',
+          transition: 'all 0.3s ease-in-out'
+        },        
+        '.fc .fc-daygrid-day-frame:hover': {
+          backgroundColor: '#f1f9ff',
+          boxShadow: 'inset 0 0 5px rgba(0,0,0,0.1)'
+        },
+        '.fc-event': {
+          background: 'linear-gradient(to right, #0c54a0, #1976d2)',
+          border: 'none',
+          borderRadius: '6px',
+          fontSize: '0.8rem',
+          padding: '4px 8px',
+          boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
+          transition: 'transform 0.2s ease-in-out',
+          cursor: 'pointer'
+},
+// '.fc-event:hover': {
+//   transform: 'scale(1.03)',
+// }
+
+        '.fc-event-title': {
+          color: '#ffffff',
+          fontWeight: 500
+        },
+        '.fc .fc-toolbar-title': {
+          marginLeft: isMobile ? '0px' : '150px',
+          fontSize: isMobile ? '1.2rem' : isTablet ? '1.5rem' : '2rem'
         }
       }} />
 
       <Paper
-        elevation={3}
+        elevation={6}
         sx={{
-          padding: 3,
-          margin: '20px',
+          padding: isMobile ? 1.5 : 3,
+          margin: '15px auto',
           maxWidth: '1500px',
-          borderRadius: '16px',
-          backgroundColor: '#e3f2fd',
-          border: '8px solid #0c54a0',
+          borderRadius: '20px',
+          backgroundColor: '#eaf1f8',
+          border: '6px solid #0c54a0',
           textAlign: 'center',
-          height: '650px'
+          height: isMobile ? 'auto' : '700px',
+          boxShadow: '0 6px 18px rgba(0,0,0,0.1)',
+          overflow: 'auto'
         }}
       >
-        {/* <Typography
-          variant="h3"
-          gutterBottom
-          sx={{ color: '#0c54a0', fontWeight: 'bold' }}
-        >
-          WELCOME
-        </Typography> */}
-
         {loading ? (
           <Box display="flex" justifyContent="center" alignItems="center" minHeight="400px">
             <CircularProgress />
           </Box>
         ) : (
-          <Box mt={3}>
+          <Box mt={isMobile ? 2 : 3}>
+            <Typography
+              variant={isMobile ? "h5" : isTablet ? "h4" : "h2"}
+              fontWeight="bold"
+              color="#0c54a0"
+              mb={2}
+            >
+              Welcome to JIM
+            </Typography>
             <FullCalendar
               plugins={[dayGridPlugin, interactionPlugin]}
               initialView="dayGridMonth"
               events={eventList}
-              height="auto"
+              height={calendarHeight}
               eventClick={handleEventClick}
               contentHeight="auto"
               dayMaxEventRows={3}
               headerToolbar={{
                 left: '',
                 center: 'title',
-                right: 'prev,next today'
+                right: 'today prev,next'
               }}
               eventDisplay="block"
             />
@@ -109,16 +156,17 @@ const SalesOverview = () => {
       <Modal open={openModal} onClose={() => setOpenModal(false)}>
         <Box
           sx={{
-            backgroundColor: 'black',
+            backgroundColor: '#ffffff',
             p: 4,
             maxWidth: 500,
             mx: 'auto',
             mt: 10,
-            borderRadius: 9,
-            boxShadow: 100
+            borderRadius: '16px',
+            boxShadow: 24,
+            textAlign: 'left'
           }}
         >
-          <Typography variant="h6" gutterBottom color="primary">
+          <Typography variant="h5" gutterBottom color="#0c54a0" fontWeight="bold">
             Meeting Details
           </Typography>
           {selectedEvent && (
@@ -127,7 +175,7 @@ const SalesOverview = () => {
               <Typography mb={1}><strong>Date:</strong> {selectedEvent.startStr}</Typography>
               <Typography mb={1}><strong>Host:</strong> {selectedEvent.extendedProps.host}</Typography>
               <Typography mb={2}><strong>Priority:</strong> {selectedEvent.extendedProps.priority}</Typography>
-              <Button variant="contained" fullWidth onClick={() => setOpenModal(false)}>
+              <Button variant="contained" fullWidth onClick={() => setOpenModal(false)} sx={{ mt: 2 }}>
                 Close
               </Button>
             </>
