@@ -22,6 +22,7 @@ const ResetPassword = Loadable(lazy(() => import('../views/authentication/ResetP
 const MeetingPage = Loadable(lazy(() => import('../views/meeting_page/MeetingPage')));
 const Dashboard = Loadable(lazy(() => import('../views/dashboard/Dashboard')))
 const MeetingList = Loadable(lazy(() => import('../views/meeting-list/MeetingList')));
+const MOMList = Loadable(lazy(() => import('../views/staffs/MomUpload')));
 const MeetingCreate = Loadable(lazy(() => import('../views/meeting-list/MeetingCreate')));
 const MeetingFile = Loadable(lazy(() => import('../views/meeting-file/MeetingFile')));
 const StaffDashboard = Loadable(lazy(() => import('../views/staffs/dashboard/StaffDashboard')))
@@ -66,6 +67,7 @@ const Router = [
       { path: '/dashboard', exact: true, element: <Dashboard /> },
       { path: '/sample-page', exact: true, element: <SamplePage /> },
       { path: '/meeting_list', exact: true, element: <MeetingList /> },
+       { path: '/mom_list', exact: true, element: <MOMList /> },
       { path: '/staff_list', exact: true, element: <StaffList /> },
       { path: '/staff_create', exact: true, element: <StaffCreate /> },
       { path: '/meeting_create', exact: true, element: <MeetingCreate /> },

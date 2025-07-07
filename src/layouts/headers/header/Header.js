@@ -42,6 +42,7 @@ const Header = () => {
             <Box display="flex" alignItems="center">
               <Link to="/" style={buttonStyle}>Home</Link>
               <Link to="/ViewMeeting" style={buttonStyle}>View Meeting</Link>
+               <Link to="/view_file" style={buttonStyle}>View File</Link>
               <Link to="/auth/login" style={buttonStyle}>Login</Link>
             </Box>
           </Box>

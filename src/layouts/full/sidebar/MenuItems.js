@@ -20,6 +20,12 @@ const Menuitems = [
   },
   {
     id: uniqueId(),
+    title: 'MOM List',
+    icon: IconAperture,
+    href: '/mom_list',
+  },
+  {
+    id: uniqueId(),
     title: 'Meeting Folder',
     icon: IconCopy,
     href: '/meeting_file',
