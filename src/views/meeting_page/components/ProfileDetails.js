@@ -1,7 +1,28 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import boardroom from '../../../assets/images/profile/Boardroom Image.png'
+import { Typography} from '@mui/material';
+import './DailyCalendar.css';
+import axios from 'axios';
+import * as Constants from '../../../constants/Constants';
 
 const WebDesignBanner = () => {
+
+const [bookings, setBookings] = useState([]);
+  
+    
+    useEffect(() => {
+      fetchBookings();
+    }, []);
+  
+    const fetchBookings = async () => {
+      try {
+        const response = await axios.get(`${Constants.API_PATH}/today_current_bookings`);
+        setBookings(response.data);
+        console.log("ds", response.data);
+      } catch (error) {
+        console.error("Error fetching bookings:", error);
+      }
+    };
   const containerWrapperStyle = {
     position: "relative",
     padding: "8px", 
@@ -84,7 +105,19 @@ const WebDesignBanner = () => {
         <div style={leftStyle}>
           <div>
             <h1 style={headingStyle}>
-              Meeting Presently
+            {bookings.length > 0 ? (
+                          bookings.map((product) => (
+                            <div key={product.id}>
+                              <Typography variant="h3" mb={1} style={{ textAlign: "center", color: "#0c54a0", lineHeight: "65px", fontSize: "35px" }}>Meeting Presently Underway 1</Typography>
+                              <Typography variant="h3" mb={1} style={{ textAlign: "center", color: "#0c54a0", lineHeight: "65px", fontSize: "24px", marginLeft: "8px" }}>Date: <span>{product.date}</span> - Time: <span>{product.start_time} | {product.end_time}</span></Typography>
+                              <Typography variant="h3" mb={1} style={{ textAlign: "left", color: "#0c54a0", lineHeight: "65px", marginLeft: "46px" }}>Topic: {product.topic}</Typography>
+                              <Typography variant="h3" mb={1} style={{ textAlign: "left", color: "#0c54a0", lineHeight: "65px", marginLeft: "46px" }}>By: {product.users.name}</Typography>
+                            </div>
+                          ))
+                        ) : (
+                          <Typography variant="h3" mb={1} style={{ textAlign: "center", color: "#0c54a0", lineHeight: "65px", fontSize: "35px" }}>No Meeting Presently Underway</Typography>
+                        )}
+            
               <br />
               <br />
               <span style={pinkText}>Underway</span>
