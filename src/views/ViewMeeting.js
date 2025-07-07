@@ -58,7 +58,9 @@ const SalesOverview = () => {
           borderRadius: '16px',
           boxShadow: '0 0 20px rgba(255, 0, 0, 0.05)',
           border: '10px solid #0c54a0',
-          marginTop: '20px'
+          marginTop: '20px',
+          height: '570px',
+          width:'1000px'
         }}
       >
         {loading ? (
@@ -79,7 +81,7 @@ const SalesOverview = () => {
                   color: '#fff',
                   borderRadius: '4px',
                   padding: '2px 4px',
-                  fontSize: '12px'
+                  fontSize: '12px',
                 }}
               >
                 {arg.event.title}
