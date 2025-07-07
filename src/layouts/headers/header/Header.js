@@ -11,7 +11,7 @@ const Header = () => {
     justifyContent: 'center',
     backdropFilter: 'blur(4px)',
     [theme.breakpoints.up('lg')]: {
-      minHeight: '100px',
+      minHeight: '70px',
     },
   }));
 
@@ -20,7 +20,7 @@ const Header = () => {
     backgroundColor: 'rgb(12, 84, 160)',
     color: 'white',
     textDecoration: 'none',
-    padding: '10px 24px',
+    padding: '10px 10px',
     fontSize: '16px',
     fontWeight: 500,
     borderRadius: '10px',
