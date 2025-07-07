@@ -6,7 +6,8 @@ import {
   Modal,
   Box,
   Button,
-  Container
+  Container,
+  GlobalStyles
 } from '@mui/material';
 import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
@@ -53,46 +54,70 @@ const SalesOverview = () => {
       <Container
         maxWidth="lg"
         style={{
-          padding: '24px',
+          padding: '30px',
           backgroundColor: '#f4f8ff',
           borderRadius: '16px',
           boxShadow: '0 0 20px rgba(255, 0, 0, 0.05)',
           border: '10px solid #0c54a0',
           marginTop: '20px',
-          height: '570px',
-          width:'1000px'
+          height: '520px',
+          width: '800px'
         }}
       >
+        <Typography
+          variant="h3"
+          align="center"
+          gutterBottom
+          style={{ color: '#0c54a0', fontWeight: 'bold' }}
+        >
+          MEETING CALENDER
+        </Typography>
+
+        <GlobalStyles
+          styles={{
+            '.fc-toolbar-title': {
+              marginTop: '12px',
+              marginBottom: '12px',
+              paddingRight: '150px',
+              fontSize: '1.5rem',
+              color: '#333'
+            }
+          }}
+        />
+
         {loading ? (
           <div style={{ textAlign: 'center', padding: '40px' }}>
             <CircularProgress />
           </div>
         ) : (
-          <FullCalendar
-            plugins={[dayGridPlugin, interactionPlugin]}
-            initialView="dayGridMonth"
-            events={eventList}
-            height="auto"
-            eventClick={handleEventClick}
-            eventContent={(arg) => (
-              <div
-                style={{
-                  backgroundColor: '#0c54a0',
-                  color: '#fff',
-                  borderRadius: '4px',
-                  padding: '2px 4px',
-                  fontSize: '12px',
-                }}
-              >
-                {arg.event.title}
-              </div>
-            )}
-            headerToolbar={{
-              left: 'prev,next today',
-              center: 'title',
-              right: ''
-            }}
-          />
+          <div style={{ width: '100%', height: '100%' }}>
+            <FullCalendar
+              plugins={[dayGridPlugin, interactionPlugin]}
+              initialView="dayGridMonth"
+              events={eventList}
+              contentHeight={360}
+              aspectRatio={2.2}
+              eventClick={handleEventClick}
+              eventContent={(arg) => (
+                <div
+                  style={{
+                    backgroundColor: '#0c54a0',
+                    color: '#fff',
+                    borderRadius: '4px',
+                    padding: '1px 4px',
+                    fontSize: '12px'
+                  }}
+                >
+                  {arg.event.title}
+                </div>
+              )}
+              headerToolbar={{
+                left: 'prev,next today',
+                center: 'title',
+                right: ''
+              }}
+            />
+          </div>
         )}
 
         <Modal open={openModal} onClose={() => setOpenModal(false)}>

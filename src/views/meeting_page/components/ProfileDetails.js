@@ -39,7 +39,7 @@ const WebDesignBanner = () => {
     backgroundColor: "#ffffff",
     borderRadius: "40px 0px 0px 0px",
     flexWrap: "wrap",
-    height: "530px",
+    height: "490px",
     clipPath: "polygon(130px 0, 100% 0px, 100% 100%, 0% 100%, 0% 110px)",
     position: "relative",
     zIndex: 1,
@@ -72,7 +72,7 @@ const WebDesignBanner = () => {
     width: "600px",
     borderRadius: "20px",
     maxWidth: "600px",
-    height: "530px",
+    height: "490px",
   };
 
   const headingStyle = {
@@ -148,7 +148,7 @@ const WebDesignBanner = () => {
                         textAlign: "left",
                         color: "#0c54a0",
                         lineHeight: "65px",
-                        marginLeft: "60px"
+                        marginLeft: "70px"
                       }}
                     >
                       • By: {product.users.name}
