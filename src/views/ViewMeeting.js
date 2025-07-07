@@ -59,7 +59,7 @@ const SalesOverview = () => {
           boxShadow: '0 0 20px rgba(255, 0, 0, 0.05)',
           border: '10px solid #0c54a0',
           marginTop: '20px',
-          height: '650px',
+          height: '570px',
           width:'1000px'
         }}
       >

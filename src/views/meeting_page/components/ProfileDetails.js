@@ -1,33 +1,32 @@
 import React, { useEffect, useState } from "react";
-import boardroom from '../../../assets/images/profile/Boardroom Image.png'
-import { Typography} from '@mui/material';
+import boardroom from '../../../assets/images/profile/Boardroom Image.png';
+import { Typography } from '@mui/material';
 import './DailyCalendar.css';
 import axios from 'axios';
 import * as Constants from '../../../constants/Constants';
 
 const WebDesignBanner = () => {
+  const [bookings, setBookings] = useState([]);
 
-const [bookings, setBookings] = useState([]);
-  
-    
-    useEffect(() => {
-      fetchBookings();
-    }, []);
-  
-    const fetchBookings = async () => {
-      try {
-        const response = await axios.get(`${Constants.API_PATH}/today_current_bookings`);
-        setBookings(response.data);
-        console.log("ds", response.data);
-      } catch (error) {
-        console.error("Error fetching bookings:", error);
-      }
-    };
+  useEffect(() => {
+    fetchBookings();
+  }, []);
+
+  const fetchBookings = async () => {
+    try {
+      const response = await axios.get(`${Constants.API_PATH}/today_current_bookings`);
+      setBookings(response.data);
+      console.log("ds", response.data);
+    } catch (error) {
+      console.error("Error fetching bookings:", error);
+    }
+  };
+
   const containerWrapperStyle = {
     position: "relative",
-    padding: "8px", 
-    backgroundColor: "#0c54a0", 
-    borderRadius: "48px 0px 0px 0px", 
+    padding: "8px",
+    backgroundColor: "#0c54a0",
+    borderRadius: "48px 0px 0px 0px",
     width: "100%",
     maxWidth: "1400px",
     margin: "0 auto",
@@ -52,9 +51,9 @@ const [bookings, setBookings] = useState([]);
     left: 0,
     width: "130px",
     height: "110px",
-    backgroundColor: "#0c54a0", 
+    backgroundColor: "#0c54a0",
     clipPath: "polygon(0 0, 130px 0, 0 110px)",
-    zIndex: 2, 
+    zIndex: 2,
   };
 
   const leftStyle = {
@@ -63,14 +62,10 @@ const [bookings, setBookings] = useState([]);
     minWidth: "300px",
     display: "flex",
     justifyContent: "center",
-    // alignItems: "center",
   };
 
   const rightStyle = {
     flex: "1",
-  //   minWidth: "300px",
-  //   // display: "flex",
-  //   justifyContent: "center",
   };
 
   const imageStyle = {
@@ -87,16 +82,10 @@ const [bookings, setBookings] = useState([]);
     color: "#0c54a0",
   };
 
-  const pinkText = { color: "#d94f8c" };
-
-  // const paragraphStyle = {
-  //   fontSize: "18px",
-  //   color: "#333",
-  //   textAlign: "center",
-  //   maxWidth: "320px",
-  //   marginTop: "100px",
-  //   lineHeight: "1.4",
-  // };
+  const pinkText = {
+    color: "#d94f8c",
+    marginRight: "50px"
+  };
 
   return (
     <div style={containerWrapperStyle}>
@@ -105,22 +94,83 @@ const [bookings, setBookings] = useState([]);
         <div style={leftStyle}>
           <div>
             <h1 style={headingStyle}>
-            {bookings.length > 0 ? (
-                          bookings.map((product) => (
-                            <div key={product.id}>
-                              <Typography variant="h3" mb={1} style={{ textAlign: "center", color: "#0c54a0", lineHeight: "65px", fontSize: "35px" }}>Meeting Presently Underway 1</Typography>
-                              <Typography variant="h3" mb={1} style={{ textAlign: "center", color: "#0c54a0", lineHeight: "65px", fontSize: "24px", marginLeft: "8px" }}>Date: <span>{product.date}</span> - Time: <span>{product.start_time} | {product.end_time}</span></Typography>
-                              <Typography variant="h3" mb={1} style={{ textAlign: "left", color: "#0c54a0", lineHeight: "65px", marginLeft: "46px" }}>Topic: {product.topic}</Typography>
-                              <Typography variant="h3" mb={1} style={{ textAlign: "left", color: "#0c54a0", lineHeight: "65px", marginLeft: "46px" }}>By: {product.users.name}</Typography>
-                            </div>
-                          ))
-                        ) : (
-                          <Typography variant="h3" mb={1} style={{ textAlign: "center", color: "#0c54a0", lineHeight: "65px", fontSize: "35px" }}>No Meeting Presently Underway</Typography>
-                        )}
-            
+              {bookings.length > 0 ? (
+                bookings.map((product) => (
+                  <div key={product.id}>
+                    <Typography
+                      variant="h3"
+                      mb={1}
+                      style={{
+                        textAlign: "center",
+                        color: "#0c54a0",
+                        lineHeight: "65px",
+                        fontSize: "40px",
+                        marginRight: "20px"
+                      }}
+                    >
+                      Meeting Presently
+                    </Typography>
+                    <span style={pinkText}>Underway</span>
+
+                    <Typography
+                      variant="h3"
+                      mb={1}
+                      style={{
+                        textAlign: "center",
+                        color: "#0c54a0",
+                        lineHeight: "65px",
+                        fontSize: "24px",
+                        marginTop: "40px",
+                        marginRight: "50px"
+                      }}
+                    >
+                      • Date: <span>{product.date}</span> <br />
+                      • Time: <span>{product.start_time} | {product.end_time}</span>
+                    </Typography>
+
+                    <Typography
+                      variant="h3"
+                      mb={1}
+                      style={{
+                        textAlign: "center",
+                        color: "#0c54a0",
+                        lineHeight: "65px",
+                        marginRight: "50px"
+                      }}
+                    >
+                      • Topic: {product.topic}
+                    </Typography>
+
+                    <Typography
+                      variant="h3"
+                      mb={1}
+                      style={{
+                        textAlign: "left",
+                        color: "#0c54a0",
+                        lineHeight: "65px",
+                        marginLeft: "60px"
+                      }}
+                    >
+                      • By: {product.users.name}
+                    </Typography>
+                  </div>
+                ))
+              ) : (
+                <Typography
+                  variant="h3"
+                  mb={1}
+                  style={{
+                    textAlign: "center",
+                    color: "#0c54a0",
+                    lineHeight: "65px",
+                    fontSize: "35px"
+                  }}
+                >
+                  No Meeting Presently Underway
+                </Typography>
+              )}
               <br />
               <br />
-              <span style={pinkText}>Underway</span>
             </h1>
           </div>
         </div>
