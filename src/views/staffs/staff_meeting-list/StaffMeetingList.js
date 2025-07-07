@@ -66,6 +66,27 @@ const user_id = user.id;
   };
 
  
+const handleMomUpload = async (e, bookingId) => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const formData = new FormData();
+  formData.append('mom_file', file);
+  formData.append('booking_id', bookingId);
+
+  try {
+    await axios.post(`${Constants.API_PATH}/upload-mom`, formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data'
+      }
+    });
+    alert('MoM uploaded successfully!');
+    fetchBookings(); // Refresh table
+  } catch (error) {
+    console.error('Upload failed:', error);
+    alert('Failed to upload MoM.');
+  }
+};
 
 
 
@@ -103,6 +124,8 @@ const user_id = user.id;
               <StyledTableCell className="thead-padding">Priority</StyledTableCell>
               <StyledTableCell className="thead-padding">Purpose</StyledTableCell>
               <StyledTableCell className="thead-padding">Status</StyledTableCell>
+              <StyledTableCell className="thead-padding">MoM Upload</StyledTableCell>
+
               {/* <StyledTableCell className="thead-padding">Change Status</StyledTableCell> */}
             </TableRow>
           </TableHead>
@@ -126,6 +149,27 @@ const user_id = user.id;
                   {booking.status === '1' && <div><span style={{ color: "green" }}>Approved</span></div>}
                   {booking.status === '2' && <div><span style={{ color: "red" }}>Declined</span></div>}
                 </StyledTableCell>
+                <StyledTableCell>
+  {booking.mom_file ? (
+    <span style={{ color: 'green' }}>Uploaded</span>
+  ) : (
+    <>
+      <label htmlFor={`mom-upload-${booking.id}`}>
+        <Button variant="contained" component="span" size="small">
+          Upload
+        </Button>
+      </label>
+      <input
+        id={`mom-upload-${booking.id}`}
+        type="file"
+        style={{ display: 'none' }}
+        accept=".pdf,.doc,.docx"
+        onChange={(e) => handleMomUpload(e, booking.id)}
+      />
+    </>
+  )}
+</StyledTableCell>
+
                 {/* <StyledTableCell> */}
                 {/* <Button to="/{booking.id}/" variant="outlined" color="primary" component={Link} fullWidth>
                 Edit
