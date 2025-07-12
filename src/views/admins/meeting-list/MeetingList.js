@@ -136,7 +136,7 @@ const MeetingList = () => {
                 </td>
                 <td>
                   <div className="d-flex flex-column gap-1">
-                    <Link to={`/meeting_edit/${booking.id}`} className="btn btn-sm btn-outline-primary">
+                    <Link to={`/meeting_edit/${booking.id}`} className="-sm btn-outline-primary">
                       ✏️ Edit
                     </Link>
                     <div className="input-group input-group-sm">
