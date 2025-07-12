@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Avatar,Chip,Typography, Button,Table,TableBody,TableHead,TableRow,TableContainer,Paper} from '@mui/material';
-import TableCell, { tableCellClasses } from '@mui/material/TableCell';
+import { Avatar,Chip,Typography, Button,Table,TableRow,TableContainer,Paper} from '@mui/material';
+// import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 import axios from 'axios';
 import * as Constants from '../../../constants/Constants';
 import PageContainer from '../../../components/container/PageContainer';
@@ -30,15 +30,15 @@ const MeetingList = () => {
     setRowsPerPage(+event.target.value);
     setPage(0);
   };
-  const StyledTableCell = styled(TableCell)(({ theme }) => ({
-    [`&.${tableCellClasses.head}`]: {
-      backgroundColor: theme.palette.common.black,
-      color: theme.palette.common.white,
-    },
-    [`&.${tableCellClasses.body}`]: {
-      fontSize: 14,
-    },
-  }));
+  // const td = styled(TableCell)(({ theme }) => ({
+  //   [`&.${tableCellClasses.head}`]: {
+  //     backgroundColor: theme.palette.common.black,
+  //     color: theme.palette.common.white,
+  //   },
+  //   [`&.${tableCellClasses.body}`]: {
+  //     fontSize: 14,
+  //   },
+  // }));
   
   const StyledTableRow = styled(TableRow)(({ theme }) => ({
     '&:nth-of-type(odd)': {
@@ -115,41 +115,42 @@ const handleMomUpload = async (e, bookingId) => {
             
           <TableContainer component={Paper}>
         <Table sx={{ minWidth: 700 }} aria-label="customized table">
-          <TableHead className="thead-color">
-            <TableRow>
-              <StyledTableCell className="thead-padding">Id</StyledTableCell>
-              <StyledTableCell className="thead-padding">Date</StyledTableCell>
-              <StyledTableCell className="thead-padding">Start Time</StyledTableCell>
-              <StyledTableCell className="thead-padding">End Time</StyledTableCell>
-              <StyledTableCell className="thead-padding">Priority</StyledTableCell>
-              <StyledTableCell className="thead-padding">Purpose</StyledTableCell>
-              <StyledTableCell className="thead-padding">Status</StyledTableCell>
-              <StyledTableCell className="thead-padding">MoM Upload</StyledTableCell>
+          <thead className="thead-color">
+            <th>
+              <td className="thead-padding">Id</td>
+              <td className="thead-padding">Date</td>
+              <td className="thead-padding">Start Time</td>
+              <td className="thead-padding">End Time</td>
+              <td className="thead-padding">Priority</td>
+              <td className="thead-padding">Purpose</td>
+              <td className="thead-padding">Status</td>
+              <td className="thead-padding">MoM Upload</td>
+               <td className="thead-padding">MoM Code</td>
 
-              {/* <StyledTableCell className="thead-padding">Change Status</StyledTableCell> */}
-            </TableRow>
-          </TableHead>
-          <TableBody>
+              {/* <td className="thead-padding">Change Status</td> */}
+            </th>
+          </thead>
+          <tbody>
             {bookings.map((booking, index) => (
               <StyledTableRow key={booking.id}>
-                <StyledTableCell>{++index}</StyledTableCell>
-                <StyledTableCell>{booking.date}</StyledTableCell>
-                <StyledTableCell>{booking.start_time}</StyledTableCell>
-                <StyledTableCell>{booking.end_time}</StyledTableCell>
-                <StyledTableCell>
+                <td>{++index}</td>
+                <td>{booking.date}</td>
+                <td>{booking.start_time}</td>
+                <td>{booking.end_time}</td>
+                <td>
                 <Chip
                 avatar={<Avatar alt="Natacha" src="/assests/images/profile/user-1.jpg" />}
                 label={booking.priority}
                 variant="outlined"
               />
-               </StyledTableCell>
-                <StyledTableCell>{booking.description}</StyledTableCell>
-                <StyledTableCell>
+               </td>
+                <td>{booking.description}</td>
+                <td>
                   {booking.status === '0' && <div><span style={{ color: "blue" }}>Pending</span></div>}
                   {booking.status === '1' && <div><span style={{ color: "green" }}>Approved</span></div>}
                   {booking.status === '2' && <div><span style={{ color: "red" }}>Declined</span></div>}
-                </StyledTableCell>
-                <StyledTableCell>
+                </td>
+                <td>
   {booking.mom_file ? (
     <span style={{ color: 'green' }}>Uploaded</span>
   ) : (
@@ -168,19 +169,25 @@ const handleMomUpload = async (e, bookingId) => {
       />
     </>
   )}
-</StyledTableCell>
-
-                {/* <StyledTableCell> */}
+            </td>
+            <td>
+              {booking.mom_code ? (
+                <span style={{ fontWeight: 'bold', color: '#0c54a0' }}>{booking.mom_code}</span>
+              ) : (
+                '-'
+              )}
+            </td>
+                {/* <td> */}
                 {/* <Button to="/{booking.id}/" variant="outlined" color="primary" component={Link} fullWidth>
                 Edit
                 </Button> */}
                 
                      
                 
-                {/* </StyledTableCell> */}
+                {/* </td> */}
               </StyledTableRow>
             ))}
-          </TableBody>
+          </tbody>
         </Table>
         </TableContainer>
         <TablePagination

@@ -3,9 +3,9 @@ import { Typography, Button,Table,TableBody,TableHead,TableRow,TableContainer,Pa
 import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 import axios from 'axios';
 import Swal from 'sweetalert2'
-import * as Constants from '../../constants/Constants';
-import PageContainer from '../../components/container/PageContainer';
-import DashboardCard from '../../components/shared/DashboardCard';
+import * as Constants from '../../../constants/Constants';
+import PageContainer from '../../../components/container/PageContainer';
+import DashboardCard from '../../../components/shared/DashboardCard';
 import './style.css'
 import { Grid} from '@mui/material';
 import { styled } from '@mui/material/styles';
