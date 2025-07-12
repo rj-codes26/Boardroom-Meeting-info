@@ -1,11 +1,13 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 import * as Constants from "../../../constants/Constants";
 import PageContainer from "../../../components/container/PageContainer";
 import DashboardCard from "../../../components/shared/DashboardCard";
 import { useAuthState } from "../../../Context/context";
 import { Link } from "react-router-dom";
-import "./style.css";
+import MomUploadButton from "./MomUploadButton"; // ✅ important
+import 'bootstrap/dist/css/bootstrap.min.css';
+
 
 const MeetingList = () => {
   const [bookings, setBookings] = useState([]);
@@ -88,55 +90,37 @@ const MeetingList = () => {
                 </tr>
               </thead>
               <tbody>
-                {paginatedBookings.map((booking, index) => {
-                  const inputRef = useRef(null);
-                  return (
-                    <tr key={booking.id}>
-                      <td>{page * rowsPerPage + index + 1}</td>
-                      <td>{booking.date}</td>
-                      <td>{booking.start_time}</td>
-                      <td>{booking.end_time}</td>
-                      <td>
-                        <span className="badge-priority">{booking.priority}</span>
-                      </td>
-                      <td>{booking.description}</td>
-                      <td>
-                        {booking.status === "0" && <span className="text-primary">Pending</span>}
-                        {booking.status === "1" && <span className="text-success">Approved</span>}
-                        {booking.status === "2" && <span className="text-danger">Declined</span>}
-                      </td>
-                      <td>
-                        {booking.mom_file ? (
-                          <span className="text-success">Uploaded</span>
-                        ) : (
-                          <>
-                            <button
-                              type="button"
-                              className="btn btn-outline-primary btn-sm upload-btn"
-                              onClick={() => inputRef.current && inputRef.current.click()}
-                            >
-                              Upload
-                            </button>
-                            <input
-                              type="file"
-                              ref={inputRef}
-                              style={{ display: "none" }}
-                              accept=".pdf,.doc,.docx"
-                              onChange={(e) => handleMomUpload(e, booking.id)}
-                            />
-                          </>
-                        )}
-                      </td>
-                      <td>
-                        {booking.mom_code ? (
-                          <strong className="text-primary">{booking.mom_code}</strong>
-                        ) : (
-                          "-"
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
+                {paginatedBookings.map((booking, index) => (
+                  <tr key={booking.id}>
+                    <td>{page * rowsPerPage + index + 1}</td>
+                    <td>{booking.date}</td>
+                    <td>{booking.start_time}</td>
+                    <td>{booking.end_time}</td>
+                    <td>
+                      <span className="badge-priority">{booking.priority}</span>
+                    </td>
+                    <td>{booking.description}</td>
+                    <td>
+                      {booking.status === "0" && <span className="text-primary">Pending</span>}
+                      {booking.status === "1" && <span className="text-success">Approved</span>}
+                      {booking.status === "2" && <span className="text-danger">Declined</span>}
+                    </td>
+                    <td>
+                      {booking.mom_file ? (
+                        <span className="text-success">Uploaded</span>
+                      ) : (
+                        <MomUploadButton bookingId={booking.id} onUpload={handleMomUpload} />
+                      )}
+                    </td>
+                    <td>
+                      {booking.mom_code ? (
+                        <strong className="text-primary">{booking.mom_code}</strong>
+                      ) : (
+                        "-"
+                      )}
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
