@@ -1,57 +1,19 @@
-import React, { useEffect, useState } from "react";
-import { Avatar,Chip,Typography, Button,Table,TableRow,TableContainer,Paper} from '@mui/material';
-// import TableCell, { tableCellClasses } from '@mui/material/TableCell';
-import axios from 'axios';
-import * as Constants from '../../../constants/Constants';
-import PageContainer from '../../../components/container/PageContainer';
-import DashboardCard from '../../../components/shared/DashboardCard';
-import './style.css'
-import { Grid} from '@mui/material';
-import { styled } from '@mui/material/styles';
+import React, { useEffect, useState, useRef } from "react";
+import axios from "axios";
+import * as Constants from "../../../constants/Constants";
+import PageContainer from "../../../components/container/PageContainer";
+import DashboardCard from "../../../components/shared/DashboardCard";
+import { useAuthState } from "../../../Context/context";
 import { Link } from "react-router-dom";
-import TablePagination from '@mui/material/TablePagination';
-import { useAuthState } from '../../../Context/context';
+import "./style.css";
 
 const MeetingList = () => {
-  const [page, setPage] = React.useState(0);
-  const [rowsPerPage, setRowsPerPage] = React.useState(10);
   const [bookings, setBookings] = useState([]);
-  //user data
-  const userState = useAuthState();
-  const user = userState.user;
-  console.log("User state -",userState);
-  console.log("user - ",user);
-  
-  const handleChangePage = (event, newPage) => {
-    setPage(newPage);
-  };
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
+  const user = useAuthState().user;
+  const user_id = user.id;
 
-  const handleChangeRowsPerPage = (event) => {
-    setRowsPerPage(+event.target.value);
-    setPage(0);
-  };
-  // const td = styled(TableCell)(({ theme }) => ({
-  //   [`&.${tableCellClasses.head}`]: {
-  //     backgroundColor: theme.palette.common.black,
-  //     color: theme.palette.common.white,
-  //   },
-  //   [`&.${tableCellClasses.body}`]: {
-  //     fontSize: 14,
-  //   },
-  // }));
-  
-  const StyledTableRow = styled(TableRow)(({ theme }) => ({
-    '&:nth-of-type(odd)': {
-      backgroundColor: theme.palette.action.hover,
-    },
-    // hide last border
-    '&:last-child td, &:last-child th': {
-      border: 0,
-    },
-  }));
-  
-  
-const user_id = user.id;
   useEffect(() => {
     fetchBookings();
   }, []);
@@ -65,142 +27,156 @@ const user_id = user.id;
     }
   };
 
- 
-const handleMomUpload = async (e, bookingId) => {
-  const file = e.target.files[0];
-  if (!file) return;
+  const handleChangePage = (newPage) => setPage(newPage);
 
-  const formData = new FormData();
-  formData.append('mom_file', file);
-  formData.append('booking_id', bookingId);
+  const handleChangeRowsPerPage = (e) => {
+    setRowsPerPage(Number(e.target.value));
+    setPage(0);
+  };
 
-  try {
-    await axios.post(`${Constants.API_PATH}/upload-mom`, formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data'
-      }
-    });
-    alert('MoM uploaded successfully!');
-    fetchBookings(); // Refresh table
-  } catch (error) {
-    console.error('Upload failed:', error);
-    alert('Failed to upload MoM.');
-  }
-};
+  const handleMomUpload = async (e, bookingId) => {
+    const file = e.target.files[0];
+    if (!file) return;
 
+    const formData = new FormData();
+    formData.append("mom_file", file);
+    formData.append("booking_id", bookingId);
 
+    try {
+      await axios.post(`${Constants.API_PATH}/upload-mom`, formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+      alert("MoM uploaded successfully!");
+      fetchBookings();
+    } catch (error) {
+      console.error("Upload failed:", error);
+      alert("Failed to upload MoM.");
+    }
+  };
+
+  const paginatedBookings = bookings.slice(page * rowsPerPage, (page + 1) * rowsPerPage);
 
   return (
     <PageContainer title="Meeting List" description="This is Meeting List">
-      <DashboardCard >
-      <Grid item xs={12} lg={12}>
-            <Grid container spacing={3}>
-              <Grid item xs={12}  lg={4}>
-              <Typography variant="h4" mb={1}>Meeting List</Typography>
-              </Grid>
-              <Grid item xs={12}  lg={4}>
-              </Grid>
-              <Grid item xs={12}  lg={4}>
-              <Button color="primary" variant="contained" size="large" fullWidth component={Link} to="/staff_meeting_create">
-              New Meetings
-            </Button>
-             
-            
-              </Grid>
-            </Grid>
-          </Grid>
-          <br/>
-      <Grid container spacing={2}>
-          <Grid item xs={12}>
-            
-          <TableContainer component={Paper}>
-        <Table sx={{ minWidth: 700 }} aria-label="customized table">
-          <thead className="thead-color">
-            <th>
-              <td className="thead-padding">Id</td>
-              <td className="thead-padding">Date</td>
-              <td className="thead-padding">Start Time</td>
-              <td className="thead-padding">End Time</td>
-              <td className="thead-padding">Priority</td>
-              <td className="thead-padding">Purpose</td>
-              <td className="thead-padding">Status</td>
-              <td className="thead-padding">MoM Upload</td>
-               <td className="thead-padding">MoM Code</td>
+      <DashboardCard>
+        <div className="container">
+          <div className="row mb-4">
+            <div className="col-md-4">
+              <h4>Meeting List</h4>
+            </div>
+            <div className="col-md-4"></div>
+            <div className="col-md-4">
+              <Link to="/staff_meeting_create" className="btn btn-primary w-100">
+                New Meetings
+              </Link>
+            </div>
+          </div>
 
-              {/* <td className="thead-padding">Change Status</td> */}
-            </th>
-          </thead>
-          <tbody>
-            {bookings.map((booking, index) => (
-              <StyledTableRow key={booking.id}>
-                <td>{++index}</td>
-                <td>{booking.date}</td>
-                <td>{booking.start_time}</td>
-                <td>{booking.end_time}</td>
-                <td>
-                <Chip
-                avatar={<Avatar alt="Natacha" src="/assests/images/profile/user-1.jpg" />}
-                label={booking.priority}
-                variant="outlined"
-              />
-               </td>
-                <td>{booking.description}</td>
-                <td>
-                  {booking.status === '0' && <div><span style={{ color: "blue" }}>Pending</span></div>}
-                  {booking.status === '1' && <div><span style={{ color: "green" }}>Approved</span></div>}
-                  {booking.status === '2' && <div><span style={{ color: "red" }}>Declined</span></div>}
-                </td>
-                <td>
-  {booking.mom_file ? (
-    <span style={{ color: 'green' }}>Uploaded</span>
-  ) : (
-    <>
-      <label htmlFor={`mom-upload-${booking.id}`}>
-        <Button variant="contained" component="span" size="small">
-          Upload
-        </Button>
-      </label>
-      <input
-        id={`mom-upload-${booking.id}`}
-        type="file"
-        style={{ display: 'none' }}
-        accept=".pdf,.doc,.docx"
-        onChange={(e) => handleMomUpload(e, booking.id)}
-      />
-    </>
-  )}
-            </td>
-            <td>
-              {booking.mom_code ? (
-                <span style={{ fontWeight: 'bold', color: '#0c54a0' }}>{booking.mom_code}</span>
-              ) : (
-                '-'
-              )}
-            </td>
-                {/* <td> */}
-                {/* <Button to="/{booking.id}/" variant="outlined" color="primary" component={Link} fullWidth>
-                Edit
-                </Button> */}
-                
-                     
-                
-                {/* </td> */}
-              </StyledTableRow>
-            ))}
-          </tbody>
-        </Table>
-        </TableContainer>
-        <TablePagination
-        rowsPerPageOptions={[10, 25, 100]}
-        component="div"
-        count={bookings.length}
-        rowsPerPage={rowsPerPage}
-        page={page}
-        onPageChange={handleChangePage}
-        onRowsPerPageChange={handleChangeRowsPerPage}
-      />
-        </Grid>
-        </Grid>
+          <div className="table-responsive table-container">
+            <table className="table custom-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Date</th>
+                  <th>Start Time</th>
+                  <th>End Time</th>
+                  <th>Priority</th>
+                  <th>Purpose</th>
+                  <th>Status</th>
+                  <th>MoM Upload</th>
+                  <th>MoM Code</th>
+                </tr>
+              </thead>
+              <tbody>
+                {paginatedBookings.map((booking, index) => {
+                  const inputRef = useRef(null);
+                  return (
+                    <tr key={booking.id}>
+                      <td>{page * rowsPerPage + index + 1}</td>
+                      <td>{booking.date}</td>
+                      <td>{booking.start_time}</td>
+                      <td>{booking.end_time}</td>
+                      <td>
+                        <span className="badge-priority">{booking.priority}</span>
+                      </td>
+                      <td>{booking.description}</td>
+                      <td>
+                        {booking.status === "0" && <span className="text-primary">Pending</span>}
+                        {booking.status === "1" && <span className="text-success">Approved</span>}
+                        {booking.status === "2" && <span className="text-danger">Declined</span>}
+                      </td>
+                      <td>
+                        {booking.mom_file ? (
+                          <span className="text-success">Uploaded</span>
+                        ) : (
+                          <>
+                            <button
+                              type="button"
+                              className="btn btn-outline-primary btn-sm upload-btn"
+                              onClick={() => inputRef.current && inputRef.current.click()}
+                            >
+                              Upload
+                            </button>
+                            <input
+                              type="file"
+                              ref={inputRef}
+                              style={{ display: "none" }}
+                              accept=".pdf,.doc,.docx"
+                              onChange={(e) => handleMomUpload(e, booking.id)}
+                            />
+                          </>
+                        )}
+                      </td>
+                      <td>
+                        {booking.mom_code ? (
+                          <strong className="text-primary">{booking.mom_code}</strong>
+                        ) : (
+                          "-"
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="d-flex justify-content-between align-items-center mt-3">
+            <div>
+              <label>
+                Show{" "}
+                <select
+                  className="form-select d-inline-block w-auto"
+                  value={rowsPerPage}
+                  onChange={handleChangeRowsPerPage}
+                >
+                  {[10, 25, 100].map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>{" "}
+                entries
+              </label>
+            </div>
+            <div>
+              <button
+                className="btn btn-outline-secondary me-2"
+                disabled={page === 0}
+                onClick={() => handleChangePage(page - 1)}
+              >
+                Previous
+              </button>
+              <button
+                className="btn btn-outline-secondary"
+                disabled={(page + 1) * rowsPerPage >= bookings.length}
+                onClick={() => handleChangePage(page + 1)}
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        </div>
       </DashboardCard>
     </PageContainer>
   );
