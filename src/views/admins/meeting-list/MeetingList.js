@@ -8,9 +8,8 @@ import * as ArrayUtility from "../../utilities/ArrayUtility";
 import "bootstrap/dist/css/bootstrap.min.css";
 import PageContainer from "../../../components/container/PageContainer";
 import DashboardCard from "../../../components/shared/DashboardCard";
-import "./style.css";
 import { Button } from '@mui/material';
-import 'bootstrap/dist/css/bootstrap.min.css';
+
 
 const MeetingList = () => {
   const [page, setPage] = useState(0);
@@ -71,6 +70,7 @@ const MeetingList = () => {
   const handleMomUpload = async (e, bookingId) => {
     const file = e.target.files[0];
     if (!file) return;
+
     const formData = new FormData();
     formData.append("mom_file", file);
     formData.append("booking_id", bookingId);
@@ -89,150 +89,149 @@ const MeetingList = () => {
   const paginatedBookings = bookings.slice(page * rowsPerPage, (page + 1) * rowsPerPage);
 
   return (
-    <PageContainer title="Meeting List" description="This is Meeting List">
+    <PageContainer title="Meeting List" description="Manage scheduled meetings.">
       <DashboardCard>
-        <div className="container">
-          <div className="row mb-4">
-            <div className="col-md-4">
-              <h4>Meeting List</h4>
+        <div className="container-fluid">
+          <div className="row mb-3">
+            <div className="col-md-8">
+              <h4 className="fw-bold">📅 Meeting List</h4>
             </div>
-            <div className="col-md-4"></div>
-            <div className="col-md-4">
+            <div className="col-md-4 text-end">
               <Link to="/meeting_create" className="btn btn-primary w-100">
-                New Meetings
+                + New Meeting
               </Link>
             </div>
           </div>
 
-      <div className="table-responsive table-container">
-            <table className="table custom-table">
-               <thead>
-            <tr>
-              <th>#</th>
-              <th>Topic</th>
-              <th>User</th>
-              <th>Host</th>
-              <th>Date</th>
-              <th>Start</th>
-              <th>End</th>
-              <th>Priority</th>
-              <th>Purpose</th>
-              <th>Status</th>
-              <th>Actions</th>
-              <th>MoM Upload</th>
-              <th>MoM Code</th>
-            </tr>
-          </thead>
-          <tbody>
-            {paginatedBookings.map((booking, index) => (
-              <tr key={booking.id}>
-                <td>{page * rowsPerPage + index + 1}</td>
-                <td className="text-start">{booking.topic}</td>
-                <td>{booking.users.name}</td>
-                <td>{booking.host_name}</td>
-                <td>{booking.date}</td>
-                <td>{booking.start_time}</td>
-                <td>{booking.end_time}</td>
-                <td>
-                  <span className={`badge ${booking.priority === 'High' ? 'bg-danger' : booking.priority === 'Medium' ? 'bg-warning text-dark' : 'bg-secondary'}`}>
-                    {booking.priority}
-                  </span>
-                </td>
-                <td className="text-start">{booking.description}</td>
-                <td>
-                  <span className={`badge ${booking.status === '1' ? 'bg-success' : booking.status === '2' ? 'bg-danger' : 'bg-info text-dark'}`}>
-                    {booking.status === '0' ? 'Pending' : booking.status === '1' ? 'Approved' : 'Declined'}
-                  </span>
-                </td>
-                <td>
-                  <div className="d-flex flex-column gap-1">
-                    <Link to={`/meeting_edit/${booking.id}`} className="-sm btn-outline-primary">
-                      ✏️ Edit
-                    </Link>
-                    <div className="input-group input-group-sm">
-                      <select
-                        className="form-select"
-                        value={getStatusValueForSelect(booking.id)}
-                        onChange={(e) => handleStatusChange(booking.id, e.target.value)}
-                      >
-                        <option value="">Status</option>
-                        <option value="0">Pending</option>
-                        <option value="1">Approved</option>
-                        <option value="2">Declined</option>
-                      </select>
-                      <button
-                        className="btn btn-success"
-                        onClick={() => {
-                          updateBookingStatus(booking.id);
-                          sendMail(booking.id);
-                        }}
-                      >
-                        ✅
-                      </button>
-                    </div>
-                  </div>
-                </td>
-                <td>
-                  {booking.mom_file ? (
-                    <span className="text-success fw-bold">Uploaded</span>
-                  ) : (
-                    <>
-                      <label htmlFor={`mom-upload-${booking.id}`}>
-                        <Button variant="contained" component="span" size="small">
-                          Upload
-                        </Button>
-                      </label>
-                      <input
-                        id={`mom-upload-${booking.id}`}
-                        type="file"
-                        style={{ display: "none" }}
-                        accept=".pdf,.doc,.docx"
-                        onChange={(e) => handleMomUpload(e, booking.id)}
-                      />
-                    </>
-                  )}
-                </td>
-                <td>{booking.mom_code ? <span className="text-primary fw-bold">{booking.mom_code}</span> : "-"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          <div className="table-responsive table-container">
+            <table className="table custom-table striped bordered hover">
+              <thead className="tablebac">
+                <tr>
+                  <th>#</th>
+                  <th>Topic</th>
+                  <th>User</th>
+                  <th>Host</th>
+                  <th>Date</th>
+                  <th>Start</th>
+                  <th>End</th>
+                  <th>Priority</th>
+                  <th>Purpose</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                  <th>MoM Upload</th>
+                  <th>MoM Code</th>
+                </tr>
+              </thead>
+              <tbody>
+                {paginatedBookings.map((booking, index) => (
+                  <tr key={booking.id} className="text-center">
+                    <td>{page * rowsPerPage + index + 1}</td>
+                    <td className="text-start">{booking.topic}</td>
+                    <td>{booking.users.name}</td>
+                    <td>{booking.host_name}</td>
+                    <td>{booking.date}</td>
+                    <td>{booking.start_time}</td>
+                    <td>{booking.end_time}</td>
+                    <td>
+                      <span className={`badge ${booking.priority === 'High' ? 'bg-danger' : booking.priority === 'Medium' ? 'bg-warning text-dark' : 'bg-secondary'}`}>
+                        {booking.priority}
+                      </span>
+                    </td>
+                    <td className="text-start">{booking.description}</td>
+                    <td>
+                      <span className={`badge ${booking.status === '1' ? 'bg-success' : booking.status === '2' ? 'bg-danger' : 'bg-info text-dark'}`}>
+                        {booking.status === '0' ? 'Pending' : booking.status === '1' ? 'Approved' : 'Declined'}
+                      </span>
+                    </td>
+                    <td>
+                      <div className="d-flex flex-column gap-1">
+                        <Link to={`/meeting_edit/${booking.id}`} className="btn btn-sm btn-outline-primary">
+                          ✏️ Edit
+                        </Link>
+                        <div className="input-group input-group-sm">
+                          <select
+                            className="form-select"
+                            value={getStatusValueForSelect(booking.id)}
+                            onChange={(e) => handleStatusChange(booking.id, e.target.value)}
+                          >
+                            <option value="">Status</option>
+                            <option value="0">Pending</option>
+                            <option value="1">Approved</option>
+                            <option value="2">Declined</option>
+                          </select>
+                          <button
+                            className="btn btn-success"
+                            onClick={() => {
+                              updateBookingStatus(booking.id);
+                              sendMail(booking.id);
+                            }}
+                          >
+                            ✅
+                          </button>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      {booking.mom_file ? (
+                        <span className="text-success fw-bold">Uploaded</span>
+                      ) : (
+                        <>
+                          <label htmlFor={`mom-upload-${booking.id}`}>
+                            <Button variant="contained" component="span" size="small">
+                              Upload
+                            </Button>
+                          </label>
+                          <input
+                            id={`mom-upload-${booking.id}`}
+                            type="file"
+                            style={{ display: "none" }}
+                            accept=".pdf,.doc,.docx"
+                            onChange={(e) => handleMomUpload(e, booking.id)}
+                          />
+                        </>
+                      )}
+                    </td>
+                    <td>{booking.mom_code ? <span className="text-primary fw-bold">{booking.mom_code}</span> : "-"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-      <div className="d-flex justify-content-between mt-3">
-        <div>
-          <select
-            value={rowsPerPage}
-            className="form-select form-select-sm"
-            onChange={(e) => {
-              setRowsPerPage(+e.target.value);
-              setPage(0);
-            }}
-          >
-            {[10, 25, 100].map((n) => (
-              <option key={n} value={n}>{n} per page</option>
-            ))}
-          </select>
+          <div className="d-flex justify-content-between align-items-center mt-3">
+            <div>
+              <select
+                value={rowsPerPage}
+                className="form-select form-select-sm"
+                onChange={(e) => {
+                  setRowsPerPage(+e.target.value);
+                  setPage(0);
+                }}
+              >
+                {[10, 25, 100].map((n) => (
+                  <option key={n} value={n}>{n} per page</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <button
+                className="btn btn-sm btn-outline-secondary me-2"
+                disabled={page === 0}
+                onClick={() => setPage((p) => p - 1)}
+              >
+                ◀ Previous
+              </button>
+              <button
+                className="btn btn-sm btn-outline-secondary"
+                disabled={(page + 1) * rowsPerPage >= bookings.length}
+                onClick={() => setPage((p) => p + 1)}
+              >
+                Next ▶
+              </button>
+            </div>
+          </div>
         </div>
-        <div>
-          <button
-            className="btn btn-sm btn-outline-secondary me-2"
-            disabled={page === 0}
-            onClick={() => setPage((p) => p - 1)}
-          >
-            ◀ Previous
-          </button>
-          <button
-            className="btn btn-sm btn-outline-secondary"
-            disabled={(page + 1) * rowsPerPage >= bookings.length}
-            onClick={() => setPage((p) => p + 1)}
-          >
-            Next ▶
-          </button>
-        </div>
-      </div>
-    </div>
-    </DashboardCard>
+      </DashboardCard>
     </PageContainer>
   );
 };

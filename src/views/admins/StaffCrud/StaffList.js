@@ -6,7 +6,6 @@ import Swal from 'sweetalert2'
 import * as Constants from '../../../constants/Constants';
 import PageContainer from '../../../components/container/PageContainer';
 import DashboardCard from '../../../components/shared/DashboardCard';
-import './style.css'
 import { Grid} from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { Link } from "react-router-dom";

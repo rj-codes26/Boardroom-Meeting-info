@@ -35,3 +35,155 @@
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
   padding: 20px;
 }
+
+/* styles.css (Add this to your CSS file) */
+
+
+/* Styling for the table to be responsive */
+.table-responsive {
+  overflow-x: auto;
+  width: 100%;
+  max-width: 1155px;
+}
+
+  
+
+  
+  /* Adjust the table layout for small screens */
+  @media (max-width: 767px) {
+    /* Hide some table headers on small screens to fit the content */
+    .table-responsive table th:nth-child(3),
+    .table-responsive table th:nth-child(4),
+    .table-responsive table th:nth-child(5),
+    .table-responsive table th:nth-child(6),
+    .table-responsive table th:nth-child(7),
+    .table-responsive table th:nth-child(9) {
+      display: none;
+    }
+  
+    /* Show the status column as the first column on small screens */
+    .table-responsive table td:nth-child(8),
+    .table-responsive table th:nth-child(8) {
+      display: table-cell;
+    }
+  
+    /* Center the status column content on small screens */
+    .table-responsive table td:nth-child(8),
+    .table-responsive table th:nth-child(8) {
+      text-align: center;
+    }
+  }
+
+  /* Your existing CSS styles */
+
+/* Define styles for the loader */
+.loader {
+  display: none;
+  border: 4px solid rgba(0, 0, 0, 0.3);
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+  
+thead.tablebac {
+
+  background-color: #063992 !important;
+  color:#fff;
+  text-transform: uppercase;
+  font-size: 13px;
+
+}
+
+/* styles.css (Add this to your CSS file) */
+
+/* Styling for the table to be responsive */
+.table-responsive {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  
+  /* Adjust the table layout for small screens */
+  @media (max-width: 767px) {
+    /* Hide some table headers on small screens to fit the content */
+    .table-responsive table th:nth-child(3),
+    .table-responsive table th:nth-child(4),
+    .table-responsive table th:nth-child(5),
+    .table-responsive table th:nth-child(6),
+    .table-responsive table th:nth-child(7),
+    .table-responsive table th:nth-child(9) {
+      display: none;
+    }
+  
+    /* Show the status column as the first column on small screens */
+    .table-responsive table td:nth-child(8),
+    .table-responsive table th:nth-child(8) {
+      display: table-cell;
+    }
+  
+    /* Center the status column content on small screens */
+    .table-responsive table td:nth-child(8),
+    .table-responsive table th:nth-child(8) {
+      text-align: center;
+    }
+  }
+  
+
+  /* styles.css (Add this to your CSS file) */
+
+/* Styling for the table to be responsive */
+.table-responsive {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  
+  /* Adjust the table layout for small screens */
+  @media (max-width: 767px) {
+    /* Hide some table headers on small screens to fit the content */
+    .table-responsive table th:nth-child(3),
+    .table-responsive table th:nth-child(4),
+    .table-responsive table th:nth-child(5),
+    .table-responsive table th:nth-child(6),
+    .table-responsive table th:nth-child(7),
+    .table-responsive table th:nth-child(9) {
+      display: none;
+    }
+  
+    /* Show the status column as the first column on small screens */
+    .table-responsive table td:nth-child(8),
+    .table-responsive table th:nth-child(8) {
+      display: table-cell;
+    }
+  
+    /* Center the status column content on small screens */
+    .table-responsive table td:nth-child(8),
+    .table-responsive table th:nth-child(8) {
+      text-align: center;
+    }
+  }
+
+
+  .css-2uq2du-MuiTableCell-root {
+
+    padding: 0px!important;
+  }
+  
+  .table thead th {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table td {
+  vertical-align: middle;
+}
