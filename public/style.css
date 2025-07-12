@@ -1,4 +1,4 @@
-.custom-table th,
+
 .custom-table td {
   padding: 12px 16px !important;
   vertical-align: middle;
@@ -24,9 +24,10 @@
 }
 
 .upload-btn {
-  padding: 3px 10px;
+  padding: 4px 10px;
   font-size: 12px;
   border-radius: 4px;
+  
 }
 
 .table-container {
@@ -187,3 +188,65 @@ thead.tablebac {
 .table td {
   vertical-align: middle;
 }
+.table .form-select-sm {
+  min-width: 90px;
+}
+
+/* meetingStyles.css */
+
+/* Table Header Styling */
+.thead-color th {
+  background-color: #103A77 !important; /* Dark Blue */
+  color: white !important;
+}
+
+/* Action Button Styling */
+.edit-button {
+  border: 1px solid #2A72DE !important;
+  color: #2A72DE !important;
+}
+
+/* Open Modal Button */
+.open-modal-btn {
+  background-color: #2A72DE !important;
+  color: white !important;
+}
+
+/* Chip Styles */
+.chip-approved {
+  background-color: #4CAF50 !important; /* Green */
+  color: white !important;
+}
+
+.chip-pending {
+  background-color: #2196F3 !important; /* Blue */
+  color: white !important;
+}
+
+.chip-high {
+  background-color: #DE1C1C !important; /* Red */
+  color: white !important;
+}
+
+/* Modal Labels */
+.modal-label {
+  font-size: 16px;
+  line-height: 50px;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #1c48c3;
+}
+
+/* Table Row Hover */
+.MuiTableRow-root:hover {
+  background-color: #f0f8ff;
+}
+
+.action-buttons > * {
+  margin-right: 8px;
+}
+.action-buttons > *:last-child {
+  margin-right: 0;
+}
+
+

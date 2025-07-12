@@ -144,32 +144,35 @@ const MeetingList = () => {
                       </span>
                     </td>
                     <td>
-                      <div className="d-flex flex-column gap-1">
-                        <Link to={`/meeting_edit/${booking.id}`} className="btn btn-sm btn-outline-primary">
-                          ✏️ Edit
-                        </Link>
-                        <div className="input-group input-group-sm">
-                          <select
-                            className="form-select"
-                            value={getStatusValueForSelect(booking.id)}
-                            onChange={(e) => handleStatusChange(booking.id, e.target.value)}
-                          >
-                            <option value="">Status</option>
-                            <option value="0">Pending</option>
-                            <option value="1">Approved</option>
-                            <option value="2">Declined</option>
-                          </select>
-                          <button
-                            className="btn btn-success"
-                            onClick={() => {
-                              updateBookingStatus(booking.id);
-                              sendMail(booking.id);
-                            }}
-                          >
-                            ✅
-                          </button>
-                        </div>
+                     <div className="d-flex align-items-center action-buttons">
+
+
+                        
+                      <select
+                        className="form-select form-select-sm w-auto me-2"
+                        value={getStatusValueForSelect(booking.id)}
+                        onChange={(e) => handleStatusChange(booking.id, e.target.value)}
+                      >
+                        <option value="">Status</option>
+                        <option value="0">Pending</option>
+                        <option value="1">Approved</option>
+                        <option value="2">Declined</option>
+                      </select>
+                      <button
+                        className="btn btn-sm btn-success"
+                        onClick={() => {
+                          updateBookingStatus(booking.id);
+                          sendMail(booking.id);
+                        }}
+                      >
+                        ✅
+                      </button>
+                       <Link to={`/meeting_edit/${booking.id}`} className="btn btn-sm btn-outline-primary me-2">
+                        ✏️ 
+                      </Link>
+                      
                       </div>
+
                     </td>
                     <td>
                       {booking.mom_file ? (

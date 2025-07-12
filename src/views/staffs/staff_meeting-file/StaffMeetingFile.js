@@ -32,6 +32,7 @@ import Select from "@mui/material/Select";
 import Modal from "@mui/material/Modal";
 import DialogActions from "@mui/material/DialogActions";
 import { useAuthState } from "../../../Context/context";
+import "bootstrap/dist/css/bootstrap.min.css";
 
 const style = {
   position: "absolute",
