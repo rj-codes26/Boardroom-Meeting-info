@@ -1,10 +1,16 @@
 /* styles.css (Add this to your CSS file) */
 
+
 /* Styling for the table to be responsive */
 .table-responsive {
-    overflow-x: auto;
-    max-width: 100%;
-  }
+  overflow-x: auto;
+  width: 100%;
+  max-width: 1155px;
+}
+ 
+
+  
+
   
   /* Adjust the table layout for small screens */
   @media (max-width: 767px) {
