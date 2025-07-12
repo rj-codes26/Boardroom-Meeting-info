@@ -29,39 +29,66 @@ const MeetingCreate = () => {
  const userState = useAuthState();
   const user = userState.user;
   const user_id = user.id;
-  const createStaffMeetings = async (e) => {
-    e.preventDefault();
-    // console.log(name);
-    const userData = {
-      topic:topic,
-      user_id:user_id,
-      date:date,
-      end_time:end_time,
-      start_time:start_time,
-      priority:priority,
-      description:description
-    };
- 
-    await axios.post(Constants.API_PATH+'/bookings', userData).then(({data})=>{
-      // console.log('shdghsd');
+
+
+const createStaffMeetings = async (e) => {
+  e.preventDefault();
+
+  const userData = {
+    topic,
+    user_id,
+    date,
+    end_time,
+    start_time,
+    priority,
+    description
+  };
+
+  try {
+    const response = await axios.post(Constants.API_PATH + '/bookings', userData);
+    const createdBooking = response.data.booking;
+
+    Swal.fire({
+      icon: "success",
+      text: response.data.message || "Meeting created successfully!"
+    });
+
+    // ✅ Separate API call to send email
+    if (createdBooking?.id) {
+      console.log("sendmail")
+      await sendMail(createdBooking.id);
+    }
+
+    navigate('/staff_meeting_list');
+  } catch (error) {
+    if (error.response?.status === 422) {
+      setValidationError(error.response.data.errors);
+    } else {
       Swal.fire({
-        icon:"success",
-        text:data.message
-      })
-      navigate('/staff_meeting_list');
-     
-      //  navigate("/")
-    }).catch(({response})=>{
-      if(response.status===422){
-        setValidationError(response.data.errors)
-      }else{
-        Swal.fire({
-          text:response.data.message,
-          icon:"error"
-        })
-      }
-    })
+        icon: "error",
+        text: error.response?.data?.message || "Something went wrong!"
+      });
+    }
   }
+};
+
+// ✅ This is correct
+const sendMail = async (id) => {
+  try {
+    const { data } = await axios.get(Constants.API_PATH + '/send-mail/' + id);
+    Swal.fire({
+      icon: "info",
+      text: data.message || "Email sent successfully"
+    });
+  } catch (error) {
+    Swal.fire({
+      icon: "error",
+      text: error.response?.data?.message || "Failed to send email"
+    });
+  }
+};
+
+  
 
   return (
     <PageContainer title="Meeting List" description="This is Meeting List">

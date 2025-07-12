@@ -30,4 +30,18 @@
       text-align: center;
     }
   }
+
+
+  .css-2uq2du-MuiTableCell-root {
+
+    padding: 0px!important;
+  }
   
+  .table thead th {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table td {
+  vertical-align: middle;
+}
