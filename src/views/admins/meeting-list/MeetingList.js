@@ -6,8 +6,11 @@ import { Link } from "react-router-dom";
 import * as ObjectUtility from "../../utilities/ObjectUtility";
 import * as ArrayUtility from "../../utilities/ArrayUtility";
 import "bootstrap/dist/css/bootstrap.min.css";
+import PageContainer from "../../../components/container/PageContainer";
+import DashboardCard from "../../../components/shared/DashboardCard";
 import "./style.css";
 import { Button } from '@mui/material';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 const MeetingList = () => {
   const [page, setPage] = useState(0);
@@ -86,17 +89,24 @@ const MeetingList = () => {
   const paginatedBookings = bookings.slice(page * rowsPerPage, (page + 1) * rowsPerPage);
 
   return (
-    <div className="container-fluid mt-4 px-0">
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <h2 className="fw-bold">📋 Meeting List</h2>
-        <Link to="/meeting_create" className="btn btn-primary fw-semibold">
-          ➕ New Meeting
-        </Link>
-      </div>
+    <PageContainer title="Meeting List" description="This is Meeting List">
+      <DashboardCard>
+        <div className="container">
+          <div className="row mb-4">
+            <div className="col-md-4">
+              <h4>Meeting List</h4>
+            </div>
+            <div className="col-md-4"></div>
+            <div className="col-md-4">
+              <Link to="/meeting_create" className="btn btn-primary w-100">
+                New Meetings
+              </Link>
+            </div>
+          </div>
 
-      <div className="table-responsive shadow-sm rounded">
-        <table className="table table-bordered table-hover align-middle text-center">
-          <thead className="table-light sticky-top">
+      <div className="table-responsive table-container">
+            <table className="table custom-table">
+               <thead>
             <tr>
               <th>#</th>
               <th>Topic</th>
@@ -136,7 +146,7 @@ const MeetingList = () => {
                 </td>
                 <td>
                   <div className="d-flex flex-column gap-1">
-                    <Link to={`/meeting_edit/${booking.id}`} className="btn btn-sm btn-outline-primary">
+                    <Link to={`/meeting_edit/${booking.id}`} className="-sm btn-outline-primary">
                       ✏️ Edit
                     </Link>
                     <div className="input-group input-group-sm">
@@ -222,6 +232,8 @@ const MeetingList = () => {
         </div>
       </div>
     </div>
+    </DashboardCard>
+    </PageContainer>
   );
 };
 
