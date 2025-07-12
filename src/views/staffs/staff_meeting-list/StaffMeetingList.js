@@ -75,7 +75,7 @@ const MeetingList = () => {
           </div>
 
           <div className="table-responsive table-container">
-            <table className="table custom-table">
+            <table className="table custom-table striped bordered hover">
               <thead>
                 <tr>
                   <th>#</th>
