@@ -24,7 +24,7 @@ const Dashboard = Loadable(lazy(() => import('../views/dashboard/Dashboard')))
 const MeetingList = Loadable(lazy(() => import('../views/admins/meeting-list/MeetingList')));
 const MOMList = Loadable(lazy(() => import('../views/staffs/MomUpload')));
 const MeetingCreate = Loadable(lazy(() => import('../views/admins/meeting-list/MeetingCreate')));
-const MeetingFile = Loadable(lazy(() => import('../views/meeting-file/MeetingFile')));
+const MeetingFile = Loadable(lazy(() => import('../views/admins/meeting-file/MeetingFile')));
 const StaffDashboard = Loadable(lazy(() => import('../views/staffs/dashboard/StaffDashboard')))
 const StaffMeetingList = Loadable(lazy(() => import('../views/staffs/staff_meeting-list/StaffMeetingList')));
 const StaffMeetingCreate = Loadable(lazy(() => import('../views/staffs/staff_meeting-list/StaffMeetingCreate')));
