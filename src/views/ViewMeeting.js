@@ -7,7 +7,7 @@ import {
   Box,
   Button,
   Container,
-  GlobalStyles
+  GlobalStyles,
 } from '@mui/material';
 import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
@@ -25,7 +25,8 @@ const SalesOverview = () => {
       try {
         const response = await fetch(`${Constants.API_PATH}/bookings`);
         const data = await response.json();
-        setMeetings(data);
+        console.log('Meetings:', data); // Debug log
+        setMeetings(data || []);
       } catch (error) {
         console.error('Error fetching meetings:', error);
       } finally {
@@ -36,12 +37,12 @@ const SalesOverview = () => {
   }, []);
 
   const eventList = meetings.map((meeting) => ({
-    title: `${meeting.topic} (${meeting.start_time} - ${meeting.end_time})`,
-    start: meeting.date,
+    title: `${meeting.topic || 'Untitled'} (${meeting.start_time || ''} - ${meeting.end_time || ''})`,
+    start: meeting.date, // Make sure it's like "2025-07-14" or valid ISO string
     extendedProps: {
-      host: meeting.host_name,
-      priority: meeting.priority
-    }
+      host: meeting.host_name || 'N/A',
+      priority: meeting.priority || 'Low',
+    },
   }));
 
   const handleEventClick = (info) => {
@@ -61,7 +62,7 @@ const SalesOverview = () => {
           border: '10px solid #0c54a0',
           marginTop: '20px',
           height: '600px',
-          width: '1000px'
+          width: '1000px',
         }}
       >
         <Typography
@@ -70,7 +71,7 @@ const SalesOverview = () => {
           gutterBottom
           style={{ color: '#0c54a0', fontWeight: 'bold' }}
         >
-          MEETING CALENDER
+          MEETING CALENDAR
         </Typography>
 
         <GlobalStyles
@@ -80,8 +81,8 @@ const SalesOverview = () => {
               marginBottom: '12px',
               paddingRight: '150px',
               fontSize: '1.5rem',
-              color: '#333'
-            }
+              color: '#333',
+            },
           }}
         />
 
@@ -105,7 +106,7 @@ const SalesOverview = () => {
                     color: '#fff',
                     borderRadius: '4px',
                     padding: '1px 4px',
-                    fontSize: '12px'
+                    fontSize: '12px',
                   }}
                 >
                   {arg.event.title}
@@ -114,7 +115,7 @@ const SalesOverview = () => {
               headerToolbar={{
                 left: 'prev,next today',
                 center: 'title',
-                right: ''
+                right: '',
               }}
             />
           </div>
@@ -129,7 +130,7 @@ const SalesOverview = () => {
               mx: 'auto',
               mt: 10,
               borderRadius: 3,
-              boxShadow: '0px 10px 20px rgba(0,0,0,0)'
+              boxShadow: '0px 10px 20px rgba(0,0,0,0.1)',
             }}
           >
             <Typography
@@ -151,8 +152,7 @@ const SalesOverview = () => {
                   <strong>Host:</strong> {selectedEvent.extendedProps.host}
                 </Typography>
                 <Typography>
-                  <strong>Priority:</strong>{' '}
-                  {selectedEvent.extendedProps.priority}
+                  <strong>Priority:</strong> {selectedEvent.extendedProps.priority}
                 </Typography>
                 <Button
                   variant="contained"
@@ -161,7 +161,7 @@ const SalesOverview = () => {
                     backgroundColor: '#0c54a0',
                     '&:hover': { backgroundColor: '#083a6b' },
                     textTransform: 'none',
-                    borderRadius: 2
+                    borderRadius: 2,
                   }}
                   onClick={() => setOpenModal(false)}
                 >

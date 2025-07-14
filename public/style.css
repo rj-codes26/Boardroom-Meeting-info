@@ -237,7 +237,7 @@ thead.tablebac {
   color: #1c48c3;
 }
 
-/* Table Row Hover */
+
 .MuiTableRow-root:hover {
   background-color: #f0f8ff;
 }
@@ -248,5 +248,152 @@ thead.tablebac {
 .action-buttons > *:last-child {
   margin-right: 0;
 }
+/* MeetingList.css */
 
+/* Table header */
+.tablebac {
+  background-color: #0056b3;
+  color: white;
+}
+
+/* Custom table rows */
+.custom-table {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Table row hover */
+.custom-table tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Aligning action buttons */
+.action-buttons > * {
+  margin-right: 4px;
+}
+
+/* Buttons */
+.btn-success {
+  background-color: #198754;
+  border-color: #198754;
+}
+
+.btn-outline-primary {
+  border-color: #0d6efd;
+  color: #0d6efd;
+}
+
+.btn-outline-primary:hover {
+  background-color: #0d6efd;
+  color: white;
+}
+
+select.form-select-sm {
+  min-width: 100px;
+}
+
+/* MoM Upload styling */
+.text-success.fw-bold {
+  font-weight: 600;
+  color: #28a745 !important;
+}
+
+.btn-upload {
+  background-color: #0d6efd;
+  color: white;
+  padding: 2px 8px;
+  font-size: 13px;
+  border-radius: 5px;
+}
+
+/* Pagination Buttons */
+.btn-outline-secondary {
+  border-radius: 20px;
+  padding: 4px 12px;
+}
+
+/* Status Badges */
+.badge {
+  font-size: 0.75rem;
+  padding: 0.4em 0.6em;
+  border-radius: 0.4rem;
+}
+
+h4 {
+  font-weight: 700;
+  color: #1c48c3;
+}
+
+button.MuiButton-containedPrimary {
+  background-color: #1c48c3;
+  color: white;
+  font-weight: 500;
+}
+
+button.MuiButton-containedPrimary:hover {
+  background-color: #163a9f;
+}
+
+label.MuiInputLabel-root {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.MuiPaper-root {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+thead.thead-color {
+  background-color: #0d6efd;
+}
+
+thead .thead-padding th {
+  color: white;
+  font-weight: 600;
+  padding: 12px 16px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.MuiTableBody-root td {
+  padding: 12px 16px;
+  vertical-align: middle;
+}
+
+iframe {
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  margin-top: 5px;
+}
+
+button.MuiButton-outlinedPrimary {
+  color: #1c48c3;
+  border-color: #1c48c3;
+  font-weight: 500;
+}
+
+button.MuiButton-outlinedPrimary:hover {
+  background-color: #1c48c3;
+  color: white;
+}
+
+.MuiChip-root {
+  font-weight: 500;
+  color: #1c48c3;
+}
+
+.MuiTablePagination-root {
+  font-size: 13px;
+}
+
+.MuiSelect-select {
+  min-height: 40px;
+  padding: 10px;
+}
 
