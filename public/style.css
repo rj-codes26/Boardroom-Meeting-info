@@ -12,7 +12,7 @@
 }
 
 .custom-table td {
-  font-size: 14px;
+  font-size: 12px;
 }
 
 .badge-priority {
@@ -248,5 +248,9 @@ thead.tablebac {
 .action-buttons > *:last-child {
   margin-right: 0;
 }
+th {
+    font-size: 11px;
+}
+
 
 

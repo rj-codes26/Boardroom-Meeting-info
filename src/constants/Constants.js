@@ -1,5 +1,7 @@
 
-    export const ROOT_URL = 'http://3.108.66.9';
+    // export const ROOT_URL = 'http://3.108.66.9';
+    export const ROOT_URL = 'http://35.154.18.182';
+    
   //  export const ROOT_URL = 'http://localhost:8000';
  export const API_PATH = ROOT_URL + '/api';
 

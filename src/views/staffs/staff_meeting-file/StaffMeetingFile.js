@@ -54,11 +54,13 @@ const MeetingFileUpload = () => {
   const handleOpen = () => setOpen(true);
   const [selectedFile, setSelectedFile] = useState(null);
   const [booking_id, setBookingId] = useState(null);
+   const [mom_id, setMomId] = useState(null);
   const [editFileState,setEditFileState] = useState({});
   const [, setValidationError] = useState({});
   const userWithToken = ApiService.checkLogin();
   console.log("User fetched -", userWithToken);
   const [bookings, setBookings] = useState([]);
+  const [moms, setMoms] = useState([]);
   //const [edits, setEditGetFile] = useState([]);
   const [files, setGetFile] = useState([]);
 
@@ -69,6 +71,7 @@ const MeetingFileUpload = () => {
   useEffect(() => {
     fetchGetFile();
     fetchBookings();
+    fetchMOMs();
     //fetchEditGetFile();
   }, []);
 
@@ -164,6 +167,16 @@ const MeetingFileUpload = () => {
       console.error("Error fetching bookings:", error);
     }
   };
+  const fetchMOMs = async () => {
+    try {
+      const response = await axios.get(
+        `${Constants.API_PATH}/mom_by_user_id/${user_id}`
+      );
+      setMoms(response.data);
+    } catch (error) {
+      console.error("Error fetching bookings:", error);
+    }
+  };
 
   const fetchGetFile = async () => {
     try {
@@ -174,7 +187,7 @@ const MeetingFileUpload = () => {
       setGetFile(response.data);
       if (response.status === 200) {
         // const pptFilePath = response.data.file;
-        // const pptFileUrl = `http://3.108.66.9/storage/uploadedFiles/${pptFilePath}`;
+        // const pptFileUrl = `http://35.154.18.182/storage/uploadedFiles/${pptFilePath}`;
         // setPptUrl(pptFileUrl);
       } else {
         console.error("Error fetching the PowerPoint file.");
@@ -192,7 +205,7 @@ const MeetingFileUpload = () => {
   //    // setEditGetFile(response.data);
   //     if (response.status === 200) {
   //       // const pptFilePath = response.data.file;
-  //       // const pptFileUrl = `http://3.108.66.9/storage/uploadedFiles/${pptFilePath}`;
+  //       // const pptFileUrl = `http://35.154.18.182/storage/uploadedFiles/${pptFilePath}`;
   //       // setPptUrl(pptFileUrl);
   //     } else {
   //       console.error("Error fetching the PowerPoint file.");
@@ -201,50 +214,46 @@ const MeetingFileUpload = () => {
   //     console.error("Error fetching the PowerPoint file:", error);
   //   }
   // };
+const handleSubmit = async (event) => {
+  event.preventDefault();
+  const formData = new FormData();
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    console.log("asasa", selectedFile);
-    const userData = {
-      // user_id:user_id,
-      selectedFile: selectedFile,
-      user_id: user_id,
-      booking_id: booking_id,
-    };
-    console.log("Form", userData);
-    try {
-      const response = await axios.post(
-        Constants.API_PATH + "/save-file",
-        userData,
-        {
-          headers: { "Content-Type": "multipart/form-data" },
-        }
-      );
-      Swal.fire({
-        icon: "success",
-        text: response.data.message,
-      });
+  for (let i = 0; i < selectedFile.length; i++) {
+    formData.append("selectedFile[]", selectedFile[i]); // ✅ corrected name
+  }
 
-      // Close the modal after successful upload
-      fetchGetFile();
-      handleClose();
-    } catch (error) {
-      if (error.response && error.response.status === 422) {
-        setValidationError(error.response.data.errors);
-      } else {
-        Swal.fire({
-          text: error.response
-            ? error.response.data.message
-            : "An error occurred while uploading the file.",
-          icon: "error",
-        });
+  formData.append("user_id", user_id);
+  formData.append("booking_id", booking_id);
+  formData.append("mom_id", mom_id); // if you are storing mom_id too
+
+  try {
+    await axios.post(
+      `${Constants.API_PATH}/save-file`,
+      formData,
+      {
+        headers: { "Content-Type": "multipart/form-data" },
       }
+    );
+    Swal.fire({ icon: "success", text: "File uploaded successfully!" });
+    fetchGetFile();
+    handleClose();
+  } catch (error) {
+    if (error.response && error.response.status === 422) {
+      setValidationError(error.response.data.errors);
+    } else {
+      Swal.fire({
+        text: error.response?.data?.message || "Upload failed.",
+        icon: "error",
+      });
     }
-  };
+  }
+};
+
 
   const handleFileSelect = (event) => {
     // console.log("hh",event.target.files[0])
-    setSelectedFile(event.target.files[0]);
+    setSelectedFile(event.target.files); 
+    // setSelectedFile(event.target.files[0]);
   };
 
   const handleClose = () => {
@@ -308,8 +317,9 @@ const MeetingFileUpload = () => {
                       File
                     </InputLabel>
                     <Form onSubmit={handleSubmit}>
-                      <CustomTextField
+                     <CustomTextField
                         type="file"
+                        inputProps={{ multiple: true }}
                         onChange={handleFileSelect}
                       />
 
@@ -335,6 +345,32 @@ const MeetingFileUpload = () => {
                             <MenuItem key={booking.id} value={booking.id}>
                               {booking.topic} | {booking.date} |{" "}
                               {booking.users.name}
+                            </MenuItem>
+                          ))}
+                        </Select>
+                         </FormGroup>
+                         <FormGroup controlId="Status">
+                        <InputLabel
+                          style={{
+                            fontSize: "16px",
+                            lineHeight: "50px",
+                            textTransform: "uppercase",
+                            fontWeight: "600",
+                            color: "#1c48c3",
+                          }}
+                        >
+                          MOM Record
+                        </InputLabel>
+                         <Select
+                          name="{mom_id}"
+                          onChange={(event) => {
+                           setMomId(event.target.value);
+                          }}
+                        >
+                          {moms.map((mom) => (
+                            <MenuItem key={mom.id} value={mom.id}>
+                              {mom.topic} | {mom.date} |{" "}
+                              {mom.users.name}
                             </MenuItem>
                           ))}
                         </Select>
