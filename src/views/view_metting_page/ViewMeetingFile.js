@@ -301,79 +301,20 @@
 // export default App;
 
 // ViewFilePage.js
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
-  Box, Tabs, Tab, Typography, Button, InputLabel, MenuItem, Select, FormControl
+  Box, Tabs, Tab, Typography, Button, InputLabel
 } from '@mui/material';
-import * as XLSX from 'xlsx';
 import axios from 'axios';
 import PageContainer from '../../components/container/PageContainer';
 import CustomTextField from '../../components/forms/theme-elements/CustomTextField';
 import * as Constants from '../../constants/Constants';
 import './App.css';
+import ExcelPreview from './ExcelPreview';
+// import PptPreview from './PptPreview';
 
 const getFileUrl = (filePath) => `http://35.154.18.182/storage/uploadedFiles/${filePath}`;
 const getFileExtension = (filename) => filename?.split('.').pop().toLowerCase();
-
-const ExcelPreview = ({ fileUrl }) => {
-  const [workbook, setWorkbook] = useState(null);
-  const [selectedSheet, setSelectedSheet] = useState('');
-  const [sheetData, setSheetData] = useState([]);
-
-  useEffect(() => {
-    const loadExcel = async () => {
-      try {
-        const response = await fetch(fileUrl);
-        const buffer = await response.arrayBuffer();
-        const wb = XLSX.read(buffer, { type: 'array' });
-        setWorkbook(wb);
-        const firstSheet = wb.SheetNames[0];
-        setSelectedSheet(firstSheet);
-        setSheetData(XLSX.utils.sheet_to_json(wb.Sheets[firstSheet], { header: 1 }));
-      } catch (err) {
-        console.error('Failed to read Excel:', err);
-      }
-    };
-    loadExcel();
-  }, [fileUrl]);
-
-  const handleSheetChange = (e) => {
-    const sheet = e.target.value;
-    setSelectedSheet(sheet);
-    setSheetData(XLSX.utils.sheet_to_json(workbook.Sheets[sheet], { header: 1 }));
-  };
-
-  if (!workbook || sheetData.length === 0) return <Typography>Loading Excel preview...</Typography>;
-
-  return (
-    <div style={{ overflowX: 'auto', maxHeight: '500px' }}>
-      <FormControl fullWidth margin="normal">
-        <InputLabel>Select Sheet</InputLabel>
-        <Select value={selectedSheet} onChange={handleSheetChange}>
-          {workbook.SheetNames.map((name) => (
-            <MenuItem key={name} value={name}>{name}</MenuItem>
-          ))}
-        </Select>
-      </FormControl>
-
-      <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-        <tbody>
-          {sheetData.map((row, i) => (
-            <tr key={i}>
-              {row.map((cell, j) => (
-                <td key={j} style={{
-                  border: '1px solid #ccc', padding: 6, textAlign: 'left', fontSize: 14
-                }}>
-                  {cell || ''}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-};
 
 const ViewFilePage = () => {
   const [showPopup, setShowPopup] = useState(true);
@@ -403,108 +344,105 @@ const ViewFilePage = () => {
     }
   };
 
- const categorizeFiles = () => {
-  const types = { pdf: [], doc: [], xlsx: [], ppt: [], mom: [], other: [] };
-  files.forEach(file => {
-    const ext = getFileExtension(file.file);
-    const name = file.file.toLowerCase();
+  const categorizeFiles = () => {
+    const types = { pdf: [], doc: [], xlsx: [], ppt: [], mom: [], other: [] };
+    files.forEach(file => {
+      const ext = getFileExtension(file.file);
+      const name = file.file.toLowerCase();
 
-    if (ext === 'pdf') types.pdf.push(file);
-    else if (['doc', 'docx'].includes(ext)) types.doc.push(file);
-    else if (['xls', 'xlsx'].includes(ext)) types.xlsx.push(file);
-    else if (['ppt', 'pptx'].includes(ext)) types.ppt.push(file);
-    else if (name.includes('mom')) types.mom.push(file); // handles files like mom.docx or mom.pdf
-    else types.other.push(file);
-  });
-  return types;
-};
-
-
-  // const renderFile = (file) => {
-  //   const url = getFileUrl(file.file);
-  //   const ext = getFileExtension(file.file);
-
-  //   if (['pdf', 'doc', 'docx', 'ppt', 'pptx'].includes(ext)) {
-  //     return (
-  //       <iframe
-  //         key={file.id}
-  //         src={`https://docs.google.com/gview?url=${url}&embedded=true`}
-  //         width="100%" height="600px"
-  //         frameBorder="0"
-  //         title={file.file}
-  //       />
-  //     );
-  //   }
-
-  //   if (['xls', 'xlsx'].includes(ext)) {
-  //     return (
-  //       <Box key={file.id} sx={{ mb: 4 }}>
-  //         <Typography variant="subtitle1">{file.file}</Typography>
-  //         <ExcelPreview fileUrl={url} />
-  //       </Box>
-  //     );
-  //   }
-
-  //   return (
-  //     <Typography key={file.id} sx={{ color: 'red', my: 2 }}>
-  //       No preview available. <a href={url} target="_blank" rel="noreferrer">Download</a>
-  //     </Typography>
-  //   );
-  // };
+      if (ext === 'pdf') types.pdf.push(file);
+      else if (['doc', 'docx'].includes(ext)) types.doc.push(file);
+      else if (['xls', 'xlsx'].includes(ext)) types.xlsx.push(file);
+      else if (['ppt', 'pptx'].includes(ext)) types.ppt.push(file);
+      else if (name.includes('mom')) types.mom.push(file);
+      else types.other.push(file);
+    });
+    return types;
+  };
 
   const renderFile = (file) => {
-  const url = getFileUrl(file.file);
-  const ext = getFileExtension(file.file);
+    const url = getFileUrl(file.file);
+    const ext = getFileExtension(file.file);
 
-  // Use Google Viewer for PDFs
-  if (ext === 'pdf') {
-    return (
-      <Box key={file.id} sx={{ mb: 4 }}>
-        <Typography variant="subtitle1">{file.file}</Typography>
-        <iframe
-          src={`https://docs.google.com/gview?url=${encodeURIComponent(url)}&embedded=true`}
-          width="100%"
-          height="600px"
-          frameBorder="0"
-          title={file.file}
-        />
-      </Box>
-    );
-  }
+    if (ext === 'pdf') {
+      return (
+        <Box key={file.id} sx={{ mb: 4 }}>
+          <Typography variant="subtitle1">{file.file}</Typography>
+          <iframe
+            src={`https://docs.google.com/gview?url=${encodeURIComponent(url)}&embedded=true`}
+            width="100%"
+            height="600px"
+            frameBorder="0"
+            title={file.file}
+          />
+        </Box>
+      );
+    }
 
-  // Use Microsoft Office Viewer for DOC, PPT, XLSX
-  if (['doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx'].includes(ext)) {
-    return (
-      <Box key={file.id} sx={{ mb: 4 }}>
-        <Typography variant="subtitle1">{file.file}</Typography>
-        <iframe
-          src={`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(url)}`}
-          width="100%"
-          height="600px"
-          frameBorder="0"
-          title={file.file}
-        />
-      </Box>
-    );
-  }
-
-  // If Microsoft viewer fails, fallback ExcelPreview (for XLSX only)
-  if (['xls', 'xlsx'].includes(ext)) {
-    return (
-      <Box key={file.id} sx={{ mb: 4 }}>
-        <Typography variant="subtitle1">{file.file}</Typography>
-        <ExcelPreview fileUrl={url} />
-      </Box>
-    );
-  }
-
-  // Fallback download option
+    if (['doc', 'docx'].includes(ext)) {
+      return (
+        <Box key={file.id} sx={{ mb: 4 }}>
+          <Typography variant="subtitle1">{file.file}</Typography>
+          <iframe
+            src={`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(url)}`}
+            width="100%"
+            height="600px"
+            frameBorder="0"
+            title={file.file}
+          />
+        </Box>
+      );
+    }
+ if (['ppt', 'pptx'].includes(ext)) {
+ 
   return (
-    <Typography key={file.id} sx={{ color: 'red', my: 2 }}>
-      No preview available. <a href={url} target="_blank" rel="noreferrer">Download</a>
-    </Typography>
+    <Box key={file.id} sx={{ mb: 4 }}>
+      <Typography variant="subtitle1">{file.file}</Typography>
+      <iframe
+        
+          src={`https://docs.google.com/gview?url=${url}&embedded=true`}
+          width="100%"
+          height="600px"
+          frameBorder="0"
+          title={file.file}
+          
+        />
+    </Box>
   );
-};
+}
+
+// if (['ppt', 'pptx'].includes(ext)) {
+//   return (
+//     <Box key={file.id} sx={{ mb: 4 }}>
+//       <Typography variant="subtitle1">{file.file}</Typography>
+//       <iframe
+//         src={`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(url)}`}
+//         width="100%"
+//         height="600px"
+//         frameBorder="0"
+//         title={file.file}
+//       />
+//     </Box>
+//   );
+// }
+
+
+
+    if (['xls', 'xlsx'].includes(ext)) {
+      return (
+        <Box key={file.id} sx={{ mb: 4 }}>
+          <Typography variant="subtitle1">{file.file}</Typography>
+          <ExcelPreview fileUrl={url} />
+        </Box>
+      );
+    }
+
+    return (
+      <Typography key={file.id} sx={{ color: 'red', my: 2 }}>
+        ❌ Cannot preview {ext.toUpperCase()}. <a href={url} target="_blank" rel="noreferrer">Download</a>
+      </Typography>
+    );
+  };
 
   const fileTypes = categorizeFiles();
 
@@ -531,21 +469,20 @@ const ViewFilePage = () => {
       {!showPopup && (
         <PageContainer title="File Viewer" description="Preview your files by type">
           <Box sx={{ backgroundColor: '#fff', padding: 3 }}>
-           <Tabs
-  value={selectedTab}
-  onChange={(e, val) => setSelectedTab(val)}
-  variant="scrollable"
-  scrollButtons="auto"
-  sx={{ mb: 2 }}
->
-  <Tab label={`PDF (${fileTypes.pdf.length})`} value="pdf" />
-  <Tab label={`DOC (${fileTypes.doc.length})`} value="doc" />
-  <Tab label={`XLSX (${fileTypes.xlsx.length})`} value="xlsx" />
-  <Tab label={`PPT (${fileTypes.ppt.length})`} value="ppt" />
-  <Tab label={`MOM (${fileTypes.mom.length})`} value="mom" />
-  <Tab label={`Other (${fileTypes.other.length})`} value="other" />
-</Tabs>
-
+            <Tabs
+              value={selectedTab}
+              onChange={(e, val) => setSelectedTab(val)}
+              variant="scrollable"
+              scrollButtons="auto"
+              sx={{ mb: 2 }}
+            >
+              <Tab label={`PDF (${fileTypes.pdf.length})`} value="pdf" />
+              <Tab label={`DOC (${fileTypes.doc.length})`} value="doc" />
+              <Tab label={`XLSX (${fileTypes.xlsx.length})`} value="xlsx" />
+              <Tab label={`PPT (${fileTypes.ppt.length})`} value="ppt" />
+              <Tab label={`MOM (${fileTypes.mom.length})`} value="mom" />
+              <Tab label={`Other (${fileTypes.other.length})`} value="other" />
+            </Tabs>
 
             {fileTypes[selectedTab]?.length > 0 ? (
               fileTypes[selectedTab].map(renderFile)

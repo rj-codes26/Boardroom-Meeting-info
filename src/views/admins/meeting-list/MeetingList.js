@@ -33,6 +33,7 @@ const MeetingList = () => {
   const updateBookingStatus = async (id) => {
     try {
       const userData = { status: ObjectUtility.getValueForKey(bookingStatus, id) };
+      console.log(userData)
       const response = await axios.patch(`${Constants.API_PATH}/bookings/${id}`, userData);
       Swal.fire({ icon: "success", text: response.data.message });
       fetchBookings();
