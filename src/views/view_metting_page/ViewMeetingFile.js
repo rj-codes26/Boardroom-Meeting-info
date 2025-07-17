@@ -649,24 +649,26 @@ const ViewFilePage = () => {
     const url = getFileUrl(file.file);
     const ext = getFileExtension(file.file);
 
-    if (ext === 'pdf') {
-      return (
-        <Box key={file.id + (file.isBookingMom ? '-mom' : '')} sx={{ mb: 4 }}>
-          <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
-            {file.isBookingMom
-              ? `Meeting MOM: ${file.bookings?.topic} (${file.bookings?.host_name})`
-              : file.file}
-          </Typography>
-          <iframe
-            src={url}
-            width="100%"
-            height="600px"
-            frameBorder="0"
-            title={file.file}
-          />
-        </Box>
-      );
-    }
+   if (ext === 'pdf') {
+  return (
+    <Box key={file.id + (file.isBookingMom ? '-mom' : '')} sx={{ mb: 4 }}>
+      <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+        {file.isBookingMom
+          ? `Meeting MOM: ${file.bookings?.topic} (${file.bookings?.host_name})`
+          : file.file}
+      </Typography>
+      <iframe
+        src={`https://docs.google.com/gview?url=${encodeURIComponent(url)}&embedded=true`}
+        width="100%"
+        height="600px"
+        frameBorder="0"
+        title={file.file}
+        allowFullScreen
+      />
+    </Box>
+  );
+}
+
 
     if (['doc', 'docx'].includes(ext)) {
       return (
