@@ -43,7 +43,7 @@ const Header = () => {
               <Link to="/" style={buttonStyle}>Home</Link>
               <Link to="/ViewMeeting" style={buttonStyle}>View Meeting</Link>
                <Link to="/view_file" style={buttonStyle}>View File</Link>
-              <Link to="/view_mom" style={buttonStyle}>View MOM</Link>
+              {/* <Link to="/view_mom" style={buttonStyle}>View MOM</Link> */}
               <Link to="/auth/login" style={buttonStyle}>Login</Link>
             </Box>
           </Box>

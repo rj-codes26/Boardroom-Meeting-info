@@ -31,7 +31,7 @@ const PPTViewer = () => {
             }}
         />
       {/* <Document
-        file="http://3.108.66.9/storage/uploadedFiles/5b60a177-8d17-4c87-b9e7-c5ecc599b4c6.pdf" // Replace with the path to your PPT file
+        file="http://35.154.18.182/storage/uploadedFiles/5b60a177-8d17-4c87-b9e7-c5ecc599b4c6.pdf" // Replace with the path to your PPT file
         onLoadSuccess={onDocumentLoad}
       >
         <Page pageNumber={pageNumber} />

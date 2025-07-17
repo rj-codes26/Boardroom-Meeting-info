@@ -12,7 +12,7 @@
 }
 
 .custom-table td {
-  font-size: 14px;
+  font-size: 12px;
 }
 
 .badge-priority {
@@ -248,7 +248,14 @@ thead.tablebac {
 .action-buttons > *:last-child {
   margin-right: 0;
 }
+<<<<<<< HEAD
 /* MeetingList.css */
+=======
+th {
+    font-size: 11px;
+}
+
+>>>>>>> dafbcbc639bf6c98b86583ff612585fec83d7eb2
 
 /* Table header */
 .tablebac {

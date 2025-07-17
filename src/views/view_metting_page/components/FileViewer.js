@@ -4,7 +4,8 @@ import PdfViewer from './PdfViewers';
 import DocViewer from './DocViewer';
 import PptViewer from './PptViewer';
 import ImageViewer from './ImageViewer';
-import RemarkSection from './RemarkSection';
+// import RemarkSection from './RemarkSection';
+import MomViewer from './RemarkSection';
 
 const FileViewer = () => {
   const [value, setValue] = useState(0);
@@ -52,7 +53,7 @@ const FileViewer = () => {
         <Tab label="DOC/DOCX" sx={{ fontWeight: 600, color: '#000' }} />
         <Tab label="PPT/PPTX" sx={{ fontWeight: 600, color: '#000' }} />
         <Tab label="Image" sx={{ fontWeight: 600, color: '#000' }} />
-        <Tab label="Remark" sx={{ fontWeight: 600, color: '#000' }} />
+        <Tab label="Last Minute Of Metting(Mom)" sx={{ fontWeight: 600, color: '#000' }} />
       </Tabs>
 
       <Box sx={{ p: 2 }}>
@@ -60,7 +61,8 @@ const FileViewer = () => {
         {value === 1 && <DocViewer />}
         {value === 2 && <PptViewer />}
         {value === 3 && <ImageViewer />}
-        {value === 4 && <RemarkSection />}
+        {value === 3 && <MomViewer />}
+        {/* {value === 4 && <RemarkSection />} */}
       </Box>
     </Box>
   );
