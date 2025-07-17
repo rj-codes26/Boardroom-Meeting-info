@@ -404,3 +404,6 @@ button.MuiButton-outlinedPrimary:hover {
   padding: 10px;
 }
 
+.MuiTabs-flexContainer.css-heg063-MuiTabs-flexContainer {
+    justify-content: center;
+}
