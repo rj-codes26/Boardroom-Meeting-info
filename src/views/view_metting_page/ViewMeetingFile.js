@@ -311,6 +311,12 @@ import CustomTextField from '../../components/forms/theme-elements/CustomTextFie
 import * as Constants from '../../constants/Constants';
 import './App.css';
 import ExcelPreview from './ExcelPreview';
+import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
+import DescriptionIcon from '@mui/icons-material/Description';
+import TableChartIcon from '@mui/icons-material/TableChart';
+import SlideshowIcon from '@mui/icons-material/Slideshow';
+import FolderSharedIcon from '@mui/icons-material/FolderShared';
+import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile'
 // import PptPreview from './PptPreview';
 
 const getFileUrl = (filePath) => `http://35.154.18.182/storage/uploadedFiles/${filePath}`;
@@ -447,7 +453,7 @@ const ViewFilePage = () => {
   const fileTypes = categorizeFiles();
 
   return (
-    <div className={`App ${showPopup ? 'blur-background' : ''}`}>
+    <div className={`App ${showPopup ? 'blur-background container' : ''}`} style={{width:"100%!important"}}>
       {showPopup && (
         <div className="popup">
           <form onSubmit={handleSubmit}>
@@ -469,7 +475,7 @@ const ViewFilePage = () => {
       {!showPopup && (
         <PageContainer title="File Viewer" description="Preview your files by type">
           <Box sx={{ backgroundColor: '#fff', padding: 3 }}>
-            <Tabs
+            {/* <Tabs
               value={selectedTab}
               onChange={(e, val) => setSelectedTab(val)}
               variant="scrollable"
@@ -482,7 +488,52 @@ const ViewFilePage = () => {
               <Tab label={`PPT (${fileTypes.ppt.length})`} value="ppt" />
               <Tab label={`MOM (${fileTypes.mom.length})`} value="mom" />
               <Tab label={`Other (${fileTypes.other.length})`} value="other" />
-            </Tabs>
+            </Tabs> */}
+            <Tabs
+  value={selectedTab}
+  onChange={(e, val) => setSelectedTab(val)}
+  variant="scrollable"
+  scrollButtons="auto"
+  sx={{
+    mb: 3,
+    backgroundColor: '#f1f5f9',
+    borderRadius: 2,
+    padding: '6px 8px',
+    boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
+    '& .MuiTab-root': {
+      textTransform: 'none',
+      minWidth: 140,
+      fontWeight: 'bold',
+      fontSize: 14,
+      borderRadius: 2,
+      mx: 0.5,
+      color: '#555',
+      backgroundColor: '#fff',
+      transition: '0.3s',
+      '&:hover': {
+        backgroundColor: '#e0ecff',
+        color: '#1976d2',
+        boxShadow: 'inset 0 0 0 2px #1976d2',
+      }
+    },
+    '& .Mui-selected': {
+      backgroundColor: '#1976d2',
+      color: '#fff !important',
+      boxShadow: 'inset 0 0 0 2px #1565c0',
+    },
+    '& .MuiTabs-indicator': {
+      display: 'none'
+    }
+  }}
+>
+  <Tab icon={<PictureAsPdfIcon />} iconPosition="start" label={`PDF (${fileTypes.pdf.length})`} value="pdf" />
+  <Tab icon={<DescriptionIcon />} iconPosition="start" label={`DOC (${fileTypes.doc.length})`} value="doc" />
+  <Tab icon={<TableChartIcon />} iconPosition="start" label={`XLSX (${fileTypes.xlsx.length})`} value="xlsx" />
+  <Tab icon={<SlideshowIcon />} iconPosition="start" label={`PPT (${fileTypes.ppt.length})`} value="ppt" />
+  <Tab icon={<FolderSharedIcon />} iconPosition="start" label={`MOM (${fileTypes.mom.length})`} value="mom" />
+  <Tab icon={<InsertDriveFileIcon />} iconPosition="start" label={`Other (${fileTypes.other.length})`} value="other" />
+</Tabs>
+
 
             {fileTypes[selectedTab]?.length > 0 ? (
               fileTypes[selectedTab].map(renderFile)
