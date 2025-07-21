@@ -115,7 +115,7 @@ const StaffList = () => {
               
               </Grid>
               <Grid item xs={6}  lg={2}>
-              <Button color="primary" variant="contained" size="small" fullWidth component={Link} to="/staff_create">
+              <Button color="primary" variant="contained" size="small" fullWidth component={Link} to="/admin/staff_create">
               Add Staff
             </Button>
            

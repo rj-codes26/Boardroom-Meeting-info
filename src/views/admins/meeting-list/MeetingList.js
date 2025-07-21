@@ -98,7 +98,7 @@ const MeetingList = () => {
               <h4 className="fw-bold">📅 Meeting List</h4>
             </div>
             <div className="col-md-4 text-end">
-              <Link to="/meeting_create" className="btn btn-primary w-100">
+              <Link to="/admin/meeting_create" className="btn btn-primary w-100">
                 + New Meeting
               </Link>
             </div>
