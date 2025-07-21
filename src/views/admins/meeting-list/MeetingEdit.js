@@ -67,7 +67,7 @@ const MeetingEdit = () => {
         icon: "success",
         text: response.data.message
       });
-      navigate('/meeting_list');
+      navigate('/admin/meeting_list');
     } catch (error) {
       if (error.response && error.response.status === 422) {
         setValidationError(error.response.data.errors);

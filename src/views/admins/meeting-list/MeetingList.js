@@ -92,7 +92,7 @@ const MeetingList = () => {
   return (
     <PageContainer title="Meeting List" description="Manage scheduled meetings.">
       <DashboardCard>
-        <div className="container-fluid">
+        {/* <div className="container-fluid"> */}
           <div className="row mb-3">
             <div className="col-md-8">
               <h4 className="fw-bold">📅 Meeting List</h4>
@@ -104,9 +104,8 @@ const MeetingList = () => {
             </div>
           </div>
 
-          <div className="table-responsive table-container">
-            <table className="table custom-table striped bordered hover">
-              <thead className="tablebac">
+            <table className="table table-bordered table-hover">
+              <thead className="tablebac thead-color">
                 <tr>
                   <th>#</th>
                   <th>Topic</th>
@@ -200,8 +199,7 @@ const MeetingList = () => {
                 ))}
               </tbody>
             </table>
-          </div>
-
+         
           <div className="d-flex justify-content-between align-items-center mt-3">
             <div>
               <select
@@ -234,7 +232,7 @@ const MeetingList = () => {
               </button>
             </div>
           </div>
-        </div>
+        {/* </div> */}
       </DashboardCard>
     </PageContainer>
   );

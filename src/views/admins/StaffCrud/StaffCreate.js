@@ -40,7 +40,7 @@ const StaffCreate = () => {
         icon:"success",
         text:data.message
       })
-      navigate('/staff_list');
+      navigate('/admin/staff_list');
      
       //  navigate("/")
     }).catch(({response})=>{

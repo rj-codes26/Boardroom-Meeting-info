@@ -58,7 +58,7 @@ const MeetingCreate = () => {
       icon: "success",
       text: response.data.message
     });
-    navigate('/meeting_list');
+    navigate('/admin/meeting_list');
     
   } catch (error) {
     setLoading(false);
