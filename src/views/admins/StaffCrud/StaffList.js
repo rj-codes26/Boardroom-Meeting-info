@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Typography, Button,Table,TableBody,TableHead,TableRow,TableContainer,Paper,FormGroup,FormControl,} from '@mui/material';
+import { Typography, Button,Table,TableBody,TableHead,TableRow,TableContainer,Paper,FormGroup,FormControl,Box} from '@mui/material';
 import TableCell, { tableCellClasses } from '@mui/material/TableCell';
 import axios from 'axios';
 import Swal from 'sweetalert2'
@@ -84,7 +84,7 @@ const StaffList = () => {
   return (
     <PageContainer title="Staff List" description="This is Staff List">
       <DashboardCard >
-      <Grid item xs={12} lg={12}>
+          {/* <Grid item xs={12} lg={12}>
             <Grid container spacing={3}>
               <Grid item xs={4}  lg={2}>
               <Typography variant="h4" mb={1}>Staff List</Typography> </Grid>
@@ -115,14 +115,71 @@ const StaffList = () => {
               
               </Grid>
               <Grid item xs={6}  lg={2}>
-              <Button color="primary" variant="contained" size="small" fullWidth component={Link} to="/admin/staff_create">
+              <Button color="primary" variant="contained" size="small" fullWidth component={Link} to="/staff_create">
               Add Staff
             </Button>
            
             
               </Grid>
             </Grid>
+          </Grid> */}
+          <Box sx={{ mb: 3 }}>
+          <Grid container spacing={2} alignItems="center" justifyContent="space-between">
+            <Grid item>
+              <Typography variant="h4" fontWeight="bold" sx={{ color: '#103177' }}>
+                Staff List
+              </Typography>
+            </Grid>
+
+            <Grid item>
+              <Grid container spacing={2} alignItems="center">
+                <Grid item>
+                  <Button
+                    variant="contained"
+                    color="success"
+                    size="small"
+                    component={Link}
+                    to={Constants.API_PATH + "/users/export"}
+                  >
+                    Export Teacher
+                  </Button>
+                </Grid>
+
+                <Grid item>
+                  <Form
+                    action={Constants.API_PATH + "/users/import"}
+                    method="post"
+                    encType="multipart/form-data"
+                    style={{ display: "flex", alignItems: "center", gap: "8px" }}
+                  >
+                    <Form.Label style={{ marginBottom: 0 }}>Upload File</Form.Label>
+                    <input
+                      type="file"
+                      name="file"
+                      accept=".xlsx"
+                      onChange={(e) => setFile(e.target.value)}
+                    />
+                    <Button variant="contained" color="primary" size="small" type="submit">
+                      Import
+                    </Button>
+                  </Form>
+                </Grid>
+
+                <Grid item>
+                  <Button
+                    color="primary"
+                    variant="contained"
+                    size="small"
+                    component={Link}
+                    to="/admin/staff_create"
+                  >
+                    Add Staff
+                  </Button>
+                </Grid>
+              </Grid>
+            </Grid>
           </Grid>
+        </Box>
           <br/>
       <Grid container spacing={2}>
           <Grid item xs={12}>
