@@ -248,14 +248,10 @@ thead.tablebac {
 .action-buttons > *:last-child {
   margin-right: 0;
 }
-<<<<<<< HEAD
-/* MeetingList.css */
-=======
 th {
     font-size: 11px;
 }
 
->>>>>>> dafbcbc639bf6c98b86583ff612585fec83d7eb2
 
 /* Table header */
 .tablebac {
@@ -406,4 +402,17 @@ button.MuiButton-outlinedPrimary:hover {
 
 .MuiTabs-flexContainer.css-heg063-MuiTabs-flexContainer {
     justify-content: center;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

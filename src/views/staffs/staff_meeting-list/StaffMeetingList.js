@@ -76,7 +76,8 @@ const MeetingList = () => {
 
           <div className="table-responsive table-container">
             <table className="table custom-table striped bordered hover">
-              <thead>
+              
+              <thead className="tablebac thead-color">
                 <tr>
                   <th>#</th>
                   <th>Date</th>
@@ -86,7 +87,7 @@ const MeetingList = () => {
                   <th>Purpose</th>
                   <th>Status</th>
                   <th>MoM Upload</th>
-                  <th>MoM Code</th>
+                  {/* <th>MoM Code</th> */}
                 </tr>
               </thead>
               <tbody>
@@ -112,13 +113,13 @@ const MeetingList = () => {
                         <MomUploadButton bookingId={booking.id} onUpload={handleMomUpload} />
                       )}
                     </td>
-                    <td>
+                    {/* <td>
                       {booking.mom_code ? (
                         <strong className="text-primary">{booking.mom_code}</strong>
                       ) : (
                         "-"
                       )}
-                    </td>
+                    </td> */}
                   </tr>
                 ))}
               </tbody>

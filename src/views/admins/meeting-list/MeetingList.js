@@ -30,18 +30,32 @@ const MeetingList = () => {
     }
   };
 
+  // const updateBookingStatus = async (id) => {
+  //   try {
+  //     const userData = { status: ObjectUtility.getValueForKey(bookingStatus, id) };
+  //     console.log(userData)
+  //     const response = await axios.patch(`${Constants.API_PATH}/bookings/${id}`, userData);
+  //     Swal.fire({ icon: "success", text: response.data.message });
+  //     fetchBookings();
+  //   } catch (error) {
+  //     const errMsg = error.response?.data?.message || "Failed to update status.";
+  //     Swal.fire({ icon: "error", text: errMsg });
+  //   }
+  // };
+
   const updateBookingStatus = async (id) => {
-    try {
-      const userData = { status: ObjectUtility.getValueForKey(bookingStatus, id) };
-      console.log(userData)
-      const response = await axios.patch(`${Constants.API_PATH}/bookings/${id}`, userData);
-      Swal.fire({ icon: "success", text: response.data.message });
-      fetchBookings();
-    } catch (error) {
-      const errMsg = error.response?.data?.message || "Failed to update status.";
-      Swal.fire({ icon: "error", text: errMsg });
-    }
-  };
+  try {
+    const userData = { status: ObjectUtility.getValueForKey(bookingStatus, id) };
+    const response = await axios.patch(`${Constants.API_PATH}/bookings/${id}`, userData);
+    Swal.fire({ icon: "success", text: response.data.message });
+    await fetchBookings();
+    return true; // ✅ Return success
+  } catch (error) {
+    Swal.fire({ icon: "error", text: error.response?.data?.message || "Failed to update status." });
+    return false;
+  }
+};
+
 
   const handleStatusChange = (bookingId, value) => {
     setBookingStatus(ObjectUtility.setKeyValue(bookingStatus, bookingId, value));
@@ -119,7 +133,7 @@ const MeetingList = () => {
                   <th>Status</th>
                   <th>Actions</th>
                   <th>MoM Upload</th>
-                  <th>MoM Code</th>
+                  {/* <th>MoM Code</th> */}
                 </tr>
               </thead>
               <tbody>
@@ -160,10 +174,11 @@ const MeetingList = () => {
                       </select>
                       <button
                         className="btn btn-sm btn-success"
-                        onClick={() => {
-                          updateBookingStatus(booking.id);
-                          sendMail(booking.id);
-                        }}
+                       onClick={async () => {
+                        await updateBookingStatus(booking.id); // ✅ Wait for status update to finish
+                        await sendMail(booking.id);            // ✅ Then send email with correct status
+                      }}
+
                       >
                         ✅
                       </button>
@@ -194,7 +209,7 @@ const MeetingList = () => {
                         </>
                       )}
                     </td>
-                    <td>{booking.mom_code ? <span className="text-primary fw-bold">{booking.mom_code}</span> : "-"}</td>
+                    {/* <td>{booking.mom_code ? <span className="text-primary fw-bold">{booking.mom_code}</span> : "-"}</td> */}
                   </tr>
                 ))}
               </tbody>

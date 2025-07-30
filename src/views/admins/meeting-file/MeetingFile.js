@@ -419,7 +419,7 @@ const MeetingFileUploadAdmin = () => {
           <Grid item xs={6}><Typography variant="h4">Meeting Files</Typography></Grid>
           <Grid item xs={6}><Button fullWidth variant="contained" onClick={handleOpen}>Upload New File</Button></Grid>
         </Grid>
-
+<br/>
         <Modal open={open} onClose={handleClose}>
           <Grid container>
             <Grid item xs={12}>
@@ -457,9 +457,9 @@ const MeetingFileUploadAdmin = () => {
         </Modal>
 
         <TableContainer component={Paper}>
-          <Table>
-            <TableHead>
-              <TableRow>
+          <Table className="table table-bordered table-hover">
+            <TableHead className="tablebac thead-color">
+              <TableRow >
                 <StyledTableCell>ID</StyledTableCell>
                 <StyledTableCell>User</StyledTableCell>
                 <StyledTableCell>Booking</StyledTableCell>

@@ -1,4 +1,303 @@
 
+// import React, { useEffect, useState } from "react";
+// import {
+//   InputLabel,
+//   Typography,
+//   Table,
+//   TableBody,
+//   TableHead,
+//   TableRow,
+//   Chip,
+//   TableContainer,
+//   Paper,
+//   Avatar,
+//   Button,
+//   Box,
+//   Grid,
+//   MenuItem,
+//   Select,
+//   Modal,
+ 
+// } from "@mui/material";
+// import TablePagination from "@mui/material/TablePagination";
+// import TableCell, { tableCellClasses } from "@mui/material/TableCell";
+// import { styled } from "@mui/material/styles";
+// import PageContainer from "../../../components/container/PageContainer";
+// import CustomTextField from "../../../components/forms/theme-elements/CustomTextField";
+// import DashboardCard from "../../../components/shared/DashboardCard";
+// import * as Constants from "../../../constants/Constants";
+// import axios from "axios";
+// import { toast, ToastContainer } from "react-toastify";
+// import "react-toastify/dist/ReactToastify.css";
+// import Form from "react-bootstrap/Form";
+// import { useAuthState } from "../../../Context/context";
+// import "bootstrap/dist/css/bootstrap.min.css";
+
+// const style = {
+//   position: "absolute",
+//   top: "50%",
+//   left: "50%",
+//   transform: "translate(-50%, -50%)",
+//   width: "90%",
+//   maxWidth: 400,
+//   bgcolor: "background.paper",
+//   border: "2px solid #000",
+//   boxShadow: 24,
+//   p: 4,
+// };
+
+// const StyledTableCell = styled(TableCell)(({ theme }) => ({
+//   [`&.${tableCellClasses.head}`]: {
+//     backgroundColor: theme.palette.common.black,
+//     color: theme.palette.common.white,
+//   },
+//   [`&.${tableCellClasses.body}`]: {
+//     fontSize: 14,
+//   },
+// }));
+
+// const StyledTableRow = styled(TableRow)(({ theme }) => ({
+//   "&:nth-of-type(odd)": {
+//     backgroundColor: theme.palette.action.hover,
+//   },
+//   "&:last-child td, &:last-child th": {
+//     border: 0,
+//   },
+// }));
+
+// const MeetingFileUpload = () => {
+//   const [open, setOpen] = useState(false);
+//   const [editOpen, setEditOpen] = useState(false);
+//   const [bookings, setBookings] = useState([]);
+//   const [moms, setMoms] = useState([]);
+//   const [files, setFiles] = useState([]);
+//   const [selectedFile, setSelectedFile] = useState(null);
+//   const [bookingId, setBookingId] = useState(null);
+//   const [momId, setMomId] = useState(null);
+//   const [editFileState, setEditFileState] = useState({});
+//   const [page, setPage] = useState(0);
+//   const [rowsPerPage, setRowsPerPage] = useState(10);
+
+//   const { user } = useAuthState();
+//   const userId = user.id;
+
+//   // const theme = useTheme();
+//   // const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+
+//   useEffect(() => {
+//     fetchBookings();
+//     fetchMoms();
+//     fetchFiles();
+//   }, []);
+
+//   const fetchBookings = async () => {
+//     const res = await axios.get(`${Constants.API_PATH}/bookings_by_user_id/${userId}`);
+//     setBookings(res.data);
+//   };
+
+//   const fetchMoms = async () => {
+//     const res = await axios.get(`${Constants.API_PATH}/mom_by_user_id/${userId}`);
+//     setMoms(res.data);
+//   };
+
+//   const fetchFiles = async () => {
+//     const res = await axios.get(`${Constants.API_PATH}/get_file_by_user_id/${userId}`);
+//     setFiles(res.data);
+//   };
+
+//   const isUploadAllowed = (meetingDate) => {
+//     if (!meetingDate) return true;
+//     const now = new Date();
+//     const meeting = new Date(meetingDate);
+//     const diffInHours = (meeting - now) / 3600000;
+//     return diffInHours > 48 && now < meeting;
+//   };
+
+//   const needsUploadReminder = (meetingDate, hasFile) => {
+//     if (!meetingDate || hasFile) return false;
+//     const now = new Date();
+//     const meeting = new Date(meetingDate);
+//     const diffInDays = (meeting - now) / (1000 * 60 * 60 * 24);
+//     return diffInDays <= 7 && diffInDays > 2;
+//   };
+
+//   const isUploadOverdue = (meetingDate, hasFile) => {
+//     if (!meetingDate || hasFile) return false;
+//     return new Date() > new Date(meetingDate);
+//   };
+
+//   const handleSubmit = async (e) => {
+//     e.preventDefault();
+//     const formData = new FormData();
+//     for (let file of selectedFile) formData.append("selectedFile[]", file);
+//     formData.append("user_id", userId);
+//     formData.append("booking_id", bookingId);
+//     formData.append("mom_id", momId);
+
+//     try {
+//       await axios.post(`${Constants.API_PATH}/staff-save-file`, formData);
+//       toast.success("✅ File uploaded successfully!");
+//       fetchFiles();
+//       setOpen(false);
+//     } catch (error) {
+//       toast.error(error.response?.data?.message || "Upload failed.");
+//     }
+//   };
+
+//   const updateFile = async (e) => {
+//     e.preventDefault();
+//     const payload = {
+//       selectedFile: editFileState?.selectedFile,
+//       user_id: userId,
+//       booking_id: editFileState?.bookingId,
+//       fileId: editFileState?.fileId,
+//     };
+//     try {
+//       const res = await axios.post(`${Constants.API_PATH}/update-file/${editFileState?.bookingId}`, payload);
+//       if (res.status === 200) {
+//         toast.success(res.data.message);
+//          await notifyAttendeesAfterUpload(bookingId, userId);
+//         setEditOpen(false);
+//         fetchFiles();
+//       }
+//     } catch (error) {
+//       toast.error(error.response?.data?.message || "Update failed.");
+//     }
+//   };
+
+//   const notifyAttendeesAfterUpload = async (bookingId, userId) => {
+//   try {
+//     await axios.post(`${Constants.API_PATH}/notify-file-upload`, {
+//       user_id: userId,
+//       booking_id: bookingId,
+//     });
+//     toast.info("📧 Email notification sent to attendees.");
+//   } catch (error) {
+//     toast.error("❌ Failed to notify attendees.");
+//     console.error("Notification error:", error);
+//   }
+// };
+
+
+//   return (
+//     <PageContainer title="Meeting File Upload" description="Upload files before meetings">
+//       <DashboardCard>
+//         <ToastContainer position="top-right" autoClose={3000} />
+//         <Grid container justifyContent="space-between" alignItems="center">
+//           <Typography variant="h4">Meeting List</Typography>
+//           <Button variant="contained" onClick={() => setOpen(true)}>Upload File</Button>
+//         </Grid>
+
+//         {/* Upload Modal */}
+//         <Modal open={open} onClose={() => setOpen(false)}>
+//           <Box sx={style}>
+//             <Typography variant="h6">Upload Meeting File</Typography>
+//             <Form onSubmit={handleSubmit}>
+//               <CustomTextField type="file" inputProps={{ multiple: true }} onChange={(e) => setSelectedFile(e.target.files)} />
+//               <InputLabel>Meeting</InputLabel>
+//               <Select fullWidth value={bookingId || ""} onChange={(e) => setBookingId(e.target.value)}>
+//                 {bookings.map(b => <MenuItem key={b.id} value={b.id}>{b.topic} | {b.date}</MenuItem>)}
+//               </Select>
+//               <InputLabel>MOM</InputLabel>
+//               <Select fullWidth value={momId || ""} onChange={(e) => setMomId(e.target.value)}>
+//                 {moms.map(m => <MenuItem key={m.id} value={m.id}>{m.topic} | {m.date}</MenuItem>)}
+//               </Select>
+//               {!isUploadAllowed(bookings.find(b => b.id === bookingId)?.date) && (
+//                 <Typography color="error">⛔ Upload blocked 48 hours before or after meeting.</Typography>
+//               )}
+//               <Button type="submit" disabled={!isUploadAllowed(bookings.find(b => b.id === bookingId)?.date)}>Submit</Button>
+//             </Form>
+//           </Box>
+//         </Modal>
+
+//         {/* File Table */}
+//         <TableContainer component={Paper} sx={{ mt: 3 }}>
+//           <Table>
+//             <TableHead>
+//               <TableRow>
+//                 <StyledTableCell>ID</StyledTableCell>
+//                 <StyledTableCell>User</StyledTableCell>
+//                 <StyledTableCell>Meeting</StyledTableCell>
+//                 <StyledTableCell>Passcode</StyledTableCell>
+//                 <StyledTableCell>File</StyledTableCell>
+//                 <StyledTableCell>Action</StyledTableCell>
+//               </TableRow>
+//             </TableHead>
+//             <TableBody>
+//               {files.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((f, i) => (
+//                 <StyledTableRow key={f.id}>
+//                   <StyledTableCell>{i + 1}</StyledTableCell>
+//                   <StyledTableCell>
+//                     <Chip avatar={<Avatar src="/assets/images/profile/user-1.jpg" />} label={f.users.name} />
+//                   </StyledTableCell>
+//                   <StyledTableCell>{f.bookings.topic}</StyledTableCell>
+//                   <StyledTableCell>{f.passcode}</StyledTableCell>
+//                   <StyledTableCell>
+//                     {f.file ? (
+//                       <iframe
+//                         src={`https://docs.google.com/gview?url=${encodeURIComponent(Constants.ROOT_URL + "/storage/uploadedFiles/" + f.file)}&embedded=true`}
+//                         width="100%"
+//                         height="100"
+//                         title="Preview"
+//                       />
+//                     ) : (
+//                       <Typography color={
+//                         isUploadOverdue(f.bookings.date, false)
+//                           ? "error"
+//                           : needsUploadReminder(f.bookings.date, false)
+//                           ? "warning.main"
+//                           : "textSecondary"
+//                       }>
+//                         {isUploadOverdue(f.bookings.date, false) ? "❌ Overdue - No File"
+//                           : needsUploadReminder(f.bookings.date, false) ? "⚠️ Upload soon"
+//                           : "File not available"}
+//                       </Typography>
+//                     )}
+//                   </StyledTableCell>
+//                   <StyledTableCell>
+//                     <Button variant="outlined" onClick={() => {
+//                       setEditFileState({
+//                         bookingId: f.booking_id,
+//                         fileId: f.id,
+//                         selectedFile: null,
+//                       });
+//                       setEditOpen(true);
+//                     }}>
+//                       Edit
+//                     </Button>
+//                   </StyledTableCell>
+//                 </StyledTableRow>
+//               ))}
+//             </TableBody>
+//           </Table>
+//         </TableContainer>
+
+//         <TablePagination
+//           component="div"
+//           count={files.length}
+//           page={page}
+//           onPageChange={(e, newPage) => setPage(newPage)}
+//           rowsPerPage={rowsPerPage}
+//           onRowsPerPageChange={(e) => setRowsPerPage(+e.target.value)}
+//         />
+
+//         {/* Edit Modal */}
+//         <Modal open={editOpen} onClose={() => setEditOpen(false)}>
+//           <Box sx={style}>
+//             <Typography variant="h6">Edit File</Typography>
+//             <Form onSubmit={updateFile}>
+//               <CustomTextField type="file" onChange={(e) => setEditFileState(prev => ({ ...prev, selectedFile: e.target.files[0] }))} />
+//               <Button type="submit" variant="contained">Save</Button>
+//             </Form>
+//           </Box>
+//         </Modal>
+//       </DashboardCard>
+//     </PageContainer>
+//   );
+// };
+
+// export default MeetingFileUpload;
+
 import React, { useEffect, useState } from "react";
 import {
   InputLabel,
@@ -11,537 +310,326 @@ import {
   TableContainer,
   Paper,
   Avatar,
-  FormGroup,
   Button,
   Box,
+  Grid,
+  MenuItem,
+  Select,
+  Modal,IconButton,
 } from "@mui/material";
-import PageContainer from "../../../components/container/PageContainer";
-import CustomTextField from "../../../components/forms/theme-elements/CustomTextField";
-import DashboardCard from "../../../components/shared/DashboardCard";
-import * as ApiService from "../../../service/ApiService";
-import * as Constants from "../../../constants/Constants";
-import axios from "axios";
-import Swal from "sweetalert2";
-import { Grid } from "@mui/material";
-import Form from "react-bootstrap/Form";
+import {FormGroup} from '@mui/material';
 import TablePagination from "@mui/material/TablePagination";
 import TableCell, { tableCellClasses } from "@mui/material/TableCell";
 import { styled } from "@mui/material/styles";
-import { MenuItem } from "@mui/material";
-import Select from "@mui/material/Select";
-import Modal from "@mui/material/Modal";
-import DialogActions from "@mui/material/DialogActions";
+import PageContainer from "../../../components/container/PageContainer";
+import CustomTextField from "../../../components/forms/theme-elements/CustomTextField";
+import DashboardCard from "../../../components/shared/DashboardCard";
+import * as Constants from "../../../constants/Constants";
+import axios from "axios";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import Form from "react-bootstrap/Form";
 import { useAuthState } from "../../../Context/context";
 import "bootstrap/dist/css/bootstrap.min.css";
+import CloseIcon from '@mui/icons-material/Close';
 
 const style = {
   position: "absolute",
   top: "50%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  width: 400,
+  width: "90%",
+  maxWidth: 400,
   bgcolor: "background.paper",
   border: "2px solid #000",
   boxShadow: 24,
   p: 4,
 };
 
+const StyledTableCell = styled(TableCell)(({ theme }) => ({
+  [`&.${tableCellClasses.head}`]: {
+    backgroundColor: theme.palette.common.black,
+    color: theme.palette.common.white,
+  },
+  [`&.${tableCellClasses.body}`]: {
+    fontSize: 14,
+  },
+}));
+
+const StyledTableRow = styled(TableRow)(({ theme }) => ({
+  "&:nth-of-type(odd)": {
+    backgroundColor: theme.palette.action.hover,
+  },
+  "&:last-child td, &:last-child th": {
+    border: 0,
+  },
+}));
+
+const ModalHeader = ({ title, onClose }) => (
+  <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
+    <Typography variant="h6">{title}</Typography>
+    <IconButton onClick={onClose}><CloseIcon /></IconButton>
+  </Box>
+);
+
 const MeetingFileUpload = () => {
-  const [editOpen, setEditOpen] = useState(false);
-  const [page, setPage] = useState(0);
-  const [rowsPerPage, setRowsPerPage] = useState(10);
   const [open, setOpen] = useState(false);
-  const handleOpen = () => setOpen(true);
-  const [selectedFile, setSelectedFile] = useState(null);
-  const [booking_id, setBookingId] = useState(null);
-   const [mom_id, setMomId] = useState(null);
-  const [editFileState,setEditFileState] = useState({});
-  const [, setValidationError] = useState({});
-  const userWithToken = ApiService.checkLogin();
-  console.log("User fetched -", userWithToken);
+  const [editOpen, setEditOpen] = useState(false);
   const [bookings, setBookings] = useState([]);
   const [moms, setMoms] = useState([]);
-  //const [edits, setEditGetFile] = useState([]);
-  const [files, setGetFile] = useState([]);
+  const [files, setFiles] = useState([]);
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [bookingId, setBookingId] = useState(null);
+  const [momId, setMomId] = useState(null);
+  const [editFileState, setEditFileState] = useState({});
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
 
-  // Get Current user Id
-  const userState = useAuthState();
-  const user = userState.user;
+  const { user } = useAuthState();
+  const userId = user.id;
 
   useEffect(() => {
-    fetchGetFile();
     fetchBookings();
-    fetchMOMs();
-    //fetchEditGetFile();
+    fetchMoms();
+    fetchFiles();
   }, []);
 
-  // Edit Modal Option Button Click Action
-  const handleEditButtonClick = (bookingFileData) => {
-    //fetchEditGetFile(bookingId);
-    setEditFileState({...editFileState,bookingId:bookingFileData.booking_id, fileId:bookingFileData.id});
-    setEditOpen(true);
-  };
-
-  const handleEditFieldChange = (event) => {
-    // Update the editItem state with the new field value
-    //let newFile = event.target.files[0];
-    setEditFileState({...editFileState, selectedFile: event.target.files[0]});
-  };
-
-  const updateFile = async (event) => {
-    event.preventDefault();
-    
-
-    const editItem2 = {
-      // user_id:user_id,
-      selectedFile: editFileState?.selectedFile,
-      user_id: user.id, // Changed 'user_id' to 'user.id'
-      booking_id: editFileState?.bookingId,
-      fileId:editFileState?.fileId
-    };
-
-    console.log("Edit-Item-2", editItem2);
-    try {
-      const response = await axios.post(
-        `${Constants.API_PATH}/update-file/${editFileState?.bookingId}`,
-        editItem2
-      );
-
-      if(response.status == 200){
-      // Show success message
-      Swal.fire({
-        icon: "success",
-        text: response.data.message,
-      });
-      handleEditClose();
-    }
-    } catch (error) {
-      // Show error message
-      Swal.fire({
-        text: error.response
-          ? error.response.data.message
-          : "An error occurred while updating the data.",
-        icon: "error",
-      });
-    }
-  };
-
-  const handleChangePage = (event, newPage) => {
-    setPage(newPage);
-  };
-
-  const handleChangeRowsPerPage = (event) => {
-    setRowsPerPage(+event.target.value);
-    setPage(0);
-  };
-
-  const StyledTableCell = styled(TableCell)(({ theme }) => ({
-    [`&.${tableCellClasses.head}`]: {
-      backgroundColor: theme.palette.common.black,
-      color: theme.palette.common.white,
-    },
-    [`&.${tableCellClasses.body}`]: {
-      fontSize: 14,
-    },
-  }));
-
-  const StyledTableRow = styled(TableRow)(({ theme }) => ({
-    "&:nth-of-type(odd)": {
-      backgroundColor: theme.palette.action.hover,
-    },
-    // hide last border
-    "&:last-child td, &:last-child th": {
-      border: 0,
-    },
-  }));
-
-  const user_id = user.id; // Changed 'user_id' to 'user.id'
-
   const fetchBookings = async () => {
-    try {
-      const response = await axios.get(
-        `${Constants.API_PATH}/bookings_by_user_id/${user_id}`
-      );
-      setBookings(response.data);
-    } catch (error) {
-      console.error("Error fetching bookings:", error);
-    }
-  };
-  const fetchMOMs = async () => {
-    try {
-      const response = await axios.get(
-        `${Constants.API_PATH}/mom_by_user_id/${user_id}`
-      );
-      setMoms(response.data);
-    } catch (error) {
-      console.error("Error fetching bookings:", error);
-    }
+    const res = await axios.get(`${Constants.API_PATH}/bookings_by_user_id/${userId}`);
+    setBookings(res.data);
   };
 
-  const fetchGetFile = async () => {
-    try {
-      const response = await axios.get(
-        `${Constants.API_PATH}/get_file_by_user_id/${user_id}`
-      );
-      console.log("fetch get file response- ",response );
-      setGetFile(response.data);
-      if (response.status === 200) {
-        // const pptFilePath = response.data.file;
-        // const pptFileUrl = `http://35.154.18.182/storage/uploadedFiles/${pptFilePath}`;
-        // setPptUrl(pptFileUrl);
-      } else {
-        console.error("Error fetching the PowerPoint file.");
-      }
-    } catch (error) {
-      console.error("Error fetching the PowerPoint file:", error);
-    }
+  const fetchMoms = async () => {
+    const res = await axios.get(`${Constants.API_PATH}/mom_by_user_id/${userId}`);
+    setMoms(res.data);
   };
 
-  // const fetchEditGetFile = async (bookingId) => {
-  //   try {
-  //     const response = await axios.get(
-  //       `${Constants.API_PATH}/update-file/${bookingId}`
-  //     );
-  //    // setEditGetFile(response.data);
-  //     if (response.status === 200) {
-  //       // const pptFilePath = response.data.file;
-  //       // const pptFileUrl = `http://35.154.18.182/storage/uploadedFiles/${pptFilePath}`;
-  //       // setPptUrl(pptFileUrl);
-  //     } else {
-  //       console.error("Error fetching the PowerPoint file.");
-  //     }
-  //   } catch (error) {
-  //     console.error("Error fetching the PowerPoint file:", error);
-  //   }
-  // };
-const handleSubmit = async (event) => {
-  event.preventDefault();
+  const fetchFiles = async () => {
+    const res = await axios.get(`${Constants.API_PATH}/get_file_by_user_id/${userId}`);
+    setFiles(res.data);
+  };
+
+  const isUploadAllowed = (meetingDate) => {
+    if (!meetingDate) return true;
+    const now = new Date();
+    const meeting = new Date(meetingDate);
+    const diffInHours = (meeting - now) / (1000 * 60 * 60);
+    return diffInHours >= 48;
+  };
+
+  const needsUploadReminder = (meetingDate, hasFile) => {
+    if (!meetingDate || hasFile) return false;
+    const now = new Date();
+    const meeting = new Date(meetingDate);
+    const diffInDays = (meeting - now) / (1000 * 60 * 60 * 24);
+    return diffInDays <= 7 && diffInDays > 2;
+  };
+
+  const isUploadOverdue = (meetingDate, hasFile) => {
+    if (!meetingDate || hasFile) return false;
+    return new Date() > new Date(meetingDate);
+  };
+const handleSubmit = async (e) => {
+  e.preventDefault();
   const formData = new FormData();
-
-  for (let i = 0; i < selectedFile.length; i++) {
-    formData.append("selectedFile[]", selectedFile[i]); // ✅ corrected name
-  }
-
-  formData.append("user_id", user_id);
-  formData.append("booking_id", booking_id);
-  formData.append("mom_id", mom_id); // if you are storing mom_id too
+  for (let file of selectedFile) formData.append("selectedFile[]", file);
+  formData.append("user_id", userId);
+  formData.append("booking_id", bookingId);
+  formData.append("mom_id", momId);
 
   try {
-    await axios.post(
-      `${Constants.API_PATH}/save-file`,
-      formData,
-      {
-        headers: { "Content-Type": "multipart/form-data" },
-      }
-    );
-    Swal.fire({ icon: "success", text: "File uploaded successfully!" });
-    fetchGetFile();
-    handleClose();
-  } catch (error) {
-    if (error.response && error.response.status === 422) {
-      setValidationError(error.response.data.errors);
-    } else {
-      Swal.fire({
-        text: error.response?.data?.message || "Upload failed.",
-        icon: "error",
-      });
+    await axios.post(`${Constants.API_PATH}/staff-save-file`, formData);
+    toast.success("✅ File uploaded successfully!");
+    fetchFiles();
+
+    // Notify attendees in a separate try-catch to prevent modal-blocking
+    try {
+      await notifyAttendeesAfterUpload(bookingId, userId);
+    } catch (notifyErr) {
+      console.error("Notification failed but continuing:", notifyErr);
+      toast.error("⚠️ Notification failed, but file uploaded.");
     }
+
+    setOpen(false); // Now safely close the modal
+  } catch (error) {
+    toast.error(error.response?.data?.message || "Upload failed.");
   }
 };
 
-
-  const handleFileSelect = (event) => {
-    // console.log("hh",event.target.files[0])
-    setSelectedFile(event.target.files); 
-    // setSelectedFile(event.target.files[0]);
+  const updateFile = async (e) => {
+    e.preventDefault();
+    const payload = {
+      selectedFile: editFileState?.selectedFile,
+      user_id: userId,
+      booking_id: editFileState?.bookingId,
+      fileId: editFileState?.fileId,
+    };
+    try {
+      const res = await axios.post(`${Constants.API_PATH}/update-file/${editFileState?.bookingId}`, payload);
+      if (res.status === 200) {
+        toast.success(res.data.message);
+       
+        setEditOpen(false);
+        fetchFiles();
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Update failed.");
+    }
   };
 
-  const handleClose = () => {
-    setOpen(false);
-    setEditOpen(false);
-  };
-
-  const handleEditClose = () => {
-    console.log("Edit modal closed");
-    setEditFileState({});
-    setEditOpen(false);
+  const notifyAttendeesAfterUpload = async (bookingId, userId) => {
+    try {
+      await axios.post(`${Constants.API_PATH}/notify-file-upload`, {
+        user_id: userId,
+        booking_id: bookingId,
+      });
+      toast.info("📧 Email notification sent to attendees.");
+    } catch (error) {
+      toast.error("❌ Failed to notify attendees.");
+      console.error("Notification error:", error);
+    }
   };
 
   return (
-    <PageContainer title="Meeting File" description="This is a Sample page">
-      <DashboardCard title="">
-        <Typography></Typography>
-        <Grid item xs={12} lg={12}>
-          <Grid container spacing={3}>
-            <Grid item xs={12} lg={4}>
-              <Typography variant="h4" mb={1}>
-                Meeting List
-              </Typography>
-            </Grid>
-            <Grid item xs={12} lg={4}></Grid>
-            <Grid item xs={12} lg={4}>
+    <PageContainer title="Meeting File Upload" description="Upload files before meetings">
+      <DashboardCard>
+        <ToastContainer position="top-right" autoClose={3000} />
+        <Grid container justifyContent="space-between" alignItems="center">
+          <Typography variant="h4">Meeting List</Typography>
+          <Button variant="contained" onClick={() => setOpen(true)}>Upload File</Button>
+        </Grid>
+
+        {/* Upload Modal */}
+        <Modal open={open} onClose={() => setOpen(false)}>
+          <Box sx={style}>
+          <ModalHeader title="Upload Meeting File" onClose={() => setOpen(false)} />
+            {/* <Typography variant="h6">Upload Meeting File</Typography> */}
+            <Form onSubmit={handleSubmit}>
+              <FormGroup controlId="file">
+            <CustomTextField type="file" inputProps={{ multiple: true }} onChange={(e) => setSelectedFile(e.target.files)} />
+              </FormGroup>
+              <FormGroup controlId="meeting">
+              <InputLabel>Meeting</InputLabel>
+              <Select fullWidth value={bookingId || ""} onChange={(e) => setBookingId(e.target.value)}>
+                {bookings.map(b => {
+                  const alreadyUploaded = files.find(f => f.booking_id === b.id);
+                  return (
+                    <MenuItem key={b.id} value={b.id}>
+                      {b.topic} | {b.date} {alreadyUploaded ? "(Uploaded)" : ""}
+                    </MenuItem>
+                  );
+                })}
+              </Select>
+                  </FormGroup>
+                  <FormGroup controlId="meeting">
+              <InputLabel>MOM</InputLabel>
+              <Select fullWidth value={momId || ""} onChange={(e) => setMomId(e.target.value)}>
+                {moms.map(m => <MenuItem key={m.id} value={m.id}>{m.topic} | {m.date}</MenuItem>)}
+              </Select>
+              </FormGroup>
+              {!isUploadAllowed(bookings.find(b => b.id === bookingId)?.date) && (
+                <Typography color="error">⛔ Upload blocked 48 hours before meeting.</Typography>
+              )}
               <Button
-                color="primary"
+                type="submit"
                 variant="contained"
-                size="large"
-                fullWidth
-                onClick={handleOpen}
+                style={{marginTop:"20px",width:"100%"}}
+                className="btn btn-primary"
+                disabled={!isUploadAllowed(bookings.find(b => b.id === bookingId)?.date)}
               >
-                Open modal
+                Submit
               </Button>
-            </Grid>
-          </Grid>
-        </Grid>
-        <br /> <br />
-        <Grid item xs={12} lg={12}>
-          <Grid container spacing={3}>
-            {/* create file modal code */}
-            <Modal
-              open={open}
-              onClose={handleClose}
-              aria-labelledby="modal-modal-title"
-              aria-describedby="modal-modal-description"
-            >
-              <Grid container spacing={2}>
-                <Grid item xs={12}>
-                  <Box sx={style}>
-                    <InputLabel
-                      style={{
-                        fontSize: "16px",
-                        lineHeight: "50px",
-                        textTransform: "uppercase",
-                        fontWeight: "600",
-                        color: "#1c48c3",
-                      }}
-                    >
-                      File
-                    </InputLabel>
-                    <Form onSubmit={handleSubmit}>
-                     <CustomTextField
-                        type="file"
-                        inputProps={{ multiple: true }}
-                        onChange={handleFileSelect}
+            </Form>
+          </Box>
+        </Modal>
+
+        {/* File Table */}
+        <TableContainer component={Paper} sx={{ mt: 3 }}>
+          <Table>
+            <TableHead >
+              <TableRow>
+                
+                <StyledTableCell>ID</StyledTableCell>
+                <StyledTableCell>User</StyledTableCell>
+                <StyledTableCell>Meeting</StyledTableCell>
+                <StyledTableCell>Passcode</StyledTableCell>
+                <StyledTableCell>File</StyledTableCell>
+                <StyledTableCell>Action</StyledTableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {files.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((f, i) => (
+                <StyledTableRow key={f.id}>
+                  <StyledTableCell>{i + 1}</StyledTableCell>
+                  <StyledTableCell>
+                    <Chip avatar={<Avatar src="/assets/images/profile/user-1.jpg" />} label={f.users.name} />
+                  </StyledTableCell>
+                  <StyledTableCell>{f.bookings.topic}</StyledTableCell>
+                  <StyledTableCell>{f.passcode}</StyledTableCell>
+                  <StyledTableCell>
+                    {f.file ? (
+                      <iframe
+                        src={`https://docs.google.com/gview?url=${encodeURIComponent(Constants.ROOT_URL + "/storage/uploadedFiles/" + f.file)}&embedded=true`}
+                        width="100%"
+                        height="100"
+                        title="Preview"
                       />
+                    ) : (
+                      <Typography color={
+                        isUploadOverdue(f.bookings.date, false)
+                          ? "error"
+                          : needsUploadReminder(f.bookings.date, false)
+                          ? "warning.main"
+                          : "textSecondary"
+                      }>
+                        {isUploadOverdue(f.bookings.date, false) ? "❌ Overdue - No File"
+                          : needsUploadReminder(f.bookings.date, false) ? "⚠️ Upload soon"
+                          : "File not available"}
+                      </Typography>
+                    )}
+                  </StyledTableCell>
+                  <StyledTableCell>
+                    <Button variant="outlined" onClick={() => {
+                      setEditFileState({
+                        bookingId: f.booking_id,
+                        fileId: f.id,
+                        selectedFile: null,
+                      });
+                      setEditOpen(true);
+                    }}>
+                      Edit
+                    </Button>
+                  </StyledTableCell>
+                </StyledTableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
 
-                      <FormGroup controlId="Status">
-                        <InputLabel
-                          style={{
-                            fontSize: "16px",
-                            lineHeight: "50px",
-                            textTransform: "uppercase",
-                            fontWeight: "600",
-                            color: "#1c48c3",
-                          }}
-                        >
-                          Meeting Record
-                        </InputLabel>
-                        <Select
-                          name="{booking_id}"
-                          onChange={(event) => {
-                            setBookingId(event.target.value);
-                          }}
-                        >
-                          {bookings.map((booking) => (
-                            <MenuItem key={booking.id} value={booking.id}>
-                              {booking.topic} | {booking.date} |{" "}
-                              {booking.users.name}
-                            </MenuItem>
-                          ))}
-                        </Select>
-                         </FormGroup>
-                         <FormGroup controlId="Status">
-                        <InputLabel
-                          style={{
-                            fontSize: "16px",
-                            lineHeight: "50px",
-                            textTransform: "uppercase",
-                            fontWeight: "600",
-                            color: "#1c48c3",
-                          }}
-                        >
-                          MOM Record
-                        </InputLabel>
-                         <Select
-                          name="{mom_id}"
-                          onChange={(event) => {
-                           setMomId(event.target.value);
-                          }}
-                        >
-                          {moms.map((mom) => (
-                            <MenuItem key={mom.id} value={mom.id}>
-                              {mom.topic} | {mom.date} |{" "}
-                              {mom.users.name}
-                            </MenuItem>
-                          ))}
-                        </Select>
-                      </FormGroup>
-                      <br />
+        <TablePagination
+          component="div"
+          count={files.length}
+          page={page}
+          onPageChange={(e, newPage) => setPage(newPage)}
+          rowsPerPage={rowsPerPage}
+          onRowsPerPageChange={(e) => setRowsPerPage(+e.target.value)}
+        />
 
-                      <input type="submit" value="Upload File" />
-                    </Form>
-                    <DialogActions>
-                      <Button onClick={handleClose}>Close</Button>
-                    </DialogActions>
-                  </Box>
-                </Grid>
-              </Grid>
-            </Modal>
-            {/* end create file modal code */}
-            {/* update file modal code */}
-            <Modal
-              open={editOpen}
-              onClose={() => handleEditClose()}
-              aria-labelledby="modal-modal-title"
-              aria-describedby="modal-modal-description"
-            >
-              <Grid container spacing={2}>
-                <Grid item xs={12}>
-                  <Box sx={style}>
-                    <InputLabel
-                      style={{
-                        fontSize: "16px",
-                        lineHeight: "50px",
-                        textTransform: "uppercase",
-                        fontWeight: "600",
-                        color: "#1c48c3",
-                      }}
-                    >
-                      Edit File
-                    </InputLabel>
-                    <Form onSubmit={updateFile}>
-                      <CustomTextField
-                        type="file"
-                        onChange={handleEditFieldChange}
-                      />
-
-                      {/* <FormGroup controlId="Status">
-                        <InputLabel
-                          style={{
-                            fontSize: "16px",
-                            lineHeight: "50px",
-                            textTransform: "uppercase",
-                            fontWeight: "600",
-                            color: "#1c48c3",
-                          }}
-                        >
-                          Meeting Record
-                        </InputLabel>
-                        <Select
-                          name="{booking_id}"
-                          onChange={(event) => {
-                            setBookingId(event.target.value);
-                          }}
-                        >
-                          {bookings.map((booking) => (
-                            <MenuItem key={booking.id} value={booking.id}>
-                              {booking.topic} | {booking.date} |{" "}
-                              {booking.users.name}
-                            </MenuItem>
-                          ))}
-                        </Select>
-                      </FormGroup> */}
-                      <br />
-
-                      <Button variant="contained" type = "submit" color="primary">
-                        Save Changes
-                      </Button>
-                    </Form>
-                    <DialogActions>
-                      <Button onClick={handleEditClose}>Close</Button>
-                    </DialogActions>
-                  </Box>
-                </Grid>
-              </Grid>
-            </Modal>
-            {/* upload file modal code */}
-            <TableContainer component={Paper}>
-              <Table sx={{ minWidth: 700 }} aria-label="customized table">
-                <TableHead className="thead-color">
-                  <TableRow>
-                    <StyledTableCell className="thead-padding">
-                      Id
-                    </StyledTableCell>
-                    <StyledTableCell className="thead-padding">
-                      User Name
-                    </StyledTableCell>
-                    <StyledTableCell className="thead-padding">
-                      Booking Name
-                    </StyledTableCell>
-                    <StyledTableCell className="thead-padding">
-                      Passcode
-                    </StyledTableCell>
-                    <StyledTableCell className="thead-padding">
-                      File
-                    </StyledTableCell>
-                    <StyledTableCell className="thead-padding">
-                      Action
-                    </StyledTableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {files.map((bookingFileData, index) => (
-                    <StyledTableRow key={bookingFileData.id}>
-                      <StyledTableCell>{++index}</StyledTableCell>
-                      <StyledTableCell>
-                        <Chip
-                          avatar={
-                            <Avatar
-                              alt="Natacha"
-                              src="/assets/images/profile/user-1.jpg"
-                            />
-                          }
-                          label={bookingFileData.users.name}
-                          variant="outlined"
-                        />
-                      </StyledTableCell>
-                      <StyledTableCell>
-                        {bookingFileData.bookings.topic}
-                      </StyledTableCell>
-                      <StyledTableCell>{bookingFileData.passcode}</StyledTableCell>
-                      <StyledTableCell>
-                        {bookingFileData.file ? (
-                          // Check if the file is available before rendering the preview
-                          <iframe
-                            title="PowerPoint Presentation"
-                            src={`https://docs.google.com/gview?url=${encodeURIComponent(
-                              Constants.ROOT_URL+"/storage/uploadedFiles/" +
-                              bookingFileData.file
-                            )}&embedded=true`}
-                            width="100%"
-                            height="100px"
-                          />
-                        ) : (
-                          <p>File not available</p>
-                        )}
-                      </StyledTableCell>
-                      <StyledTableCell>
-                        <Button
-                          variant="outlined"
-                          color="primary"
-                          onClick={() => handleEditButtonClick(bookingFileData)}
-                        >
-                          Edit
-                        </Button>
-                      </StyledTableCell>
-                    </StyledTableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </TableContainer>
-            <TablePagination
-              rowsPerPageOptions={[10, 25, 100]}
-              component="div"
-              count={files.length}
-              rowsPerPage={rowsPerPage}
-              page={page}
-              onPageChange={handleChangePage}
-              onRowsPerPageChange={handleChangeRowsPerPage}
-            />
-          </Grid>
-        </Grid>
+        {/* Edit Modal */}
+        <Modal open={editOpen} onClose={() => setEditOpen(false)}>
+          <Box sx={style}>
+            <Typography variant="h6">Edit File</Typography>
+            <Form onSubmit={updateFile}>
+              <CustomTextField type="file" onChange={(e) => setEditFileState(prev => ({ ...prev, selectedFile: e.target.files[0] }))} />
+             <br/>
+              <Button type="submit" variant="contained">Save</Button>
+            </Form>
+          </Box>
+        </Modal>
       </DashboardCard>
     </PageContainer>
   );
 };
 
 export default MeetingFileUpload;
+
