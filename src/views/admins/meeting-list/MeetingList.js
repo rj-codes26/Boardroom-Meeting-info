@@ -182,7 +182,7 @@ const MeetingList = () => {
                       >
                         ✅
                       </button>
-                       <Link to={`/meeting_edit/${booking.id}`} className="btn btn-sm btn-outline-primary me-2">
+                       <Link to={`/admin/meeting_edit/${booking.id}`} className="btn btn-sm btn-outline-primary me-2">
                         ✏️ 
                       </Link>
                       

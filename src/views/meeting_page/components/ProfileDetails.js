@@ -124,8 +124,8 @@ const WebDesignBanner = () => {
                         marginRight: "50px"
                       }}
                     >
-                      • Date: <span>{product.date}</span> <br />
-                      • Time: <span>{product.start_time} | {product.end_time}</span>
+                      Date: <span>{product.date}</span> <br />
+                      Time: <span>{product.start_time} | {product.end_time}</span>
                     </Typography>
 
                     <Typography
@@ -138,7 +138,7 @@ const WebDesignBanner = () => {
                         marginRight: "50px"
                       }}
                     >
-                      • Topic: {product.topic}
+                      Topic: {product.topic}
                     </Typography>
 
                     <Typography
@@ -151,7 +151,7 @@ const WebDesignBanner = () => {
                         marginLeft: "70px"
                       }}
                     >
-                      • By: {product.users.name}
+                      Host By: {product.users.name}
                     </Typography>
                   </div>
                 ))
