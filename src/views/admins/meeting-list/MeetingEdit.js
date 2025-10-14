@@ -5,13 +5,17 @@ import Swal from 'sweetalert2'
 import * as Constants from '../../../constants/Constants';
 import PageContainer from '../../../components/container/PageContainer';
 import DashboardCard from '../../../components/shared/DashboardCard';
-import { Grid, InputLabel, FormGroup, Button } from '@mui/material';
+import { Grid, InputLabel, FormGroup, Button ,Box,  FormControl, Chip, Checkbox,
+  ListItemText} from '@mui/material';
 import CustomTextField from '../../../components/forms/theme-elements/CustomTextField';
 import Form from 'react-bootstrap/Form';
 import { useNavigate } from "react-router-dom";
 import Select from '@mui/material/Select';
 import { useAuthState } from '../../../Context/context';
 import { useParams } from 'react-router-dom';
+
+
+
 
 const MeetingEdit = () => {
   const { id } = useParams();
@@ -27,14 +31,27 @@ const MeetingEdit = () => {
   const [bookings, setBookings] = useState([]);
   const [host_name, setHostName] = useState("")
   const status = 1;
-
+ const [users, setUsers] = useState([]);
+  const [attendanceMembers, setAttendanceMembers] = useState([]);
   const userState = useAuthState();
   const user = userState.user;
   const user_id = user.id;
 
   useEffect(() => {
     fetchBookings();
+     fetchUsers();
   }, []);
+
+   
+  
+    const fetchUsers = async () => {
+      try {
+        const { data } = await axios.get(`${Constants.API_PATH}/staffs`);
+        setUsers(data || []);
+      } catch (error) {
+        console.error("Failed to fetch users:", error);
+      }
+    };
 
   const fetchBookings = async () => {
     try {
@@ -58,7 +75,9 @@ const MeetingEdit = () => {
       priority: priority || bookings.priority,
       description: description || bookings.description,
       host_name: host_name || bookings.host_name,
-      status: status || bookings.status
+      status: status || bookings.status,
+      attendance_members: attendanceMembers,
+
     };
 
     try {
@@ -164,14 +183,78 @@ const MeetingEdit = () => {
                   </FormGroup>
                 </Grid>
               </Grid>
-              <Grid item xs={12} lg={12}>
-                  <FormGroup controlId="Name">
-                    <InputLabel style={{ fontSize: "16px", lineHeight: "50px", textTransform: "uppercase", fontWeight: "600", color: "#1c48c3" }}>Description</InputLabel>
-                    <CustomTextField name="name" type="textarea" value={host_name || bookings.host_name}  onChange={(event) => {
-                      setHostName(event.target.value)
-                    }} />
-                  </FormGroup>
-                </Grid>
+              <Grid container spacing={3}>
+  {/* Description Field */}
+  <Grid item xs={6} md={6}>
+    <FormGroup>
+      <InputLabel
+        sx={{
+          fontSize: '16px',
+          lineHeight: '40px',
+          textTransform: 'uppercase',
+          fontWeight: 600,
+          color: '#1c48c3',
+        }}
+      >
+        Description
+      </InputLabel>
+      <CustomTextField
+        fullWidth
+        multiline
+        minRows={3}
+        name="description"
+        value={description || bookings.description || ''}
+        onChange={(event) => setHostName(event.target.value)}
+      />
+    </FormGroup>
+  </Grid>
+<br/><br/>
+  {/* Attendance Members Field */}
+  <Grid item xs={6} md={6}>
+    <FormControl fullWidth style={{ marginTop: '36px' }}>
+
+      <InputLabel
+        sx={{
+          fontSize: '16px',
+          lineHeight: '40px',
+          textTransform: 'uppercase',
+          fontWeight: 600,
+          color: '#1c48c3',
+        }}
+      >
+        Attendance Members
+      </InputLabel>
+
+      <Select
+        multiple
+        fullWidth
+        value={attendanceMembers}
+        onChange={(e) => setAttendanceMembers(e.target.value)}
+        renderValue={(selected) => (
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+            {selected.map((id) => {
+              const name = users.find((u) => u.id === id)?.name || id;
+              return <Chip key={id} label={name} />;
+            })}
+          </Box>
+        )}
+        sx={{
+          mt: 1,
+          borderRadius: 1,
+          backgroundColor: '#fff',
+        }}
+      >
+        {users.map((u) => (
+          <MenuItem key={u.id} value={u.id}>
+            <Checkbox checked={attendanceMembers.indexOf(u.id) > -1} />
+            <ListItemText primary={u.name} />
+          </MenuItem>
+        ))}
+      </Select>
+    </FormControl>
+  </Grid>
+</Grid>
+
               <br /><br />
               <Button variant="contained" color="primary" fullWidth type="submit">
                 Save

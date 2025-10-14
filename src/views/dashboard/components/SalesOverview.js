@@ -134,21 +134,27 @@ const SalesOverview = () => {
             >
               Welcome to JIM
             </Typography>
-            <FullCalendar
-              plugins={[dayGridPlugin, interactionPlugin]}
-              initialView="dayGridMonth"
-              events={eventList}
-              height={calendarHeight}
-              eventClick={handleEventClick}
-              contentHeight="auto"
-              dayMaxEventRows={3}
-              headerToolbar={{
-                left: '',
-                center: 'title',
-                right: 'today prev,next'
-              }}
-              eventDisplay="block"
-            />
+          <FullCalendar
+  plugins={[dayGridPlugin, interactionPlugin]}
+  initialView="dayGridMonth"
+  events={eventList}
+  height={calendarHeight || 'auto'}     // ✅ Ensures it never breaks if undefined
+  contentHeight="auto"
+  dayMaxEventRows={3}
+  eventDisplay="block"
+  eventClick={handleEventClick}
+  headerToolbar={{
+    left: 'prev,next today',            // ✅ Moved prev/next to left (for visibility)
+    center: 'title',
+    right: ''                           // ✅ Right kept empty for cleaner look
+  }}
+  buttonText={{
+    today: 'Today',
+    prev: '←',
+    next: '→'
+  }}
+/>
+
           </Box>
         )}
       </Paper>

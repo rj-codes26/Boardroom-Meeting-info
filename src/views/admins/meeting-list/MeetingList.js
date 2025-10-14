@@ -203,7 +203,7 @@ const MeetingList = () => {
                             id={`mom-upload-${booking.id}`}
                             type="file"
                             style={{ display: "none" }}
-                            accept=".pdf,.doc,.docx"
+                            accept=".pdf,.doc,.docx,.csv,.xlsx"
                             onChange={(e) => handleMomUpload(e, booking.id)}
                           />
                         </>

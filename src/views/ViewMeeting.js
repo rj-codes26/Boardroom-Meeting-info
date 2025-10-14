@@ -14,6 +14,7 @@ import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import * as Constants from '../constants/Constants';
 
+
 const SalesOverview = () => {
   const [meetings, setMeetings] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -92,32 +93,38 @@ const SalesOverview = () => {
           </div>
         ) : (
           <div style={{ width: '100%', height: '100%' }}>
-            <FullCalendar
-              plugins={[dayGridPlugin, interactionPlugin]}
-              initialView="dayGridMonth"
-              events={eventList}
-              contentHeight={360}
-              aspectRatio={2.2}
-              eventClick={handleEventClick}
-              eventContent={(arg) => (
-                <div
-                  style={{
-                    backgroundColor: '#0c54a0',
-                    color: '#fff',
-                    borderRadius: '4px',
-                    padding: '1px 4px',
-                    fontSize: '12px',
-                  }}
-                >
-                  {arg.event.title}
-                </div>
-              )}
-              headerToolbar={{
-                left: 'prev,next today',
-                center: 'title',
-                right: '',
-              }}
-            />
+         <FullCalendar
+  plugins={[dayGridPlugin, interactionPlugin]}
+  initialView="dayGridMonth"
+  events={eventList}
+  contentHeight={360}
+  aspectRatio={2.2}
+  eventClick={handleEventClick}
+  eventContent={(arg) => (
+    <div
+      style={{
+        backgroundColor: '#0c54a0',
+        color: '#fff',
+        borderRadius: '4px',
+        padding: '1px 4px',
+        fontSize: '12px',
+      }}
+    >
+      {arg.event.title}
+    </div>
+  )}
+  headerToolbar={{
+    left: 'prev,next today',
+    center: 'title',
+    right: '',
+  }}
+  buttonText={{
+    today: 'Today',
+    prev: '←',
+    next: '→',
+  }}
+/>
+
           </div>
         )}
 
