@@ -23,7 +23,6 @@ import Form from "react-bootstrap/Form";
 import { useNavigate } from "react-router-dom";
 import { useAuthState } from "../../../Context/context";
 import { Puff as Loader } from "react-loader-spinner";
-
 const labelSx = { fontSize: 13, letterSpacing: 0.2, fontWeight: 600, color: "#1c48c3", mb: 0.5 };
 const fieldSx = { mt: 0.5 };
 const sectionTitleSx = { fontWeight: 700, fontSize: 18 };
@@ -278,10 +277,12 @@ const MeetingCreate = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12} md={3}>
+                 <Grid item xs={12} md={3}>
+                 
                   <InputLabel sx={labelSx}>Start Time</InputLabel>
                   <CustomTextField
                     fullWidth
+                    
                     type="time"
                     value={start_time}
                     onChange={(e) => setStartTime(e.target.value)}
@@ -298,7 +299,8 @@ const MeetingCreate = () => {
                     onChange={(e) => setEndTime(e.target.value)}
                     sx={fieldSx}
                   />
-                </Grid>
+                </Grid> 
+   
 
                 <Grid item xs={12} md={6}>
                   <FormControl fullWidth>

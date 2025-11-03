@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+
 import { Grid, Box, Card, Stack, Typography } from '@mui/material';
 
 // components
@@ -53,7 +53,7 @@ const Login2 = () => {
                     <Typography color="textSecondary" variant="h6" fontWeight="500">
                       {/* New to Modernize? */}
                     </Typography>
-                    <Typography
+                    {/* <Typography
                       component={Link}
                       to="/auth/register"
                       fontWeight="500"
@@ -63,7 +63,7 @@ const Login2 = () => {
                       }}
                     >
                       Create an account
-                    </Typography>
+                    </Typography> */}
                   </Stack>
                 }
               />
